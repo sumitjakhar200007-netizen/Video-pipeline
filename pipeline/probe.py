@@ -1,0 +1,116 @@
+"""Quick check of every outside service the pipeline uses, one small request each (a few minutes, not hours).
+
+Run in Actions with the "probe" option, or locally: python -m pipeline.probe
+Uses about 1 OpenRouter request, ~1-2k Cloudflare neurons and 1 Pollinations image.
+Never raises: prints PASS/FAIL per part so one broken service does not hide the others.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import requests
+
+from . import config, factcheck, images, llm
+
+RESULTS: list[tuple[str, str, str]] = []
+HINGLISH = ('Reply only with JSON {"line": "..."}: one short Hinglish sentence (Hindi in Roman script) saying '
+            "that habits do not form in exactly 21 days.")
+
+
+def check(name: str):
+    def wrap(fn):
+        start = time.monotonic()
+        try:
+            detail = fn() or ""
+            status = "PASS"
+        except Exception as exc:  # noqa: BLE001 - report every failure, keep going
+            detail, status = f"{type(exc).__name__}: {str(exc)[:300]}", "FAIL"
+        RESULTS.append((status, name, f"{detail} ({time.monotonic() - start:.0f}s)"))
+        print(f"[{status}] {name}: {RESULTS[-1][2]}", flush=True)
+        return fn
+    return wrap
+
+
+def _chat(provider: str, model: str) -> str:
+    p = llm.PROVIDERS[provider]
+    if provider == "cloudflare" and not (config.env("CF_ACCOUNT_ID") and config.env("CF_API_TOKEN")):
+        raise RuntimeError("CF_ACCOUNT_ID / CF_API_TOKEN not set")
+    text = llm._chat(p, config.env(p.key_env), model, None, HINGLISH, True, 0.3, 400)
+    return text.strip().replace("\n", " ")[:160]
+
+
+def main() -> int:
+    acc, tok = config.env("CF_ACCOUNT_ID"), config.env("CF_API_TOKEN")
+
+    @check("cloudflare: text models on this account")
+    def _():
+        if not (acc and tok):
+            raise RuntimeError("not set: " + ", ".join(n for n, v in (("CF_ACCOUNT_ID", acc), ("CF_API_TOKEN", tok)) if not v))
+        r = requests.get(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/models/search",
+                         params={"task": "Text Generation", "per_page": 200},
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        r.raise_for_status()
+        names = sorted(m["name"] for m in r.json().get("result", []))
+        print("  available:", ", ".join(names), flush=True)
+        configured = [m.strip() for m in config.env("CLOUDFLARE_MODELS", llm.PROVIDERS["cloudflare"].default_models).split(",")]
+        missing = [m for m in configured if m not in names]
+        return f"{len(names)} models; configured missing: {missing or 'none'}"
+
+    for model in config.env("CLOUDFLARE_MODELS", llm.PROVIDERS["cloudflare"].default_models).split(","):
+        check(f"cloudflare text {model}")(lambda m=model.strip(): _chat("cloudflare", m))
+
+    check("cloudflare image (flux-1-schnell)")(lambda: "size %sx%s" % images._cloudflare("a stick figure waving", 1).size)
+    check("pollinations image (free)")(lambda: "size %sx%s" % images._pollinations("a stick figure reading", 2).size)
+
+    @check("openrouter: free quota + 1 call")
+    def _():
+        if not config.env("OPENROUTER_API_KEY"):
+            raise RuntimeError("OPENROUTER_API_KEY not set")
+        r = requests.get("https://openrouter.ai/api/v1/key",
+                         headers={"Authorization": f"Bearer {config.env('OPENROUTER_API_KEY')}"}, timeout=30)
+        info = r.json().get("data", {}) if r.ok else {"error": r.status_code}
+        models = llm._openrouter_free_models()
+        return f"key info {json.dumps(info)[:160]}; reply: {_chat('openrouter', models[0])}"
+
+    def _count(rows: list) -> str:
+        if not rows:
+            raise RuntimeError("0 results")
+        return f"{len(rows)} results"
+
+    check("web search (DuckDuckGo)")(lambda: _count(factcheck._ddg("21 day habit myth Lally study")))
+    check("wikipedia")(lambda: _count(factcheck._wiki("Habit")))
+
+    def _voice(voice: str) -> str:
+        import edge_tts
+        from .tts import media_duration
+        path = Path(tempfile.mkdtemp()) / "t.mp3"
+        last = None
+        for attempt in range(3):
+            try:
+                asyncio.run(edge_tts.Communicate("Namaste dosto, aaj ek myth todte hain.", voice,
+                                                 rate=config.TTS_RATE).save(str(path)))
+                return f"{media_duration(path):.1f}s of audio (attempt {attempt + 1}, edge-tts {edge_tts.__version__})"
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+                time.sleep(3)
+        raise RuntimeError(f"edge-tts {edge_tts.__version__}: {last}")
+
+    check(f"voice (Edge TTS) {config.TTS_VOICE}")(lambda: _voice(config.TTS_VOICE))
+    check("voice (Edge TTS) hi-IN-SwaraNeural")(lambda: _voice("hi-IN-SwaraNeural"))
+
+    check("ffmpeg")(lambda: subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True,
+                                           check=True).stdout.split("\n")[0])
+
+    print("\nSUMMARY")
+    for status, name, detail in RESULTS:
+        print(f"  {status}  {name}: {detail[:200]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,7 @@
+output/
+__pycache__/
+*.pyc
+.env
+
+# Personal voice recordings stay off GitHub (removed 19 Dec 2026).
+voice/

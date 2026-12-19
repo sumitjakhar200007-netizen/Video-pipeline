@@ -1,0 +1,20 @@
+# "Kya Hota Agar" (alternate history) topic queue. One per line, made top to bottom; # lines are ignored.
+# When this list runs out, the AI suggests a new well-documented turning point.
+What if Netaji Subhas Chandra Bose had returned to India in 1947?
+What if India had lost the 1983 Cricket World Cup final?
+What if the British East India Company had lost the Battle of Plassey in 1757?
+What if India had never been colonised by the British?
+What if Emperor Ashoka had never given up war after Kalinga?
+What if the 1991 economic reforms had never happened?
+What if Homi J. Bhabha had not died in the 1966 plane crash?
+What if Srinivasa Ramanujan had lived to the age of 70?
+What if Alexander the Great had marched deeper into India in 326 BC?
+What if Vasco da Gama had never found the sea route to India?
+What if the Green Revolution had never happened in India?
+What if Bhagat Singh had not been hanged in 1931?
+What if the Indus Valley Civilisation had never declined?
+What if the Kohinoor diamond had never left India?
+What if India had won the 1962 war with China?
+What if the 1989 fire at the Semiconductor Complex in Mohali had never happened?
+What if India had chosen a presidential system instead of a parliamentary one in 1950?
+What if the subcontinent had not been partitioned in 1947?

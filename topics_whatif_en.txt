@@ -1,0 +1,18 @@
+# English "What If You..." topic queue. One per line, made top to bottom; # lines are ignored.
+# The viewer is the main character. Mix the kinds of topics (body, senses, space, animals, everyday life, history).
+# When this list runs out, the AI suggests a new scenario.
+What if you never slept again?
+What if you could hear every phone call within a mile?
+What if you only ate one food for a year?
+What if you stood on Mars without a spacesuit for 60 seconds?
+What if you had the strength of an ant, scaled up to your size?
+What if you stopped using your phone for 5 years?
+What if you were dropped into Mumbai in the year 1900?
+What if you drank only water from the ocean for a week?
+What if you could stop time but kept getting older?
+What if you lived on the International Space Station for 10 years?
+What if you could see in the dark like a cat?
+What if you were the only person on Earth for a year?
+What if you never cut your hair or nails for 20 years?
+What if you swallowed a tiny black hole?
+What if you walked across India from Kanyakumari to Kashmir?

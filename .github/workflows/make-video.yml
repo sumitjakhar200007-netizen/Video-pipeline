@@ -1,0 +1,167 @@
+name: Make video
+
+on:
+  schedule:
+    # Alternate days at 12:30 UTC = 6:00 PM IST, so each video gets the full free AI and image quota.
+    # Odd dates: myth-busting video.
+    - cron: "30 12 1-31/2 * *"
+    # Even dates: "Kya Hota Agar" (alternate history) video. Delete this line to stop that series.
+    # Keep this exact text in sync with the two '30 12 2-30/2 * *' checks below.
+    - cron: "30 12 2-30/2 * *"
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Which series"
+        type: choice
+        options: [myth, whatif]
+        default: myth
+      topic:
+        description: "Optional topic (leave empty to use topics.txt or let AI pick)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test run (does not mark the topic as done)"
+        type: boolean
+        default: false
+      samples_only:
+        description: "Only make before/after style samples (a few scenes), no full video"
+        type: boolean
+        default: false
+      probe:
+        description: "Only check each AI/image/voice service with one small request (a few minutes)"
+        type: boolean
+        default: false
+      voice_samples:
+        description: "Only make voice samples (old vs new style, each voice and speed) to compare by ear. No AI used"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make video
+        id: make
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER || secrets.OPEN_ROUTER }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY || secrets.CEREBRAS }}  # optional, free; skipped if not set
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}  # optional free key (console.groq.com); fast, used first
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # optional free key (aistudio.google.com); fast, used first
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+          VIDEO_FORMAT: ${{ inputs.format || (github.event.schedule == '30 12 2-30/2 * *' && 'whatif' || 'myth') }}
+          WHATIF_CHANNEL_NAME: ${{ vars.WHATIF_CHANNEL_NAME }}
+          TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          # Optional settings live in repository variables (Settings > Secrets and variables > Actions > Variables).
+          CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
+          TARGET_MINUTES: ${{ vars.TARGET_MINUTES }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
+          TTS_RATE: ${{ vars.TTS_RATE }}
+          LLM_PROVIDERS: ${{ vars.LLM_PROVIDERS }}
+          IMAGE_PROVIDERS: ${{ vars.IMAGE_PROVIDERS }}
+          PROBE: ${{ inputs.probe && 'true' || 'false' }}
+          SAMPLES_ONLY: ${{ inputs.samples_only && 'true' || 'false' }}
+          VOICE_SAMPLES: ${{ inputs.voice_samples && 'true' || 'false' }}
+        run: |
+          if [ "$VOICE_SAMPLES" = "true" ]; then python -m pipeline.voice_samples
+          elif [ "$PROBE" = "true" ]; then python -m pipeline.probe
+          elif [ "$SAMPLES_ONLY" = "true" ]; then python -m pipeline.samples
+          else python -m pipeline.main; fi
+
+      - name: Open-model voice trials (voice samples only)
+        if: always() && inputs.voice_samples && inputs.topic == 'open-models'  # type open-models as topic to run these
+        continue-on-error: true
+        run: |
+          T=output/voice_samples/text.txt
+          OUT=output/voice_samples
+          REF=""; [ -f voice/ref.wav ] && REF=voice/ref.wav
+          CPU_TORCH="--index-url https://download.pytorch.org/whl/cpu"
+          # Each engine in its own virtualenv: their torch versions clash.
+          python -m venv /tmp/ip && /tmp/ip/bin/pip install -q torch $CPU_TORCH \
+            && /tmp/ip/bin/pip install -q "pocket-tts @ git+https://github.com/kyutai-labs/pocket-tts@0c2db3b" huggingface_hub \
+            && /tmp/ip/bin/hf download Indus-Labs/indus-pocket-tts --local-dir indus-pocket-tts \
+            && /tmp/ip/bin/python tools/tts_trial.py indus_pocket $T $OUT || echo "::warning::Indus Pocket TTS trial failed"
+          python -m venv /tmp/cb && /tmp/cb/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 $CPU_TORCH \
+            && /tmp/cb/bin/pip install -q chatterbox-tts \
+            && /tmp/cb/bin/python tools/tts_trial.py chatterbox $T $OUT $REF || echo "::warning::Chatterbox trial failed"
+          if [ -n "$REF" ]; then
+            python -m venv /tmp/ph && /tmp/ph/bin/pip install -q torch $CPU_TORCH \
+              && /tmp/ph/bin/pip install -q "pocket-tts @ git+https://github.com/kyutai-labs/pocket-tts" huggingface_hub \
+              && PATH=/tmp/ph/bin:$PATH /tmp/ph/bin/python tools/tts_trial.py pocket_hindi $T $OUT $REF \
+              || echo "::warning::Pocket TTS Hindi trial failed"
+          fi
+          cat $OUT/timing_*.json || true
+
+      - name: Save video for download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.make.outcome == 'success' && 'video' || 'REJECTED-do-not-upload' }}-${{ inputs.format || (github.event.schedule == '30 12 2-30/2 * *' && 'whatif' || 'myth') }}-${{ github.run_number }}
+          path: |
+            output/video.mp4
+            output/short.mp4
+            output/short_script.json
+            output/thumbnail.jpg
+            output/thumbnail_2.jpg
+            output/thumbnail_3.jpg
+            output/script.json
+            output/script_rejected.json
+            output/run.json
+            output/upload_details.txt
+            output/voice_samples/
+          if-no-files-found: ignore
+          # Download within 3 days. Old files are deleted to stay inside the free storage limit.
+          retention-days: 3
+
+      - name: Remember topics (made and failed)
+        if: always() && steps.make.outcome != 'skipped' && !inputs.voice_samples
+        run: |
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update topic history"
+          # Retry with a rebase in case topics.txt was edited while the video was being made.
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Could not save topic history; the next run may repeat this topic."
+          exit 1
+
+      - name: Publish style samples
+        if: always() && inputs.samples_only
+        run: |
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -n "$(ls -A samples 2>/dev/null)" ] || exit 0
+          git checkout -q --orphan style-samples-tmp
+          git rm -rq --cached .
+          git add -f samples/
+          git commit -qm "Before/after style samples (run ${{ github.run_number }})"
+          git push -f origin HEAD:refs/heads/style-samples

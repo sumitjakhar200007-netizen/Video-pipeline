@@ -1,0 +1,114 @@
+name: Make English What If video
+
+# English "What If You..." series (VIDEO_FORMAT=whatif_en): its own topics (topics_whatif_en.txt, then AI
+# suggestions), English writer, fact check, English voice and a faster-paced edit. The Hindi workflow
+# (make-video.yml) is not changed by this file.
+#
+# The daily schedule is OFF until the repository variable EN_WHATIF_SCHEDULE is set to "daily"
+# (Settings > Secrets and variables > Actions > Variables). Each video needs about 30 AI requests, so turn it on
+# only once the daily AI quota has room for it (OpenRouter's free limit is 50 requests a day, or 1,000 a day after
+# buying at least $10 of credit; the Hindi videos already use about 45). Manual runs work any time.
+
+on:
+  schedule:
+    - cron: "30 1 * * *"  # 01:30 UTC = 7:00 AM IST, right after the AI quotas reset at 00:00 UTC
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Optional scenario, e.g. 'What if you never slept again?' (empty: topics_whatif_en.txt, then AI)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test run (does not mark the topic as done)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video-en
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: github.event_name == 'workflow_dispatch' || vars.EN_WHATIF_SCHEDULE == 'daily'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install ffmpeg and fonts
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-noto-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Make English video
+        id: make
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER || secrets.OPEN_ROUTER }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY || secrets.CEREBRAS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}  # optional free key (console.groq.com); fast, used first
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # optional free key (aistudio.google.com); fast, used first
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+          VIDEO_FORMAT: whatif_en
+          TOPIC: ${{ inputs.topic }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+          # Optional settings (Settings > Secrets and variables > Actions > Variables).
+          EN_TARGET_MINUTES: ${{ vars.EN_TARGET_MINUTES }}
+          EN_YT_CHANNEL: ${{ vars.EN_YT_CHANNEL }}
+          EN_YT_HANDLE: ${{ vars.EN_YT_HANDLE }}
+          EN_CHANNEL_NAME: ${{ vars.EN_CHANNEL_NAME }}
+          EN_TTS_VOICE: ${{ vars.EN_TTS_VOICE }}
+          EN_TTS_RATE: ${{ vars.EN_TTS_RATE }}
+          EN_SHOTS_PER_SCENE: ${{ vars.EN_SHOTS_PER_SCENE }}
+          YT_CHANNEL: ${{ vars.YT_CHANNEL }}
+          YT_HANDLE: ${{ vars.YT_HANDLE }}
+          LLM_PROVIDERS: ${{ vars.LLM_PROVIDERS }}
+          IMAGE_PROVIDERS: ${{ vars.IMAGE_PROVIDERS }}
+        run: python -m pipeline.main
+
+      - name: Save video for download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.make.outcome == 'success' && 'video' || 'REJECTED-do-not-upload' }}-whatif_en-${{ github.run_number }}
+          path: |
+            output/video.mp4
+            output/short.mp4
+            output/short_script.json
+            output/thumbnail.jpg
+            output/thumbnail_2.jpg
+            output/thumbnail_3.jpg
+            output/script.json
+            output/script_rejected.json
+            output/run.json
+            output/upload_details.txt
+          if-no-files-found: ignore
+          # Download within 3 days. Old files are deleted to stay inside the free storage limit.
+          retention-days: 3
+
+      - name: Remember topics (made and failed)
+        if: always() && steps.make.outcome != 'skipped'
+        run: |
+          git config user.name "video-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update English What If topic history"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 5))
+          done
+          echo "::error::Could not save topic history; the next run may repeat this topic."
+          exit 1

@@ -1,0 +1,83 @@
+"""Voiceover retries: run with `python -m pytest -q`. No network: the Edge voice is replaced by a fake."""
+import re
+
+import pytest
+
+from pipeline import config, tts
+
+
+def _scenes(n):
+    return [{"narration_tts": f"scene {i}", "subtitle": f"scene {i}"} for i in range(n)]
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    """Fake voice that fails according to `plan[(scene, voice)]` = number of failures before it works (-1 = never)."""
+    state = {"plan": {}, "calls": [], "sleeps": []}
+
+    async def speak(text, path, voice=None):
+        i = int(re.search(r"\d+", text).group())
+        state["calls"].append((i, voice))
+        left = state["plan"].get((i, voice), 0)
+        if left:
+            state["plan"][(i, voice)] = left - 1 if left > 0 else -1
+            raise RuntimeError("closed the connection (close code 1006)")
+        path.write_bytes(b"x" * 2_000)
+
+    monkeypatch.setattr(config, "OFFLINE_TEST", False)
+    monkeypatch.setattr(config, "TTS_VOICE", "main-voice")
+    monkeypatch.setattr(config, "TTS_FALLBACK_VOICE", None)
+    monkeypatch.setattr(tts, "_speak", speak)
+    monkeypatch.setattr(tts, "_trim", lambda raw, path: raw)
+    monkeypatch.setattr(tts, "media_duration", lambda p: 2.0)
+    monkeypatch.setattr(tts.time, "sleep", lambda s: state["sleeps"].append(s))
+    return state
+
+
+def test_short_outage_mid_video_is_ridden_out(fake, tmp_path):
+    # The 14 Dec run died here: scene 36 kept failing for ~30 s of retries.
+    fake["plan"][(36, "main-voice")] = 4
+    out = tts.synthesize(_scenes(49), tmp_path)
+    assert len(out) == 49
+    assert fake["sleeps"] == [5, 15, 30, 60]
+
+
+def test_gives_up_after_all_waits(fake, tmp_path):
+    fake["plan"][(2, "main-voice")] = -1
+    with pytest.raises(tts.TTSFailed, match="scene 2"):
+        tts.synthesize(_scenes(5), tmp_path)
+    assert fake["sleeps"] == list(tts.RETRY_WAITS)
+    assert sum(fake["sleeps"]) <= 8 * 60  # one scene can't hold a run for more than ~7 minutes
+    assert sum(1 for c in fake["calls"] if c[0] == 2) == len(tts.RETRY_WAITS) + 1
+
+
+def test_waiting_for_the_whole_video_is_capped(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(tts, "RETRY_BUDGET_S", 60)
+    for i in range(10):
+        fake["plan"][(i, "main-voice")] = 3  # each scene needs 5+15+30 s of waits
+    with pytest.raises(tts.TTSFailed, match="scene 1"):
+        tts.synthesize(_scenes(10), tmp_path)
+    assert sum(fake["sleeps"]) <= 60
+
+
+def test_backup_voice_only_for_first_scene(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "TTS_FALLBACK_VOICE", "backup-voice")
+    fake["plan"][(0, "main-voice")] = -1
+    out = tts.synthesize(_scenes(3), tmp_path)
+    assert len(out) == 3
+    assert [c for c in fake["calls"] if c[0] > 0] == [(1, "backup-voice"), (2, "backup-voice")]
+
+
+def test_no_voice_switch_halfway(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "TTS_FALLBACK_VOICE", "backup-voice")
+    fake["plan"][(3, "main-voice")] = -1
+    with pytest.raises(tts.TTSFailed, match="scene 3"):
+        tts.synthesize(_scenes(5), tmp_path)
+    assert (3, "backup-voice") not in fake["calls"]
+
+
+def test_offline_mode_never_waits(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "OFFLINE_TEST", True)
+    monkeypatch.setattr(tts, "_silent", lambda s, p: p.write_bytes(b"x"))
+    tts.synthesize(_scenes(3), tmp_path)
+    assert fake["sleeps"] == [] and fake["calls"] == []
