@@ -36,7 +36,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
+      - name: Get the code
+        run: git clone --depth 1 --branch "${GITHUB_REF_NAME}" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - uses: actions/setup-python@v5
         with:
