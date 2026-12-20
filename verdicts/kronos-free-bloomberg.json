@@ -1,0 +1,42 @@
+{
+  "id": "kronos-free-bloomberg",
+  "lang": "hi",
+  "verdict": "AADHA SACH",
+  "checked_on": "2026-12-19",
+  "source": "Our backtest report kronos_1218 (Kronos forecasts on Nifty, 10 Sep 2025 to 17 Dec 2026, futures costs)",
+  "numbers": ["12 billion", "93%", "10 Sep 2025", "Dec 2026", "5 minute", "49", "51", "49.4%", "50%", "25 points"],
+  "title": "Kronos AI: free Bloomberg terminal? Nifty pe test kiya",
+  "caption": "Ek viral reel ne Kronos AI ko free Bloomberg terminal bataya, 93% behtar forecast ke saath. Model asli aur free hai, par 93% ek research score ka sudhaar hai, profit nahi. Humne ise 10 Sep 2025 se Dec 2026 tak Nifty pe chalaya: 5 minute chart pe 49 se 51 percent baar sahi, aur costs ke baad har trade pe lagbhag 25 points ka nuksan.",
+  "hashtags": ["#ReelKaSach", "#AI", "#Nifty", "#Backtest", "#MythVsFact"],
+  "chart": {
+    "title": "Agla 5 minute ka move, kitni baar sahi? (%)",
+    "unit": "%",
+    "note": "Humara test, 10 Sep 2025 se Dec 2026",
+    "bars": [{"label": "Kronos AI", "value": 49.4, "highlight": true}, {"label": "Sikka uchhalna", "value": 50}]
+  },
+  "beats": [
+    {"kind": "hook",
+     "say": "Free Bloomberg terminal? एक AI जो candles पढ़ के अगला move बता दे? हमने Nifty पे check किया।",
+     "subtitle": "Free Bloomberg terminal? Ek AI jo candles padh ke agla move bata de? Humne Nifty pe check kiya.",
+     "card": "FREE BLOOMBERG?"},
+    {"kind": "claim",
+     "say": "Reel कहती है, Kronos AI ने 12 billion candles से सीखा, और 93 percent बेहतर forecast देता है।",
+     "subtitle": "Reel kehti hai, Kronos AI ne 12 billion candles se seekha, aur 93 percent behtar forecast deta hai.",
+     "card": "93% behtar forecast?"},
+    {"kind": "check",
+     "say": "Model असली है और free है। पर 93 percent एक research score का सुधार है, profit नहीं। हमने इसे 10 Sep 2025 से Dec 2026 तक Nifty पे चलाया।",
+     "subtitle": "Model asli hai aur free hai. Par 93 percent ek research score ka sudhaar hai, profit nahi. Humne ise 10 Sep 2025 se Dec 2026 tak Nifty pe chalaya.",
+     "card": "Model asli. Par 93% profit nahi hai."},
+    {"kind": "check", "show": "chart",
+     "say": "5 minute chart पे ये 49 से 51 percent बार सही था, यानी सिक्का उछालने जैसा। Costs के बाद हर trade पे लगभग 25 points का नुकसान।",
+     "subtitle": "5 minute chart pe ye 49 se 51 percent baar sahi tha, yaani sikka uchhalne jaisa. Costs ke baad har trade pe lagbhag 25 points ka nuksan."},
+    {"kind": "verdict",
+     "say": "Verdict, आधा सच। Model असली है, पर trading का shortcut नहीं।",
+     "subtitle": "Verdict: aadha sach. Model asli hai, par trading ka shortcut nahi.",
+     "card": "Model asli, trading shortcut nahi"},
+    {"kind": "takeaway",
+     "say": "सीख, research का percent better और आपका profit, दो अलग चीज़ें हैं।",
+     "subtitle": "Seekh: research ka percent better aur aapka profit, do alag cheezein hain.",
+     "card": "Research score, profit nahi hai"}
+  ]
+}
