@@ -14,6 +14,8 @@ on:
       - "verdicts/**"
       - "pipeline/verdict_reel.py"
       - "pipeline/host.py"
+      - "pipeline/music.py"
+      - "pipeline/video.py"
       - "pipeline/tts.py"
       - ".github/workflows/make-verdict-reel.yml"
   workflow_dispatch:
@@ -74,7 +76,7 @@ jobs:
           echo "## Verdict reels (25 to 50 seconds allowed)" >> "$GITHUB_STEP_SUMMARY"
           shopt -s nullglob
           for f in out/verdict/*/run.json; do
-            python -c "import json,sys; r=json.load(open(sys.argv[1])); print(f\"- **{r['id']}**: {r['seconds']:.1f} s, {r['verdict']}\")" "$f" >> "$GITHUB_STEP_SUMMARY"
+            python -c "import json,sys; r=json.load(open(sys.argv[1])); l=r.get('loudness',{}); print(f\"- **{r['id']}**: {r['seconds']:.1f} s, {r['verdict']}, mix mean {l.get('mean_db')} dB, peak {l.get('max_db')} dB, {r.get('sound_effects', 0)} sound effects\")" "$f" >> "$GITHUB_STEP_SUMMARY"
           done
 
       - name: Save the reels

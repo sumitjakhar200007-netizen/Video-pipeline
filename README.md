@@ -116,3 +116,11 @@ tags anyone with `@`, or if the verdict shows up before the verdict beat. Every 
   that changes `verdicts/` or the reel code. Download **verdict-reels** from the run's Artifacts: each folder has
   `reel.mp4`, `cover.jpg`, `captions.srt` and `upload_details.txt`.
 - Nothing is posted anywhere. Posting is by hand; turn on the platform's AI label when posting.
+- Animation: each card pops in and its lines appear one by one, chart bars grow before their numbers show (so no
+  in-between number is ever on screen), the verdict stamp slams down with a short shake, the host hops at each new
+  beat and bobs while talking (mouth follows the voice), the grid drifts, and a thin progress bar runs along the top.
+  Captions pop in. Sound effects: a soft whoosh on each change and a pop as cards, bars and the stamp land.
+- Music: our own track, made by code in `pipeline/music.py` (A minor, 100 BPM, pad, bass, pluck and light drums; no
+  samples, no downloads). Because we made it, it needs no licence and can't get a copyright claim on YouTube,
+  Instagram or Facebook. It plays at `MUSIC_LEVEL` (0.12), roughly 17 to 19 dB under the voice; each run's `run.json`
+  and the Actions summary show the mix level. Hear it alone with `python -m pipeline.music music.wav 45`.

@@ -1,5 +1,9 @@
 # Background music
 
+This folder is for the long videos. The "Reel Ka Sach" verdict reels don't use it: they play our own track made by
+`pipeline/music.py`, which needs no licence (YouTube Audio Library tracks are only cleared for YouTube, not for
+Instagram or Facebook).
+
 Put 5 to 10 calm instrumental tracks here (mp3, m4a, wav or ogg). Each long video picks one at random and plays it
 quietly under the voice (about 23 dB lower, set by `MUSIC_VOLUME`). With no tracks here the video has no music.
 

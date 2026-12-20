@@ -17,8 +17,8 @@
   },
   "beats": [
     {"kind": "hook",
-     "say": "VWAP और 9 EMA से 85 percent prop firm pass? हमने Nifty के 9 साल के data पे check किया।",
-     "subtitle": "VWAP aur 9 EMA se 85 percent prop firm pass? Humne Nifty ke 9 saal ke data pe check kiya.",
+     "say": "VWAP और 9 EMA से 85 percent prop firm pass? हमने Nifty पे check किया।",
+     "subtitle": "VWAP aur 9 EMA se 85 percent prop firm pass? Humne Nifty pe check kiya.",
      "card": "85% PASS RATE?"},
     {"kind": "claim",
      "say": "Reel का backtest US futures पे था, 56.6 percent जीत के साथ। Entry: 9 EMA, VWAP को ऊपर cross करे, और candle उसके ऊपर close हो।",

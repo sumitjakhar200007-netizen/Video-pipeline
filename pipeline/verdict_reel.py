@@ -28,7 +28,8 @@ from PIL import Image, ImageDraw, ImageFont
 from . import config
 from .host import draw_host
 from .tts import synthesize
-from .video import _ass_escape, _run, _ts, chunk_subtitle
+from .music import make_track
+from .video import _ass_escape, _run, _ts, chunk_subtitle, mix_audio
 
 log = logging.getLogger("pipeline.verdict_reel")
 
@@ -40,6 +41,7 @@ KINDS = ("hook", "claim", "check", "verdict", "takeaway")
 POSE = {"hook": "talk", "claim": "point", "check": "check", "verdict": "shock", "takeaway": "talk"}
 MIN_SECONDS, MAX_SECONDS = 25.0, 50.0
 TAIL_PAD = 0.25
+MUSIC_LEVEL = 0.12  # music sits well under the voice (about 18 dB down); see run.json "loudness"
 EDUCATION_LINE = "Education only. Not investment advice."
 BG_TOP, BG_BOTTOM = (16, 24, 48), (8, 12, 26)
 
@@ -197,19 +199,6 @@ def _fit_text(d, text: str, weight: str, max_w: int, max_h: int, start: int = 11
     return f, _wrap(d, text, f, max_w), int(low * 1.18)
 
 
-def _background() -> Image.Image:
-    img = Image.new("RGB", (W, H), BG_TOP)
-    d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / (H - 1)
-        d.line([(0, y), (W, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
-    for x in range(0, W, 90):  # faint grid, like graph paper: "we check the numbers"
-        d.line([(x, 0), (x, H)], fill=(28, 38, 66), width=1)
-    for y in range(0, H, 90):
-        d.line([(0, y), (W, y)], fill=(28, 38, 66), width=1)
-    return img
-
-
 def _header(d: ImageDraw.ImageDraw) -> None:
     f = font("black", 46)
     tw = d.textlength(SERIES, font=f)
@@ -223,79 +212,139 @@ HOST_BOX = (0, 850, W, 1390)    # host stands here
 # Captions (ASS) sit around y 1430-1600, above the platforms' own buttons and text at the bottom.
 
 
-def _card(d: ImageDraw.ImageDraw, tag: str, tag_colour, text: str, colour=(255, 255, 255), reserve: int = 0) -> None:
-    """`reserve` keeps that many pixels free at the bottom (for the education line)."""
+BAND = (0, CARD[1] - 40, W, CARD[3] + 40)  # the strip that holds the card; the card layer is this size
+BAND_H = BAND[3] - BAND[1]
+CARD_BG, CARD_EDGE = (30, 42, 78), (70, 90, 140)
+
+
+def _layer() -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    """A transparent card-band layer, with a drawer that takes full-frame coordinates."""
+    img = Image.new("RGBA", (W, BAND_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    return img, _Shifted(d, -BAND[1])
+
+
+class _Shifted:
+    """ImageDraw wrapper that moves every y by `dy`, so drawing code can keep frame coordinates."""
+
+    def __init__(self, d: ImageDraw.ImageDraw, dy: int):
+        self.d, self.dy = d, dy
+
+    def textlength(self, *a, **k):
+        return self.d.textlength(*a, **k)
+
+    def text(self, xy, *a, **k):
+        self.d.text((xy[0], xy[1] + self.dy), *a, **k)
+
+    def rounded_rectangle(self, box, *a, **k):
+        x0, y0, x1, y1 = box
+        self.d.rounded_rectangle([x0, y0 + self.dy, x1, y1 + self.dy], *a, **k)
+
+    def line(self, pts, *a, **k):
+        self.d.line([(x, y + self.dy) for x, y in pts], *a, **k)
+
+
+def _box(d, tag: str = "", tag_colour=(0, 0, 0)) -> None:
     l, t, r, b = CARD
-    d.rounded_rectangle([l, t, r, b], radius=36, fill=(30, 42, 78), outline=(70, 90, 140),
-                        width=4)
+    d.rounded_rectangle([l, t, r, b], radius=36, fill=CARD_BG, outline=CARD_EDGE, width=4)
     if tag:
         ft = font("black", 40)
         tw = d.textlength(tag, font=ft)
         d.rounded_rectangle([l + 40, t + 40, l + 40 + tw + 44, t + 104], radius=14, fill=tag_colour)
         d.text((l + 62, t + 48), tag, font=ft, fill=(255, 255, 255))
-    if text:
-        top = t + (140 if tag else 60)
-        f, lines, lh = _fit_text(d, text, "black", r - l - 100, b - top - 50 - reserve)
-        y = top + max(0, (b - top - 40 - reserve - len(lines) * lh) // 2)
-        for line in lines:
-            lw = d.textlength(line, font=f)
-            d.text(((l + r - lw) / 2, y), line, font=f, fill=colour)
-            y += lh
 
 
-def _chart(d: ImageDraw.ImageDraw, chart: dict) -> None:
-    """Horizontal bars with a zero line: losses red to the left, gains green to the right."""
+def _card_lines(text: str, has_tag: bool, reserve: int = 0):
+    """Lines of card text with their font and position: [(line, font, x, y)]."""
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     l, t, r, b = CARD
-    d.rounded_rectangle([l, t, r, b], radius=36, fill=(30, 42, 78), outline=(70, 90, 140), width=4)
+    top = t + (140 if has_tag else 60)
+    f, lines, lh = _fit_text(d, text, "black", r - l - 100, b - top - 50 - reserve)
+    y = top + max(0, (b - top - 40 - reserve - len(lines) * lh) // 2)
+    out = []
+    for line in lines:
+        out.append((line, f, (l + r - d.textlength(line, font=f)) / 2, y))
+        y += lh
+    return out
+
+
+def _chart_geometry(chart: dict, d) -> dict:
+    l, t, r, b = CARD
     ft = font("bold", 44)
-    title_lines = _wrap(d, chart.get("title", ""), ft, r - l - 80)
-    y = t + 34
-    for line in title_lines[:2]:
-        d.text((l + 40, y), line, font=ft, fill=(255, 255, 255))
-        y += 54
+    title_lines = _wrap(d, chart.get("title", ""), ft, r - l - 80)[:2]
     bars = chart["bars"][:4]
     unit = chart.get("unit", "")
     vals = [float(x["value"]) for x in bars]
     span = max(max(abs(v) for v in vals), 1e-9)
     has_neg, has_pos = min(vals) < 0, max(vals) > 0
-    fl, fv = font("bold", 38), font("black", 46)
+    fv = font("black", 46)
     signed = has_neg  # a "+" only makes sense next to losses; a hit rate of 49% is not "+49%"
     labels = [f"{'+' if signed and x > 0 else ''}{x:g}{unit}" for x in vals]
     room = max(d.textlength(x, font=fv) for x in labels) + 24  # value labels sit outside the bars
     plot_l, plot_r = l + 60 + (room if has_neg else 0), r - 60 - (room if has_pos else 0)
     if has_neg and has_pos:
-        zero = plot_l + (plot_r - plot_l) * (abs(min(vals)) / (abs(min(vals)) + max(vals)))
         scale = (plot_r - plot_l) / (abs(min(vals)) + max(vals))
+        zero = plot_l + abs(min(vals)) * scale
     elif has_neg:
         zero, scale = plot_r, (plot_r - plot_l) / span
     else:
         zero, scale = plot_l, (plot_r - plot_l) / span
-    top = y + 20
+    top = t + 34 + 54 * len(title_lines) + 20
     note_h = 70 if chart.get("note") else 20
     row_h = min(150, (b - top - note_h) // len(bars))
-    for i, bar in enumerate(bars):
-        v = float(bar["value"])
-        yy = top + i * row_h
-        d.text((l + 60, yy), str(bar["label"]), font=fl, fill=(210, 220, 240))
-        by0, by1 = yy + 48, yy + 48 + max(34, row_h - 70)
-        x0, x1 = sorted([zero, zero + v * scale])
-        x1 = max(x1, x0 + 6)
-        colour = (220, 38, 38) if v < 0 else (34, 160, 74)
-        if bar.get("highlight"):
-            colour = (255, 196, 0) if v >= 0 else (220, 38, 38)
-        d.rounded_rectangle([x0, by0, x1, by1], radius=10, fill=colour)
-        d.line([(zero, by0 - 2), (zero, by1 + 4)], fill=(200, 210, 230), width=4)  # zero mark per row, clear of labels
-        label = labels[i]
-        lw = d.textlength(label, font=fv)
-        lx = x0 - lw - 14 if v < 0 else x1 + 14
-        d.text((lx, by0 - 4), label, font=fv, fill=(255, 255, 255))
+    return {"title_lines": title_lines, "ft": ft, "bars": bars, "vals": vals, "labels": labels, "fv": fv,
+            "zero": zero, "scale": scale, "top": top, "row_h": row_h}
+
+
+def _chart_base(chart: dict) -> Image.Image:
+    """The chart card without its bars: box, title, bar names, note."""
+    img, d = _layer()
+    _box(d)
+    g = _chart_geometry(chart, d)
+    l, t, r, b = CARD
+    y = t + 34
+    for line in g["title_lines"]:
+        d.text((l + 40, y), line, font=g["ft"], fill=(255, 255, 255))
+        y += 54
+    fl = font("bold", 38)
+    for i, bar in enumerate(g["bars"]):
+        d.text((l + 60, g["top"] + i * g["row_h"]), str(bar["label"]), font=fl, fill=(210, 220, 240))
     if chart.get("note"):
-        fn = font("regular", 30)
-        d.text((l + 40, b - 62), chart["note"], font=fn, fill=(170, 180, 205))
+        d.text((l + 40, b - 62), chart["note"], font=font("regular", 30), fill=(170, 180, 205))
+    return img
 
 
-def _stamp(img: Image.Image, verdict: str) -> None:
-    """Big rotated verdict stamp in the card area."""
+def _chart_bars(img: Image.Image, chart: dict, grow: list[float], show_value: list[float]) -> None:
+    """Bars at `grow` (0..1 of full length) and their values faded in by `show_value` (0..1). Values only show
+    once a bar is full, so the screen never shows a number that is not in the verdict file."""
+    d = _Shifted(ImageDraw.Draw(img, "RGBA"), -BAND[1])
+    g = _chart_geometry(chart, d)
+    zero, scale = g["zero"], g["scale"]
+    for i, bar in enumerate(g["bars"]):
+        v = g["vals"][i]
+        yy = g["top"] + i * g["row_h"]
+        by0, by1 = yy + 48, yy + 48 + max(34, g["row_h"] - 70)
+        d.line([(zero, by0 - 2), (zero, by1 + 4)], fill=(200, 210, 230), width=4)  # zero mark, clear of labels
+        p = grow[i]
+        if p > 0:
+            x0, x1 = sorted([zero, zero + v * scale * p])
+            x1 = max(x1, x0 + 6)
+            colour = (220, 38, 38) if v < 0 else (34, 160, 74)
+            if bar.get("highlight"):
+                colour = (255, 196, 0) if v >= 0 else (220, 38, 38)
+            d.rounded_rectangle([x0, by0, x1, by1], radius=10, fill=colour)
+        a = show_value[i]
+        if a > 0:
+            x0, x1 = sorted([zero, zero + v * scale])
+            x1 = max(x1, x0 + 6)
+            label = g["labels"][i]
+            lw = d.textlength(label, font=g["fv"])
+            lx = x0 - lw - 14 if v < 0 else x1 + 14
+            d.text((lx, by0 - 4 + (1 - a) * 18), label, font=g["fv"], fill=(255, 255, 255, int(255 * a)))
+
+
+def _stamp_layer(verdict: str) -> Image.Image:
+    """The rotated verdict stamp, W x 420, its middle meant for STAMP_CENTRE."""
     colour = VERDICTS[verdict]
     tmp = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
     td = ImageDraw.Draw(tmp)
@@ -312,42 +361,195 @@ def _stamp(img: Image.Image, verdict: str) -> None:
     td.rounded_rectangle([x0, mid - th / 2 - 55, x0 + tw + 100, mid + th / 2 + 55], radius=30,
                          outline=colour + (255,), width=18)
     td.text(((W - tw) / 2, mid - th / 2 - bx[1]), verdict, font=f, fill=colour + (255,))
-    tmp = tmp.rotate(-8, resample=Image.BICUBIC, expand=False)
-    l, t, r, b = CARD
-    img.paste(tmp, (0, (t + b) // 2 - 280), tmp)
+    return tmp.rotate(-8, resample=Image.BICUBIC, expand=False)
+
+
+STAMP_CENTRE = (W // 2, (CARD[1] + CARD[3]) // 2 - 280 + 210)  # where the stamp's middle lands in the frame
+
+
+# ---------- animation ----------
+
+def _clamp(x: float) -> float:
+    return 0.0 if x < 0 else 1.0 if x > 1 else x
+
+
+def _ease_out(x: float) -> float:
+    return 1 - (1 - _clamp(x)) ** 3
+
+
+def _ease_back(x: float) -> float:
+    """Ease out with a small overshoot (about 5%), for a pop."""
+    x = _clamp(x)
+    c = 1.70158
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+
+def _fade(img: Image.Image, a: float) -> Image.Image:
+    if a >= 1:
+        return img
+    out = img.copy()
+    out.putalpha(img.getchannel("A").point(lambda p: int(p * a)))
+    return out
+
+
+def _scaled(img: Image.Image, s: float) -> tuple[Image.Image, int, int]:
+    """Image scaled about its centre: (image, dx, dy) to paste it at."""
+    if abs(s - 1) < 1e-3:
+        return img, 0, 0
+    w, h = max(1, int(img.width * s)), max(1, int(img.height * s))
+    return img.resize((w, h), Image.BILINEAR), (img.width - w) // 2, (img.height - h) // 2
+
+
+CARD_IN = 0.35      # card pops in over this long at the start of each beat
+LINE_GAP = 0.14     # card lines appear one after another
+STAMP_AT, STAMP_IN = 0.2, 0.22   # verdict stamp slams down
+BAR_AT, BAR_IN, BAR_GAP = 0.45, 0.6, 0.35  # chart bars grow one after another
+HOP = 0.32          # the host hops when a beat starts
+
+
+class Scene:
+    """Everything that is drawn for one beat, prepared once; frame(t) gives the picture at t seconds into it."""
+
+    def __init__(self, v: dict, beat: dict, mouth: list[bool] | None = None):
+        self.v, self.beat, self.kind = v, beat, beat["kind"]
+        self.mouth = mouth or []
+        self.bg = _background_tall()
+        self.header = _header_layer()
+        self.chart = v["chart"] if beat.get("show") == "chart" else None
+        self.stamp = _stamp_layer(v["verdict"]) if self.kind == "verdict" else None
+        self.hosts = {m: draw_host(POSE[self.kind], m, height=HOST_BOX[3] - HOST_BOX[1]) for m in (False, True)}
+        self.steps: list[Image.Image] = []   # card with 0, 1, 2 ... lines shown
+        self.line_start = 0.18
+        if self.chart:
+            self.base = _chart_base(self.chart)
+            self.steps = [self.base]
+        else:
+            base, d = _layer()
+            if self.kind == "verdict":
+                _box(d)
+                lines = []
+                if beat.get("card"):
+                    f = font("bold", 46)
+                    wrapped = _wrap(ImageDraw.Draw(base), beat["card"], f, CARD[2] - CARD[0] - 100)[:2]
+                    y = CARD[3] - 36 - 56 * len(wrapped)
+                    for line in wrapped:
+                        lines.append((line, f, (W - ImageDraw.Draw(base).textlength(line, font=f)) / 2, y))
+                        y += 56
+                colour = (255, 255, 255)
+                self.line_start = STAMP_AT + STAMP_IN + 0.45
+            else:
+                tag = {"hook": "", "claim": "VIRAL CLAIM", "check": "HUMNE CHECK KIYA", "takeaway": "SEEKH"}[self.kind]
+                tag_colour = {"claim": (220, 38, 38), "check": (38, 132, 255),
+                              "takeaway": (34, 160, 74)}.get(self.kind, (0, 0, 0))
+                _box(d, tag, tag_colour)
+                if self.kind == "takeaway":
+                    f = font("bold", 32)
+                    d.text(((W - d.textlength(EDUCATION_LINE, font=f)) / 2, CARD[3] - 70), EDUCATION_LINE, font=f,
+                           fill=(200, 210, 230))
+                colour = (255, 214, 0) if self.kind == "hook" else (255, 255, 255)
+                lines = _card_lines(beat.get("card", ""), bool(tag), 60 if self.kind == "takeaway" else 0) \
+                    if beat.get("card") else []
+            self.steps = [base]
+            for line, f, x, y in lines:
+                nxt = self.steps[-1].copy()
+                _Shifted(ImageDraw.Draw(nxt), -BAND[1]).text((x, y), line, font=f, fill=colour)
+                self.steps.append(nxt)
+        self._final: Image.Image | None = None
+
+    def card(self, t: float) -> Image.Image:
+        """The card layer at t (before the pop-in transform)."""
+        if self.chart:
+            n = len(self.chart["bars"][:4])
+            grow = [_ease_out((t - BAR_AT - i * BAR_GAP) / BAR_IN) for i in range(n)]
+            show = [_clamp((t - BAR_AT - i * BAR_GAP - BAR_IN) / 0.15) for i in range(n)]
+            if all(x >= 1 for x in grow + show):
+                if self._final is None:
+                    self._final = self.base.copy()
+                    _chart_bars(self._final, self.chart, grow, show)
+                return self._final
+            img = self.base.copy()
+            _chart_bars(img, self.chart, grow, show)
+            return img
+        k = (t - self.line_start) / LINE_GAP
+        shown = len(self.steps) - 1
+        if k >= shown:
+            img = self.steps[-1]
+        else:
+            done = max(0, int(k))
+            frac = _clamp((k - done) * LINE_GAP / 0.12)
+            img = self.steps[done] if frac <= 0 else Image.blend(self.steps[done], self.steps[done + 1], frac)
+        return img
+
+    def shake(self, t: float) -> tuple[int, int]:
+        """The whole picture shakes for a moment when the verdict stamp lands."""
+        hit = STAMP_AT + STAMP_IN
+        if self.stamp is None or not hit <= t < hit + 0.45:
+            return 0, 0
+        amp = 16 * math.exp(-(t - hit) * 9)
+        return int(amp * math.sin(t * 95)), int(amp * math.cos(t * 71))
+
+    def frame(self, t: float, reel_t: float = 0.0, reel_total: float = 0.0, mouth_open: bool | None = None) -> Image.Image:
+        off = int(reel_t * 14) % 90  # graph paper drifts slowly upwards
+        img = self.bg.crop((0, off, W, off + H))
+        sx, sy = self.shake(t)
+        # Card: pops in (scale with a little overshoot, fade, slide up), then the hook card breathes.
+        e = _clamp(t / CARD_IN)
+        s = 0.86 + 0.14 * _ease_back(e)
+        if self.kind == "hook" and e >= 1:
+            s = 1 + 0.015 * math.sin(2 * math.pi * (t - CARD_IN) / 1.2)
+        card, dx, dy = _scaled(self.card(t), s)
+        card = _fade(card, _clamp(t / 0.18))
+        img.paste(card, (dx + sx, BAND[1] + dy + sy + int((1 - _ease_out(e)) * 60)), card)
+        if self.stamp is not None and t >= STAMP_AT:  # stamp starts big and slams down onto the card
+            p = _clamp((t - STAMP_AT) / STAMP_IN)
+            stamp, _, _ = _scaled(self.stamp, 2.0 - 1.0 * p * p)
+            stamp = _fade(stamp, min(1.0, p * 2.5))
+            img.paste(stamp, (STAMP_CENTRE[0] - stamp.width // 2 + sx, STAMP_CENTRE[1] - stamp.height // 2 + sy), stamp)
+        # Host: hops at the start of the beat, then bobs gently; mouth follows the voice.
+        if mouth_open is None:
+            fi = int(t * FPS)
+            mouth_open = self.mouth[fi] if fi < len(self.mouth) else False
+        host = self.hosts[bool(mouth_open)]
+        hop = -int(38 * math.sin(math.pi * t / HOP)) if t < HOP else 0
+        bob = int(7 * math.sin(2 * math.pi * t / 1.5))
+        img.paste(host, ((W - host.width) // 2 + sx, HOST_BOX[1] + hop + bob + sy), host)
+        img.paste(self.header, (0, 0), self.header)
+        if reel_total > 0:  # thin progress line along the top edge
+            ImageDraw.Draw(img).rectangle([0, 0, int(W * _clamp(reel_t / reel_total)), 9], fill=(255, 196, 0))
+        return img
+
+
+_BG_CACHE: dict[str, Image.Image] = {}
+
+
+def _background_tall() -> Image.Image:
+    """Background 90 px taller than the frame, so the grid can drift by cropping."""
+    if "bg" not in _BG_CACHE:
+        img = Image.new("RGB", (W, H + 90), BG_TOP)
+        d = ImageDraw.Draw(img)
+        for y in range(H + 90):
+            t = min(1.0, y / (H - 1))
+            d.line([(0, y), (W, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOTTOM)))
+        for x in range(0, W, 90):  # faint grid, like graph paper: "we check the numbers"
+            d.line([(x, 0), (x, H + 90)], fill=(28, 38, 66), width=1)
+        for y in range(0, H + 90, 90):
+            d.line([(0, y), (W, y)], fill=(28, 38, 66), width=1)
+        _BG_CACHE["bg"] = img
+    return _BG_CACHE["bg"]
+
+
+def _header_layer() -> Image.Image:
+    if "header" not in _BG_CACHE:
+        img = Image.new("RGBA", (W, 160), (0, 0, 0, 0))
+        _header(ImageDraw.Draw(img))
+        _BG_CACHE["header"] = img
+    return _BG_CACHE["header"]
 
 
 def draw_frame(v: dict, beat: dict, mouth_open: bool) -> Image.Image:
-    img = _background()
-    d = ImageDraw.Draw(img)
-    _header(d)
-    kind = beat["kind"]
-    if kind == "verdict":
-        l, t, r, b = CARD
-        d.rounded_rectangle([l, t, r, b], radius=36, fill=(30, 42, 78), outline=(70, 90, 140), width=4)
-        _stamp(img, v["verdict"])
-        if beat.get("card"):
-            f = font("bold", 46)
-            lines = _wrap(d, beat["card"], f, r - l - 100)[:2]
-            y = b - 36 - 56 * len(lines)
-            for line in lines:
-                lw = d.textlength(line, font=f)
-                d.text(((l + r - lw) / 2, y), line, font=f, fill=(255, 255, 255))
-                y += 56
-    elif beat.get("show") == "chart":
-        _chart(d, v["chart"])
-    else:
-        tag = {"hook": "", "claim": "VIRAL CLAIM", "check": "HUMNE CHECK KIYA", "takeaway": "SEEKH"}[kind]
-        tag_colour = {"claim": (220, 38, 38), "check": (38, 132, 255), "takeaway": (34, 160, 74)}.get(kind, (0, 0, 0))
-        colour = (255, 214, 0) if kind == "hook" else (255, 255, 255)
-        _card(d, tag, tag_colour, beat.get("card", ""), colour, reserve=60 if kind == "takeaway" else 0)
-    if kind == "takeaway":
-        f = font("bold", 32)
-        tw = d.textlength(EDUCATION_LINE, font=f)
-        d.text(((W - tw) / 2, CARD[3] - 70), EDUCATION_LINE, font=f, fill=(200, 210, 230))
-    host = draw_host(POSE[kind], mouth_open, height=HOST_BOX[3] - HOST_BOX[1])
-    img.paste(host, ((W - host.width) // 2, HOST_BOX[1]), host)
-    return img
+    """The beat's picture once everything has appeared (used for the cover and the tests)."""
+    return Scene(v, beat).frame(30.0, mouth_open=mouth_open)
+
 
 
 # ---------- captions, clips ----------
@@ -376,29 +578,82 @@ def write_ass(subtitle: str, duration: float, path: Path) -> None:
     lines = [ASS_HEAD.format(font=config.env("SUBTITLE_FONT", "Noto Sans"), margin=CAPTION_MARGIN_V)]
     for c in chunks:
         span = duration * len(c) / total
-        lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + span)},Cap,,0,0,0,,{{\\fad(60,0)}}{_ass_escape(c)}")
+        lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + span)},Cap,,0,0,0,,{{\\fad(60,0)\\fscx85\\fscy85\\t(0,120,\\fscx100\\fscy100)}}{_ass_escape(c)}")  # pops in
         t += span
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def render_beat(v: dict, i: int, beat: dict, audio: Path, audio_dur: float, work: Path) -> tuple[Path, float]:
-    """One beat: closed/open-mouth frames flicked while the voice talks, captions burned in."""
+def mouth_track(audio: Path, audio_dur: float, frames: int) -> list[bool]:
+    """Mouth open/closed for each frame, from how loud the voice is in that frame. Silent audio (the offline
+    test voice) falls back to a steady talking pattern while the line lasts."""
+    import subprocess
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    per = 16000 // FPS
+    levels = []
+    for f in range(frames):
+        chunk = raw[f * per * 2:(f + 1) * per * 2]
+        n = len(chunk) // 2
+        if not n:
+            levels.append(0.0)
+            continue
+        vals = memoryview(chunk).cast("h")
+        levels.append(math.sqrt(sum(x * x for x in vals) / n))
+    peak = max(levels, default=0.0)
+    if peak < 50:  # silence
+        return [(f / FPS) < audio_dur and (f / FPS) % 0.3 < 0.15 for f in range(frames)]
+    opened = [x > 0.3 * peak for x in levels]
+    # A mouth that flips every frame looks like flicker; hold each state at least 2 frames.
+    for f in range(1, frames - 1):
+        if opened[f] != opened[f - 1] and opened[f] != opened[f + 1]:
+            opened[f] = opened[f - 1]
+    return opened
+
+
+def beat_events(v: dict, beat: dict, start: float, first: bool) -> list[tuple[str, float]]:
+    """Sound effects for one beat, as (kind, seconds into the reel): whoosh on the change, pops as things land."""
+    ev: list[tuple[str, float]] = []
+    if not first:
+        ev.append(("whoosh", max(0.0, start - 0.25)))  # WHOOSH_LEAD: the swish peaks as the card arrives
+    ev.append(("pop", start + 0.05))
+    if beat["kind"] == "verdict":
+        ev.append(("pop", start + STAMP_AT + STAMP_IN))
+    elif beat.get("show") == "chart":
+        n = len(v["chart"]["bars"][:4])
+        ev += [("pop", start + BAR_AT + i * BAR_GAP + BAR_IN) for i in range(n)]
+    return ev
+
+
+def render_beat(v: dict, i: int, beat: dict, audio: Path, audio_dur: float, work: Path,
+                reel_start: float = 0.0, reel_total: float = 0.0) -> tuple[Path, float]:
+    """One beat, animated frame by frame and piped into ffmpeg, with its voice and captions."""
+    import subprocess
+
     dur = audio_dur + TAIL_PAD
-    closed, opened = work / f"b{i}_closed.png", work / f"b{i}_open.png"
-    draw_frame(v, beat, False).save(closed)
-    draw_frame(v, beat, True).save(opened)
+    frames = int(math.ceil(dur * FPS))
+    scene = Scene(v, beat, mouth_track(audio, audio_dur, frames))
     ass = work / f"b{i}.ass"
     write_ass(beat["subtitle"], audio_dur, ass)
     out = work / f"b{i}.mp4"
-    # Mouth open for 0.15 s of every 0.3 s while speaking, closed in the pause at the end.
-    vf = (f"[0:v][1:v]overlay=enable='lt(t,{audio_dur:.2f})*lt(mod(t,0.3),0.15)',"
-          f"ass={ass.name},format=yuv420p[v];[2:a]aresample=48000,apad[a]")
-    _run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(FPS), "-i", closed.name,
-          "-loop", "1", "-framerate", str(FPS), "-i", opened.name, "-i", str(audio.resolve()),
-          "-filter_complex", vf, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
-          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
-          "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out.name], cwd=work)
-    return out, dur
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-i", str(audio.resolve()),
+           "-filter_complex", f"[0:v]ass={ass.name},format=yuv420p[v];[1:a]aresample=48000,apad[a]",
+           "-map", "[v]", "-map", "[a]", "-t", f"{frames / FPS:.3f}",
+           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out.name]
+    proc = subprocess.Popen(cmd, cwd=work, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+    try:
+        for f in range(frames):
+            t = f / FPS
+            proc.stdin.write(scene.frame(t, reel_start + t, reel_total).tobytes())
+        proc.stdin.close()
+    except BrokenPipeError:
+        pass
+    err = proc.stderr.read().decode(errors="replace")
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed on beat {i}: {err.strip()[-500:]}")
+    return out, frames / FPS
 
 
 def write_srt(v: dict, durs: list[float], path: Path) -> None:
@@ -438,6 +693,20 @@ def upload_details(v: dict, seconds: float) -> str:
     )
 
 
+def loudness(path: Path) -> dict:
+    """Mean and peak level of the final mix in dB, so a run shows the music didn't swamp the voice."""
+    import subprocess
+
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "volumedetect", "-vn", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    out = {}
+    for key in ("mean_volume", "max_volume"):
+        m = re.search(key + r": (-?[\d.]+) dB", r.stderr)
+        if m:
+            out[key.split("_")[0] + "_db"] = float(m.group(1))
+    return out
+
+
 def make_reel(path: Path, out_root: Path) -> dict:
     v = load(path)
     out = out_root / v["id"]
@@ -445,21 +714,32 @@ def make_reel(path: Path, out_root: Path) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     scenes = [{"narration_tts": b["say"], "subtitle": b["subtitle"]} for b in v["beats"]]
     audios = synthesize(scenes, work / "voice")
-    clips, durs = [], []
+    planned = [math.ceil((adur + TAIL_PAD) * FPS) / FPS for _, adur in audios]
+    total = sum(planned)
+    clips, durs, events = [], [], []
+    start = 0.0
     for i, (beat, (audio, adur)) in enumerate(zip(v["beats"], audios)):
-        clip, dur = render_beat(v, i, beat, audio, adur, work)
+        clip, dur = render_beat(v, i, beat, audio, adur, work, start, total)
         clips.append(clip)
         durs.append(dur)
+        events += beat_events(v, beat, start, i == 0)
+        start += dur
     seconds = sum(durs)
     (work / "concat.txt").write_text("".join(f"file '{c.name}'\n" for c in clips), encoding="utf-8")
-    reel = out / "reel.mp4"
+    joined = work / "joined.mp4"
     _run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "concat.txt",
-          "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(reel.resolve())], cwd=work)
+          "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", str(joined.resolve())], cwd=work)
+    # Background music: our own track, made by pipeline/music.py, so no licence or copyright claim to worry about.
+    track = make_track(work / "music.wav", seconds + 0.5)
+    reel = out / "reel.mp4"
+    mix_audio(joined, reel, work, events, track=track, music_volume=MUSIC_LEVEL)
     draw_frame(v, v["beats"][0], False).save(out / "cover.jpg", quality=90)
     write_srt(v, durs, out / "captions.srt")
     (out / "upload_details.txt").write_text(upload_details(v, seconds), encoding="utf-8")
     run = {"id": v["id"], "verdict": v["verdict"], "seconds": round(seconds, 1),
-           "beats": [round(x, 2) for x in durs], "offline_test": config.OFFLINE_TEST}
+           "beats": [round(x, 2) for x in durs], "offline_test": config.OFFLINE_TEST,
+           "music": "own track (pipeline/music.py)", "music_volume": MUSIC_LEVEL,
+           "sound_effects": len(events), "loudness": loudness(reel)}
     (out / "run.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
     log.info("Made %s: %.1f s, verdict %s", reel, seconds, v["verdict"])
     # The reel is still saved so it can be watched, but a wrong length fails the run.

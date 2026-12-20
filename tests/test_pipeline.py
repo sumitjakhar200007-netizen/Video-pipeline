@@ -1966,3 +1966,9 @@ def test_assemble_records_scene_starts_and_mixes_sound(tmp_path, monkeypatch):
     out = video.assemble([img, img], audios, scenes, tmp_path / "w", tmp_path / "v.mp4")
     assert out.exists() and scenes[0]["start"] == 0 and scenes[1]["start"] > 4.5
     assert (tmp_path / "w" / "sfx_whoosh.wav").exists() and (tmp_path / "w" / "sfx_pop.wav").exists()
+
+
+def test_mix_filter_music_volume_can_be_set():
+    f = video.mix_filter([], True, {}, False, music_volume=0.12)
+    assert "[1:a]volume=0.12," in f
+    assert f"[1:a]volume={video.MUSIC_VOLUME}," in video.mix_filter([], True, {}, False)

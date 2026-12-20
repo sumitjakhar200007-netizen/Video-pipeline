@@ -20,3 +20,7 @@ check beat to show the chart instead of a card.
 
 Rules the checker enforces: education only, no buy or sell calls, no tips, no "link in bio", no "comment karo",
 no Telegram or WhatsApp groups, no "guaranteed" or "pakka profit". Keep the creator of the original reel unnamed.
+
+Music and animation need nothing in the verdict file: every reel gets the same original background track
+(`pipeline/music.py`, no licence needed) and the same moves. A chart's numbers appear only once its bar has finished
+growing, so the number lock above still covers everything on screen.

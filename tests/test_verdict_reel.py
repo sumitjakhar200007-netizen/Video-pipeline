@@ -106,3 +106,83 @@ def test_upload_details_say_ai_and_education():
     text = vr.upload_details(v, 40.0)
     assert "Education only" in text and "AI" in text
     assert "@" not in text
+
+
+# ---------- animation, music, sound ----------
+
+def _scene(kind="verdict", path=None):
+    v = json.loads((path or FILES[0]).read_text(encoding="utf-8"))
+    beat = next(b for b in v["beats"] if b["kind"] == kind)
+    return v, beat, vr.Scene(v, beat)
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
+def test_every_beat_animates_at_many_moments(path):
+    v = json.loads(path.read_text(encoding="utf-8"))
+    for beat in v["beats"]:
+        scene = vr.Scene(v, beat, [True, False] * 100)
+        for t in (0.0, 0.1, 0.3, 0.5, 1.0, 2.0, 5.0):
+            img = scene.frame(t, t, 40.0)
+            assert img.size == (vr.W, vr.H)
+
+
+def test_card_starts_hidden_and_settles():
+    v, beat, scene = _scene("claim")
+    start = scene.frame(0.0, mouth_open=False)
+    end = scene.frame(30.0, mouth_open=False)
+    assert start.tobytes() != end.tobytes()
+    assert scene.card(29.0).tobytes() == scene.card(30.0).tobytes()  # the card is still once settled (host bobs)
+
+
+def test_draw_frame_is_the_settled_picture():
+    v, beat, scene = _scene("takeaway")
+    assert vr.draw_frame(v, beat, False).tobytes() == scene.frame(30.0, mouth_open=False).tobytes()
+
+
+def test_chart_values_appear_only_after_their_bar_is_full():
+    path = next(p for p in FILES if any(b.get("show") == "chart" for b in json.loads(p.read_text())["beats"]))
+    v = json.loads(path.read_text(encoding="utf-8"))
+    beat = next(b for b in v["beats"] if b.get("show") == "chart")
+    scene = vr.Scene(v, beat)
+    n = len(v["chart"]["bars"])
+    # Halfway through the first bar's growth no value is drawn: the card equals the bars-only drawing.
+    t = vr.BAR_AT + vr.BAR_IN / 2
+    bars_only = scene.base.copy()
+    grow = [vr._ease_out((t - vr.BAR_AT - i * vr.BAR_GAP) / vr.BAR_IN) for i in range(n)]
+    vr._chart_bars(bars_only, v["chart"], grow, [0.0] * n)
+    assert scene.card(t).tobytes() == bars_only.tobytes()
+    # At the end every value is shown.
+    full = scene.base.copy()
+    vr._chart_bars(full, v["chart"], [1.0] * n, [1.0] * n)
+    assert scene.card(30.0).tobytes() == full.tobytes()
+
+
+def test_stamp_lands_with_a_shake_then_stops():
+    _, _, scene = _scene("verdict")
+    hit = vr.STAMP_AT + vr.STAMP_IN
+    assert scene.shake(hit - 0.05) == (0, 0)
+    assert scene.shake(hit + 0.02) != (0, 0)
+    assert scene.shake(hit + 1.0) == (0, 0)
+
+
+def test_sound_events_follow_the_animation():
+    v = json.loads(FILES[0].read_text(encoding="utf-8"))
+    first = vr.beat_events(v, v["beats"][0], 0.0, True)
+    assert first == [("pop", 0.05)]  # no whoosh before the first beat
+    verdict = next(b for b in v["beats"] if b["kind"] == "verdict")
+    ev = vr.beat_events(v, verdict, 20.0, False)
+    assert ("whoosh", 19.75) in ev and ("pop", round(20.0 + vr.STAMP_AT + vr.STAMP_IN, 6)) in \
+        [(k, round(t, 6)) for k, t in ev]
+    chart = next((b for b in v["beats"] if b.get("show") == "chart"), None)
+    if chart:
+        pops = [t for k, t in vr.beat_events(v, chart, 10.0, False) if k == "pop"]
+        assert len(pops) == 1 + len(v["chart"]["bars"])
+
+
+def test_captions_pop_in():
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "x.ass"
+        vr.write_ass("Ek do teen char paanch chhe", 3.0, p)
+        text = p.read_text(encoding="utf-8")
+    assert "\\fscx85" in text and "\\t(0,120,\\fscx100\\fscy100)" in text
