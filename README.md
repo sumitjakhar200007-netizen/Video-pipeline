@@ -100,3 +100,32 @@ Each run also takes about as long as a Hindi run (the 12 Dec Hindi What If run t
 | `EN_SHOTS_PER_SCENE` | 2 | 1 turns the two-shot edit off |
 
 Offline test: `OFFLINE_TEST=true VIDEO_FORMAT=whatif_en python -m pipeline.main`.
+
+## Fourth series: "Reel Ka Sach" verdict reels (faceless, 25 to 50 seconds)
+Short 9:16 reels that give our verdict (SACH / AADHA SACH / JHOOTH) on a viral money-making reel, using our own
+backtest numbers. Hinglish voice (free Edge voice `hi-IN-MadhurNeural`), a code-drawn host with a yellow cap, cards,
+one chart, burned-in captions and an `.srt` file. No AI writer and no image service, so no keys and no quota.
+
+English versions use `"lang": "en"` (files ending `-en.json`): Indian English voice `en-IN-PrabhatNeural`, the series
+name "REEL REALITY CHECK", and TRUE / HALF TRUE / FALSE on the stamp. Every reel, in either language, ends with a
+short "send us a money reel you doubt" beat that also shows the education line; it promises nothing, since we pick
+which reels to test.
+
+Each reel comes from one checked file in `verdicts/` (format in `verdicts/README.md`). The checker refuses a file if a
+number appears that is not in its `numbers` list, if it has buy/sell/tip/"link in bio"/"comment karo" wording, if it
+tags anyone with `@`, or if the verdict shows up before the verdict beat. The last two cards show
+"Education only. Not investment advice." and the upload details say the voice is AI.
+
+- Test by hand: `OFFLINE_TEST=true python -m pipeline.verdict_reel verdicts/gold-first-red-candle.json` (silent audio).
+- Real voice: Actions → Make verdict reel → Run workflow (empty = all files). It also runs by itself on a pull request
+  that changes `verdicts/` or the reel code. Download **verdict-reels** from the run's Artifacts: each folder has
+  `reel.mp4`, `cover.jpg`, `captions.srt` and `upload_details.txt`.
+- Nothing is posted anywhere. Posting is by hand; turn on the platform's AI label when posting.
+- Animation: each card pops in and its lines appear one by one, chart bars grow before their numbers show (so no
+  in-between number is ever on screen), the verdict stamp slams down with a short shake, the host hops at each new
+  beat and bobs while talking (mouth follows the voice), the grid drifts, and a thin progress bar runs along the top.
+  Captions pop in. Sound effects: a soft whoosh on each change and a pop as cards, bars and the stamp land.
+- Music: our own track, made by code in `pipeline/music.py` (A minor, 100 BPM, pad, bass, pluck and light drums; no
+  samples, no downloads). Because we made it, it needs no licence and can't get a copyright claim on YouTube,
+  Instagram or Facebook. It plays at `MUSIC_LEVEL` (0.12), roughly 17 to 19 dB under the voice; each run's `run.json`
+  and the Actions summary show the mix level. Hear it alone with `python -m pipeline.music music.wav 45`.

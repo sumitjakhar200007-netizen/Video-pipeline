@@ -240,12 +240,13 @@ def sound_events(scenes: list[dict], starts: list[float]) -> list[tuple[str, flo
     return events
 
 
-def mix_filter(events: list[tuple[str, float]], music: bool, sfx_inputs: dict[str, int], voice_fx: bool) -> str:
+def mix_filter(events: list[tuple[str, float]], music: bool, sfx_inputs: dict[str, int], voice_fx: bool,
+               music_volume: float | None = None) -> str:
     """The final audio graph: voice (input 0) polished, plus music and sound effects at fixed low levels."""
     parts = [f"[0:a]{VOICE_FILTER + ',' if voice_fx else ''}aresample=48000[v]"]
     mix = ["[v]"]
     if music:
-        parts.append(f"[1:a]volume={MUSIC_VOLUME},aresample=48000[m]")
+        parts.append(f"[1:a]volume={MUSIC_VOLUME if music_volume is None else music_volume},aresample=48000[m]")
         mix.append("[m]")
     for kind, idx in sfx_inputs.items():
         times = [t for k, t in events if k == kind]
@@ -267,8 +268,11 @@ def mix_filter(events: list[tuple[str, float]], music: bool, sfx_inputs: dict[st
     return ";".join(parts)
 
 
-def mix_audio(joined: Path, final: Path, work: Path, events: list[tuple[str, float]]) -> None:
-    music = sorted(p for p in config.MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".ogg"))
+def mix_audio(joined: Path, final: Path, work: Path, events: list[tuple[str, float]], track: Path | None = None,
+              music_volume: float | None = None) -> None:
+    """`track`: use this music instead of a random one from assets/music (the verdict reels pass their own)."""
+    music = [track] if track else sorted(
+        p for p in config.MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".ogg"))
     sfx = config.env_bool("SFX", True)
     voice_fx = config.env_bool("VOICE_FX", True)
     if not music and not (sfx and events) and not voice_fx:
@@ -289,7 +293,7 @@ def mix_audio(joined: Path, final: Path, work: Path, events: list[tuple[str, flo
                 _run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", src, "-ac", "2", str(path)])
                 sfx_inputs[kind] = 1 + bool(music) + len(sfx_inputs)
                 cmd += ["-i", str(path)]
-    graph = mix_filter(events if sfx else [], bool(music), sfx_inputs, voice_fx)
+    graph = mix_filter(events if sfx else [], bool(music), sfx_inputs, voice_fx, music_volume)
     script = work / "mix_filter.txt"  # long graphs go in a file: a command line has a length limit
     script.write_text(graph, encoding="utf-8")
     cmd += ["-filter_complex_script", str(script), "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac",

@@ -1,0 +1,43 @@
+{
+  "id": "gold-first-red-candle",
+  "lang": "hi",
+  "verdict": "JHOOTH",
+  "checked_on": "2026-12-18",
+  "source": "Our backtest report gold_redcandle_1218 (XAUUSD 30-min, Nov 2021 to Dec 2026, MCX Gold Mini costs)",
+  "numbers": ["92%", "5 saal", "30 minute", "6", "7", "16 versions", "Jul 2024", "Dec 2026", "71 trades", "35.2%",
+              "-2.1%", "19.7%", "42%"],
+  "title": "Gold mein 92% win rate wala setup? Humne test kiya",
+  "caption": "Ek viral reel ne gold ke 30 minute chart pe 92% win rate ka claim kiya. Humne fixed rules aur MCX costs ke saath 5 saal ka data chalaya. Jul 2024 se Dec 2026 tak: 71 trades, sirf 35.2% jeete, aur setup ne har saal -2.1% diya. Sirf gold rakhne se 19.7% saalana mila.",
+  "hashtags": ["#ReelKaSach", "#Gold", "#Backtest", "#TradingMyth", "#MythVsFact"],
+  "chart": {
+    "title": "Saalana return, Jul 2024 se Dec 2026",
+    "unit": "%",
+    "note": "Humara backtest, MCX Gold Mini costs ke saath",
+    "bars": [{"label": "Ye setup", "value": -2.1}, {"label": "Sirf gold rakha", "value": 19.7}]
+  },
+  "beats": [
+    {"kind": "hook",
+     "say": "Gold में 92 percent win rate वाला setup? हमने 5 साल के data पे चला के देखा।",
+     "subtitle": "Gold mein 92 percent win rate wala setup? Humne 5 saal ke data pe chala ke dekha.",
+     "card": "92% WIN RATE?"},
+    {"kind": "claim",
+     "say": "Reel कहती है, 30 minute chart पे 6 या 7 green candles के बाद पहली red candle आए, तो उसी zone से trade लो।",
+     "subtitle": "Reel kehti hai, 30 minute chart pe 6 ya 7 green candles ke baad pehli red candle aaye, toh usi zone se trade lo.",
+     "card": "6-7 green ke baad pehli red candle"},
+    {"kind": "check",
+     "say": "हमने rules fix किए, MCX के costs जोड़े, और 16 versions test किए। Jul 2024 से Dec 2026 तक, 71 trades में सिर्फ 35.2 percent जीते।",
+     "subtitle": "Humne rules fix kiye, MCX ke costs jode, aur 16 versions test kiye. Jul 2024 se Dec 2026 tak, 71 trades mein sirf 35.2 percent jeete.",
+     "card": "71 trades. Sirf 35.2% jeete."},
+    {"kind": "check", "show": "chart",
+     "say": "और पैसा? Setup ने हर साल minus 2.1 percent दिया, जबकि सिर्फ gold रख के बैठने से 19.7 percent मिला।",
+     "subtitle": "Aur paisa? Setup ne har saal minus 2.1 percent diya, jabki sirf gold rakh ke baithne se 19.7 percent mila."},
+    {"kind": "verdict",
+     "say": "Verdict, झूठ। 92 percent तो दूर, कोई भी version 42 percent तक नहीं पहुँचा।",
+     "subtitle": "Verdict: jhooth. 92 percent toh door, koi bhi version 42 percent tak nahi pahuncha.",
+     "card": "Best version bhi 42% tak nahi pahuncha"},
+    {"kind": "takeaway",
+     "say": "सीख, win rate नहीं, costs के बाद का return देखो।",
+     "subtitle": "Seekh: win rate nahi, costs ke baad ka return dekho.",
+     "card": "Win rate nahi, costs ke baad ka return dekho"}
+  ]
+}

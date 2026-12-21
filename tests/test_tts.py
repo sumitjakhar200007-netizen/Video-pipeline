@@ -81,3 +81,23 @@ def test_offline_mode_never_waits(fake, tmp_path, monkeypatch):
     monkeypatch.setattr(tts, "_silent", lambda s, p: p.write_bytes(b"x"))
     tts.synthesize(_scenes(3), tmp_path)
     assert fake["sleeps"] == [] and fake["calls"] == []
+
+
+def test_voice_rate_and_fallback_can_be_given_per_call(monkeypatch, tmp_path):
+    # The verdict reels pass their own voice, so Hinglish and English reels can be made in one run.
+    calls = []
+
+    async def speak(text, path, voice=None, rate=None):
+        calls.append((voice, rate))
+        if voice == "en-main":
+            raise RuntimeError("closed the connection (close code 1006)")
+        path.write_bytes(b"x" * 2_000)
+
+    monkeypatch.setattr(config, "OFFLINE_TEST", False)
+    monkeypatch.setattr(tts, "_speak", speak)
+    monkeypatch.setattr(tts, "_trim", lambda raw, path: raw)
+    monkeypatch.setattr(tts, "media_duration", lambda p: 2.0)
+    monkeypatch.setattr(tts, "RETRY_WAITS", ())
+    out = tts.synthesize(_scenes(2), tmp_path, voice="en-main", rate="+5%", fallback="en-backup", lang="en")
+    assert len(out) == 2
+    assert calls == [("en-main", "+5%"), ("en-backup", "+5%"), ("en-backup", "+5%")]
