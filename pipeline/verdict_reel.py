@@ -60,7 +60,7 @@ LANGS = {
                        "reels ka sach agli reel mein dikhayenge.",
     },
     "en": {
-        "voice": "en-IN-PrabhatNeural", "rate": "+5%", "fallback": "en-US-AndrewNeural",
+        "voice": "en-IN-PrabhatNeural", "rate": "+15%", "fallback": "en-US-AndrewNeural",
         "series": "REEL REALITY CHECK",
         "tags": {"claim": "VIRAL CLAIM", "check": "WE TESTED IT", "takeaway": "LESSON", "ask": "YOUR TURN"},
         "stamp": {"SACH": "TRUE", "AADHA SACH": "HALF TRUE", "JHOOTH": "FALSE"},

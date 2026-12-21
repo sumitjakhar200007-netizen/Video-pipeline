@@ -46,38 +46,38 @@
   "beats": [
     {
       "kind": "hook",
-      "say": "A gold setup with a 92 percent win rate? We ran it on 5 years of data.",
-      "subtitle": "A gold setup with a 92 percent win rate? We ran it on 5 years of data.",
+      "say": "A gold setup with a 92 percent win rate? We tested 5 years of data.",
+      "subtitle": "A gold setup with a 92 percent win rate? We tested 5 years of data.",
       "card": "92% WIN RATE?"
     },
     {
       "kind": "claim",
-      "say": "The reel says: on the 30 minute chart, after 6 or 7 green candles, trade the first red candle.",
-      "subtitle": "The reel says: on the 30 minute chart, after 6 or 7 green candles, trade the first red candle.",
+      "say": "The reel says: after 6 or 7 green candles on the 30 minute chart, trade the first red one.",
+      "subtitle": "The reel says: after 6 or 7 green candles on the 30 minute chart, trade the first red one.",
       "card": "First red candle after 6-7 greens"
     },
     {
       "kind": "check",
-      "say": "We fixed the rules, added MCX costs and tested 16 versions. From July 2024 to December 2026, only 35.2 percent of 71 trades won.",
-      "subtitle": "We fixed the rules, added MCX costs and tested 16 versions. From July 2024 to December 2026, only 35.2 percent of 71 trades won.",
+      "say": "We fixed the rules, added MCX costs and tested 16 versions. Of 71 trades since July 2024, only 35.2 percent won.",
+      "subtitle": "We fixed the rules, added MCX costs and tested 16 versions. Of 71 trades since July 2024, only 35.2 percent won.",
       "card": "71 trades. Only 35.2% won."
     },
     {
       "kind": "check",
-      "say": "And the money? The setup made minus 2.1 percent a year. Just holding gold made 19.7 percent.",
-      "subtitle": "And the money? The setup made minus 2.1 percent a year. Just holding gold made 19.7 percent.",
+      "say": "The setup lost 2.1 percent a year. Just holding gold made 19.7 percent.",
+      "subtitle": "The setup lost 2.1 percent a year. Just holding gold made 19.7 percent.",
       "show": "chart"
     },
     {
       "kind": "verdict",
-      "say": "Verdict: false. Forget 92 percent. No version even reached 42 percent.",
-      "subtitle": "Verdict: false. Forget 92 percent. No version even reached 42 percent.",
+      "say": "Verdict: false. No version even reached 42 percent.",
+      "subtitle": "Verdict: false. No version even reached 42 percent.",
       "card": "Best version didn't reach 42%"
     },
     {
       "kind": "takeaway",
-      "say": "Lesson: don't chase win rate. Look at the return after costs.",
-      "subtitle": "Lesson: don't chase win rate. Look at the return after costs.",
+      "say": "Lesson: judge the return after costs, not the win rate.",
+      "subtitle": "Lesson: judge the return after costs, not the win rate.",
       "card": "Look at return after costs, not win rate"
     }
   ]

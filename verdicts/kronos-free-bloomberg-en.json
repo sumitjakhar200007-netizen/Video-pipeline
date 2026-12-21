@@ -44,38 +44,38 @@
   "beats": [
     {
       "kind": "hook",
-      "say": "A free Bloomberg terminal? An AI that reads candles and predicts the next move? We tested it on Nifty.",
-      "subtitle": "A free Bloomberg terminal? An AI that reads candles and predicts the next move? We tested it on Nifty.",
+      "say": "A free Bloomberg terminal? An AI that predicts the next candle? We tested it on Nifty.",
+      "subtitle": "A free Bloomberg terminal? An AI that predicts the next candle? We tested it on Nifty.",
       "card": "FREE BLOOMBERG?"
     },
     {
       "kind": "claim",
-      "say": "The reel says Kronos AI learned from 12 billion candles and forecasts 93 percent better.",
-      "subtitle": "The reel says Kronos AI learned from 12 billion candles and forecasts 93 percent better.",
+      "say": "The reel says Kronos learned from 12 billion candles and forecasts 93 percent better.",
+      "subtitle": "The reel says Kronos learned from 12 billion candles and forecasts 93 percent better.",
       "card": "93% better forecasts?"
     },
     {
       "kind": "check",
-      "say": "The model is real and free. But 93 percent is a gain in a research score, not profit. We ran it on Nifty from September 2025 to December 2026.",
-      "subtitle": "The model is real and free. But 93 percent is a gain in a research score, not profit. We ran it on Nifty from September 2025 to December 2026.",
+      "say": "The model is real and free. But 93 percent is a research score gain, not profit.",
+      "subtitle": "The model is real and free. But 93 percent is a research score gain, not profit.",
       "card": "Real model. But 93% isn't profit."
     },
     {
       "kind": "check",
-      "say": "On the 5 minute chart it was right 49 to 51 percent of the time, like a coin toss. After costs, each trade lost about 25 points.",
-      "subtitle": "On the 5 minute chart it was right 49 to 51 percent of the time, like a coin toss. After costs, each trade lost about 25 points.",
+      "say": "On the 5 minute chart it was right 49 to 51 percent of the time, a coin toss. After costs, each trade lost about 25 points.",
+      "subtitle": "On the 5 minute chart it was right 49 to 51 percent of the time, a coin toss. After costs, each trade lost about 25 points.",
       "show": "chart"
     },
     {
       "kind": "verdict",
-      "say": "Verdict: half true. The model is real, but it's no trading shortcut.",
-      "subtitle": "Verdict: half true. The model is real, but it's no trading shortcut.",
+      "say": "Verdict: half true. Real model, but no trading shortcut.",
+      "subtitle": "Verdict: half true. Real model, but no trading shortcut.",
       "card": "Real model, no trading shortcut"
     },
     {
       "kind": "takeaway",
-      "say": "Lesson: a better research score and your profit are two different things.",
-      "subtitle": "Lesson: a better research score and your profit are two different things.",
+      "say": "Lesson: a research score is not your profit.",
+      "subtitle": "Lesson: a research score is not your profit.",
       "card": "A research score is not profit"
     }
   ]
