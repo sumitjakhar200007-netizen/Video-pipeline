@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import config
-from .voice import normalize_tts
+from .voice import normalize_tts, normalize_tts_en
 
 log = logging.getLogger(__name__)
 
@@ -25,10 +25,10 @@ def media_duration(path: Path) -> float:
     return float(out)
 
 
-async def _speak(text: str, path: Path, voice: str | None = None) -> None:
+async def _speak(text: str, path: Path, voice: str | None = None, rate: str | None = None) -> None:
     import edge_tts  # imported lazily so offline tests do not need it
 
-    comm = edge_tts.Communicate(text, voice or config.TTS_VOICE, rate=config.TTS_RATE)
+    comm = edge_tts.Communicate(text, voice or config.TTS_VOICE, rate=rate or config.TTS_RATE)
     await comm.save(str(path))
 
 
@@ -63,22 +63,27 @@ RETRY_WAITS = (5, 15, 30, 60, 120, 180)  # seconds before attempts 2, 3, ...
 RETRY_BUDGET_S = 20 * 60
 
 
-def synthesize(scenes: list[dict], out_dir: Path) -> list[tuple[Path, float]]:
+def synthesize(scenes: list[dict], out_dir: Path, voice: str | None = None, rate: str | None = None,
+               fallback: str | None = None, lang: str | None = None) -> list[tuple[Path, float]]:
+    """`voice`, `rate`, `fallback` and `lang` override the format's settings (the verdict reels pass their own, so
+    Hinglish and English reels can be made in one run). Left out, everything is as before."""
     out_dir.mkdir(parents=True, exist_ok=True)
     results = []
-    voice = config.TTS_VOICE
+    main_voice = voice or config.TTS_VOICE
+    backup = fallback if voice else config.TTS_FALLBACK_VOICE
+    voice = main_voice
     waited = 0.0
     for i, scene in enumerate(scenes):
         path = out_dir / f"scene_{i:03d}.mp3"
-        text = normalize_tts(scene["narration_tts"]) or scene["narration_tts"].strip()
+        clean = normalize_tts_en if lang == "en" else normalize_tts
+        text = clean(scene["narration_tts"]) or scene["narration_tts"].strip()
         if config.OFFLINE_TEST:
             _silent(max(2.0, len(scene["subtitle"].split()) / 2.4), path)
         else:
             last = None
             # The backup voice (English only) is tried only for the first scene, and then kept for the whole video
             # so the voice never changes halfway.
-            voices = [voice] + ([config.TTS_FALLBACK_VOICE]
-                                if i == 0 and config.TTS_FALLBACK_VOICE and voice == config.TTS_VOICE else [])
+            voices = [voice] + ([backup] if i == 0 and backup and voice == main_voice else [])
             done = False
             for v in voices:
                 for attempt in range(len(RETRY_WAITS) + 1):
@@ -90,7 +95,7 @@ def synthesize(scenes: list[dict], out_dir: Path) -> list[tuple[Path, float]]:
                         time.sleep(pause)
                         waited += pause
                     try:
-                        asyncio.run(_speak(text, path, v))
+                        asyncio.run(_speak(text, path, v, rate) if rate else _speak(text, path, v))
                         if path.exists() and path.stat().st_size > 1_000:
                             done = True
                             break

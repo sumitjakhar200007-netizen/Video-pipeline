@@ -1,0 +1,82 @@
+{
+  "id": "kronos-free-bloomberg-en",
+  "lang": "en",
+  "verdict": "AADHA SACH",
+  "checked_on": "2026-12-19",
+  "source": "Our backtest report kronos_1218 (Kronos forecasts on Nifty, 10 Sep 2025 to 17 Dec 2026, futures costs)",
+  "numbers": [
+    "12 billion",
+    "93%",
+    "10 Sep 2025",
+    "Dec 2026",
+    "5 minute",
+    "49",
+    "51",
+    "49.4%",
+    "50%",
+    "25 points"
+  ],
+  "title": "Kronos AI: a free Bloomberg terminal? We tested it on Nifty",
+  "caption": "A viral reel called Kronos AI a free Bloomberg terminal with 93% better forecasts. The model is real and free, but 93% is a gain in a research score, not profit. We ran it on Nifty from 10 Sep 2025 to Dec 2026: on the 5 minute chart it was right 49 to 51 percent of the time, and each trade lost about 25 points after costs.",
+  "hashtags": [
+    "#ReelRealityCheck",
+    "#AI",
+    "#Nifty",
+    "#Backtest",
+    "#MythVsFact"
+  ],
+  "chart": {
+    "title": "Next 5 minute move: how often right? (%)",
+    "unit": "%",
+    "note": "Our test, 10 Sep 2025 to Dec 2026",
+    "bars": [
+      {
+        "label": "Kronos AI",
+        "value": 49.4,
+        "highlight": true
+      },
+      {
+        "label": "Coin toss",
+        "value": 50
+      }
+    ]
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "A free Bloomberg terminal? An AI that reads candles and predicts the next move? We tested it on Nifty.",
+      "subtitle": "A free Bloomberg terminal? An AI that reads candles and predicts the next move? We tested it on Nifty.",
+      "card": "FREE BLOOMBERG?"
+    },
+    {
+      "kind": "claim",
+      "say": "The reel says Kronos AI learned from 12 billion candles and forecasts 93 percent better.",
+      "subtitle": "The reel says Kronos AI learned from 12 billion candles and forecasts 93 percent better.",
+      "card": "93% better forecasts?"
+    },
+    {
+      "kind": "check",
+      "say": "The model is real and free. But 93 percent is a gain in a research score, not profit. We ran it on Nifty from September 2025 to December 2026.",
+      "subtitle": "The model is real and free. But 93 percent is a gain in a research score, not profit. We ran it on Nifty from September 2025 to December 2026.",
+      "card": "Real model. But 93% isn't profit."
+    },
+    {
+      "kind": "check",
+      "say": "On the 5 minute chart it was right 49 to 51 percent of the time, like a coin toss. After costs, each trade lost about 25 points.",
+      "subtitle": "On the 5 minute chart it was right 49 to 51 percent of the time, like a coin toss. After costs, each trade lost about 25 points.",
+      "show": "chart"
+    },
+    {
+      "kind": "verdict",
+      "say": "Verdict: half true. The model is real, but it's no trading shortcut.",
+      "subtitle": "Verdict: half true. The model is real, but it's no trading shortcut.",
+      "card": "Real model, no trading shortcut"
+    },
+    {
+      "kind": "takeaway",
+      "say": "Lesson: a better research score and your profit are two different things.",
+      "subtitle": "Lesson: a better research score and your profit are two different things.",
+      "card": "A research score is not profit"
+    }
+  ]
+}

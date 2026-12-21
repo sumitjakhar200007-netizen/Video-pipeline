@@ -1,0 +1,83 @@
+{
+  "id": "nifty-vwap-9ema-en",
+  "lang": "en",
+  "verdict": "JHOOTH",
+  "checked_on": "2026-12-18",
+  "source": "Our backtest report nifty_intraday_1218 (Nifty 1-min data Apr 2017 to Dec 2026, today's futures costs)",
+  "numbers": [
+    "85%",
+    "9 EMA",
+    "56.6%",
+    "5 minute",
+    "3 minute",
+    "2017",
+    "2026",
+    "35%",
+    "17.7%",
+    "1 lot",
+    "2.95 lakh",
+    "7.76 lakh"
+  ],
+  "title": "VWAP + 9 EMA, 85% prop firm pass rate? We tested it on Nifty",
+  "caption": "A viral reel claimed an 85% prop firm pass rate with a VWAP and 9 EMA setup, from a US futures backtest. We ran the same rules on Nifty data from 2017 to 2026 with today's futures costs. Before costs 35% of trades won; after costs only 17.7%. With 1 lot, the 5 minute chart lost about 2.95 lakh rupees a year.",
+  "hashtags": [
+    "#ReelRealityCheck",
+    "#Nifty",
+    "#Backtest",
+    "#TradingMyth",
+    "#MythVsFact"
+  ],
+  "chart": {
+    "title": "Yearly loss on 1 lot (Rs lakh), 2017 to 2026",
+    "unit": "",
+    "note": "Our backtest, today's Nifty futures costs",
+    "bars": [
+      {
+        "label": "5 minute chart",
+        "value": -2.95
+      },
+      {
+        "label": "3 minute chart",
+        "value": -7.76
+      }
+    ]
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "An 85 percent prop firm pass rate with VWAP and 9 EMA? We tested it on Nifty.",
+      "subtitle": "An 85 percent prop firm pass rate with VWAP and 9 EMA? We tested it on Nifty.",
+      "card": "85% PASS RATE?"
+    },
+    {
+      "kind": "claim",
+      "say": "The reel's backtest was on US futures, with a 56.6 percent win rate. Entry: 9 EMA crosses above VWAP.",
+      "subtitle": "The reel's backtest was on US futures, with a 56.6 percent win rate. Entry: 9 EMA crosses above VWAP.",
+      "card": "VWAP + 9 EMA = 56.6% wins?"
+    },
+    {
+      "kind": "check",
+      "say": "We ran the same rules on Nifty's 5 minute chart from 2017 to 2026. Before costs, 35 percent won. After costs, only 17.7 percent.",
+      "subtitle": "We ran the same rules on Nifty's 5 minute chart from 2017 to 2026. Before costs, 35 percent won. After costs, only 17.7 percent.",
+      "card": "Only 17.7% won after costs"
+    },
+    {
+      "kind": "check",
+      "say": "With 1 lot, the 5 minute chart lost about 2.95 lakh rupees a year, and the 3 minute chart 7.76 lakh.",
+      "subtitle": "With 1 lot, the 5 minute chart lost about 2.95 lakh rupees a year, and the 3 minute chart 7.76 lakh.",
+      "show": "chart"
+    },
+    {
+      "kind": "verdict",
+      "say": "Verdict: false. The average trade loses money, so an 85 percent pass rate isn't possible.",
+      "subtitle": "Verdict: false. The average trade loses money, so an 85 percent pass rate isn't possible.",
+      "card": "The average trade loses money"
+    },
+    {
+      "kind": "takeaway",
+      "say": "Lesson: a US backtest looks very different in India once you add STT.",
+      "subtitle": "Lesson: a US backtest looks very different in India once you add STT.",
+      "card": "Test with your own market's costs"
+    }
+  ]
+}

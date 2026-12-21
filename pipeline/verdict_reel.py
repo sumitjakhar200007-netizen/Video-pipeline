@@ -35,14 +35,55 @@ log = logging.getLogger("pipeline.verdict_reel")
 
 W, H = 1080, 1920
 FPS = 30
-SERIES = "REEL KA SACH"
+SERIES = "REEL KA SACH"  # the Hinglish series name; each language has its own in LANGS
 VERDICTS = {"SACH": (34, 160, 74), "AADHA SACH": (234, 179, 8), "JHOOTH": (220, 38, 38)}
 KINDS = ("hook", "claim", "check", "verdict", "takeaway")
-POSE = {"hook": "talk", "claim": "point", "check": "check", "verdict": "shock", "takeaway": "talk"}
+POSE = {"hook": "talk", "claim": "point", "check": "check", "verdict": "shock", "takeaway": "talk", "ask": "point"}
 MIN_SECONDS, MAX_SECONDS = 25.0, 50.0
 TAIL_PAD = 0.25
 MUSIC_LEVEL = 0.12  # music sits well under the voice (about 18 dB down); see run.json "loudness"
 EDUCATION_LINE = "Education only. Not investment advice."
+
+# Everything that changes with the language. The verdict file keeps the Hinglish verdict word (SACH / AADHA SACH /
+# JHOOTH) in "verdict"; the stamp shows the language's own word. Every reel ends with the same "ask" beat, which
+# invites viewers to send in a money reel they doubt. It promises nothing: we pick which reels to test.
+LANGS = {
+    "hi": {
+        "voice": "hi-IN-MadhurNeural", "rate": "+15%", "fallback": None,
+        "series": "REEL KA SACH",
+        "tags": {"claim": "VIRAL CLAIM", "check": "HUMNE CHECK KIYA", "takeaway": "SEEKH", "ask": "AAPKI BAARI"},
+        "stamp": {"SACH": "SACH", "AADHA SACH": "AADHA SACH", "JHOOTH": "JHOOTH"},
+        "ask": {"say": "किसी money reel पे शक है? हमें भेजो।",
+                "subtitle": "Kisi money reel pe shak hai? Humein bhejo.",
+                "card": "Shak wali reel humein bhejo"},
+        "caption_ask": "Kisi money reel pe shak hai? Humein bhejo. Hum har reel test nahi kar sakte, par chuni hui "
+                       "reels ka sach agli reel mein dikhayenge.",
+    },
+    "en": {
+        "voice": "en-IN-PrabhatNeural", "rate": "+5%", "fallback": "en-US-AndrewNeural",
+        "series": "REEL REALITY CHECK",
+        "tags": {"claim": "VIRAL CLAIM", "check": "WE TESTED IT", "takeaway": "LESSON", "ask": "YOUR TURN"},
+        "stamp": {"SACH": "TRUE", "AADHA SACH": "HALF TRUE", "JHOOTH": "FALSE"},
+        "ask": {"say": "Doubt a money reel? Send it to us.",
+                "subtitle": "Doubt a money reel? Send it to us.",
+                "card": "Send us the reel you doubt"},
+        "caption_ask": "Doubt a money reel? Send it to us. We can't test every one, but we'll show the truth "
+                       "about the ones we pick.",
+    },
+}
+
+
+def lang_of(v: dict) -> dict:
+    return LANGS.get(v.get("lang", "hi"), LANGS["hi"])
+
+
+def ask_beat(v: dict) -> dict:
+    """The closing beat every reel ends with (not written in the verdict files)."""
+    return {"kind": "ask", **lang_of(v)["ask"]}
+
+
+def beats_with_ask(v: dict) -> list[dict]:
+    return list(v["beats"]) + [ask_beat(v)]
 BG_TOP, BG_BOTTOM = (16, 24, 48), (8, 12, 26)
 
 # Words a debunking channel must never say (SEBI: no buy/sell calls or tips from unregistered people), plus the
@@ -95,8 +136,8 @@ def validate(v: dict) -> list[str]:
         return problems
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", v["id"]):
         problems.append("id must be lowercase words joined by hyphens")
-    if v.get("lang", "hi") != "hi":
-        problems.append("only Hinglish (lang 'hi') is supported for now")
+    if v.get("lang", "hi") not in LANGS:
+        problems.append(f"lang must be one of {list(LANGS)}")
     if v["verdict"] not in VERDICTS:
         problems.append(f"verdict must be one of {list(VERDICTS)}")
     allowed = set()
@@ -113,6 +154,8 @@ def validate(v: dict) -> list[str]:
             problems.append(f"beat {i + 1}: needs both 'say' (for the voice) and 'subtitle'")
         if re.search(r"[\u0900-\u097F]", b.get("subtitle", "")):
             problems.append(f"beat {i + 1}: subtitle must be Roman Hinglish (no Devanagari)")
+        if v.get("lang") == "en" and re.search(r"[\u0900-\u097F]", b.get("say", "")):
+            problems.append(f"beat {i + 1}: an English reel's 'say' must be English (no Devanagari)")
     if kinds and kinds[0] != "hook":
         problems.append("the first beat must be the hook")
     if kinds.count("verdict") != 1:
@@ -140,7 +183,8 @@ def validate(v: dict) -> list[str]:
             problems.append(f"chart value {bar.get('value')} is not in the numbers list")
     before = beats[: kinds.index("verdict")] if kinds.count("verdict") == 1 else []
     for i, b in enumerate(before):
-        for word in VERDICTS:
+        words = set(VERDICTS) | set(lang_of(v)["stamp"].values())
+        for word in words:
             if re.search(rf"(?<![A-Za-z]){word}(?![A-Za-z])", b.get("card", "")):
                 problems.append(f"beat {i + 1}: card gives the verdict '{word}' before the verdict beat")
     return problems
@@ -199,12 +243,12 @@ def _fit_text(d, text: str, weight: str, max_w: int, max_h: int, start: int = 11
     return f, _wrap(d, text, f, max_w), int(low * 1.18)
 
 
-def _header(d: ImageDraw.ImageDraw) -> None:
+def _header(d: ImageDraw.ImageDraw, series: str = SERIES) -> None:
     f = font("black", 46)
-    tw = d.textlength(SERIES, font=f)
+    tw = d.textlength(series, font=f)
     x = (W - tw - 60) / 2
     d.rounded_rectangle([x, 70, x + tw + 60, 140], radius=18, fill=(255, 196, 0))
-    d.text((x + 30, 80), SERIES, font=f, fill=(16, 24, 48))
+    d.text((x + 30, 80), series, font=f, fill=(16, 24, 48))
 
 
 CARD = (60, 190, W - 60, 830)   # the card area (left, top, right, bottom)
@@ -343,9 +387,11 @@ def _chart_bars(img: Image.Image, chart: dict, grow: list[float], show_value: li
             d.text((lx, by0 - 4 + (1 - a) * 18), label, font=g["fv"], fill=(255, 255, 255, int(255 * a)))
 
 
-def _stamp_layer(verdict: str) -> Image.Image:
-    """The rotated verdict stamp, W x 420, its middle meant for STAMP_CENTRE."""
+def _stamp_layer(verdict: str, label: str | None = None) -> Image.Image:
+    """The rotated verdict stamp, W x 420, its middle meant for STAMP_CENTRE. `label`: the word shown (the
+    language's own), coloured by the verdict."""
     colour = VERDICTS[verdict]
+    verdict = label or verdict
     tmp = Image.new("RGBA", (W, 420), (0, 0, 0, 0))
     td = ImageDraw.Draw(tmp)
     size = 150
@@ -414,9 +460,10 @@ class Scene:
         self.v, self.beat, self.kind = v, beat, beat["kind"]
         self.mouth = mouth or []
         self.bg = _background_tall()
-        self.header = _header_layer()
+        self.lang = lang_of(v)
+        self.header = _header_layer(self.lang["series"])
         self.chart = v["chart"] if beat.get("show") == "chart" else None
-        self.stamp = _stamp_layer(v["verdict"]) if self.kind == "verdict" else None
+        self.stamp = _stamp_layer(v["verdict"], self.lang["stamp"][v["verdict"]]) if self.kind == "verdict" else None
         self.hosts = {m: draw_host(POSE[self.kind], m, height=HOST_BOX[3] - HOST_BOX[1]) for m in (False, True)}
         self.steps: list[Image.Image] = []   # card with 0, 1, 2 ... lines shown
         self.line_start = 0.18
@@ -438,16 +485,16 @@ class Scene:
                 colour = (255, 255, 255)
                 self.line_start = STAMP_AT + STAMP_IN + 0.45
             else:
-                tag = {"hook": "", "claim": "VIRAL CLAIM", "check": "HUMNE CHECK KIYA", "takeaway": "SEEKH"}[self.kind]
-                tag_colour = {"claim": (220, 38, 38), "check": (38, 132, 255),
-                              "takeaway": (34, 160, 74)}.get(self.kind, (0, 0, 0))
+                tag = self.lang["tags"].get(self.kind, "")
+                tag_colour = {"claim": (220, 38, 38), "check": (38, 132, 255), "takeaway": (34, 160, 74),
+                              "ask": (124, 58, 237)}.get(self.kind, (0, 0, 0))
                 _box(d, tag, tag_colour)
-                if self.kind == "takeaway":
+                if self.kind in ("takeaway", "ask"):  # the last two cards both carry the education line
                     f = font("bold", 32)
                     d.text(((W - d.textlength(EDUCATION_LINE, font=f)) / 2, CARD[3] - 70), EDUCATION_LINE, font=f,
                            fill=(200, 210, 230))
-                colour = (255, 214, 0) if self.kind == "hook" else (255, 255, 255)
-                lines = _card_lines(beat.get("card", ""), bool(tag), 60 if self.kind == "takeaway" else 0) \
+                colour = (255, 214, 0) if self.kind in ("hook", "ask") else (255, 255, 255)
+                lines = _card_lines(beat.get("card", ""), bool(tag), 60 if self.kind in ("takeaway", "ask") else 0) \
                     if beat.get("card") else []
             self.steps = [base]
             for line, f, x, y in lines:
@@ -538,12 +585,13 @@ def _background_tall() -> Image.Image:
     return _BG_CACHE["bg"]
 
 
-def _header_layer() -> Image.Image:
-    if "header" not in _BG_CACHE:
+def _header_layer(series: str = SERIES) -> Image.Image:
+    key = "header:" + series
+    if key not in _BG_CACHE:
         img = Image.new("RGBA", (W, 160), (0, 0, 0, 0))
-        _header(ImageDraw.Draw(img))
-        _BG_CACHE["header"] = img
-    return _BG_CACHE["header"]
+        _header(ImageDraw.Draw(img), series)
+        _BG_CACHE[key] = img
+    return _BG_CACHE[key]
 
 
 def draw_frame(v: dict, beat: dict, mouth_open: bool) -> Image.Image:
@@ -658,7 +706,7 @@ def render_beat(v: dict, i: int, beat: dict, audio: Path, audio_dur: float, work
 
 def write_srt(v: dict, durs: list[float], path: Path) -> None:
     t, n, rows = 0.0, 1, []
-    for beat, dur in zip(v["beats"], durs):
+    for beat, dur in zip(beats_with_ask(v), durs):
         chunks = chunk_subtitle(beat["subtitle"], max_words=7)
         total = sum(len(c) for c in chunks) or 1
         tt = t
@@ -677,9 +725,11 @@ def write_srt(v: dict, durs: list[float], path: Path) -> None:
 
 def upload_details(v: dict, seconds: float) -> str:
     tags = " ".join(v.get("hashtags", []))
-    caption = f"{v['caption']}\n\nVoice: AI. {EDUCATION_LINE} We test claims; we don't sell courses, tips or calls.\n\n{tags}"
+    lang = lang_of(v)
+    caption = (f"{v['caption']}\n\n{lang['caption_ask']}\n\nVoice: AI. {EDUCATION_LINE} We test claims; we don't "
+               f"sell courses, tips or calls.\n\n{tags}")
     return (
-        f"REEL KA SACH: {v['id']} ({seconds:.0f} s). WATCH IT BEFORE POSTING.\n\n"
+        f"{lang['series']}: {v['id']} ({seconds:.0f} s). WATCH IT BEFORE POSTING.\n\n"
         f"TITLE (YouTube Shorts, also the first line on Instagram and Facebook):\n{v['title']}\n\n"
         f"CAPTION (same text on all three):\n{caption}\n\n"
         "SETTINGS:\n"
@@ -689,6 +739,9 @@ def upload_details(v: dict, seconds: float) -> str:
         "- Instagram + Facebook: one upload in the Meta Business Suite app (Create reel, tick both accounts). Paste "
         "the caption. Turn on the AI label (Advanced settings > AI label) on both.\n"
         "- Don't tag or name the creator of the original reel, and don't add a link.\n"
+        "- The reel ends by asking viewers to send in a money reel they doubt. On Instagram and Facebook they can "
+        "share it to the page's messages. YouTube has no messages, so pin a comment there asking which reel to test "
+        "next. Testing is free and we choose which reels to test; never offer paid checks or promise a date.\n"
         f"\nChecked: {v.get('checked_on', '')}. Source: {v.get('source', '')}\n"
     )
 
@@ -712,13 +765,16 @@ def make_reel(path: Path, out_root: Path) -> dict:
     out = out_root / v["id"]
     work = out / "work"
     work.mkdir(parents=True, exist_ok=True)
-    scenes = [{"narration_tts": b["say"], "subtitle": b["subtitle"]} for b in v["beats"]]
-    audios = synthesize(scenes, work / "voice")
+    lang = lang_of(v)
+    beats = beats_with_ask(v)
+    scenes = [{"narration_tts": b["say"], "subtitle": b["subtitle"]} for b in beats]
+    audios = synthesize(scenes, work / "voice", voice=lang["voice"], rate=lang["rate"], fallback=lang["fallback"],
+                        lang=v.get("lang", "hi"))
     planned = [math.ceil((adur + TAIL_PAD) * FPS) / FPS for _, adur in audios]
     total = sum(planned)
     clips, durs, events = [], [], []
     start = 0.0
-    for i, (beat, (audio, adur)) in enumerate(zip(v["beats"], audios)):
+    for i, (beat, (audio, adur)) in enumerate(zip(beats, audios)):
         clip, dur = render_beat(v, i, beat, audio, adur, work, start, total)
         clips.append(clip)
         durs.append(dur)
@@ -736,7 +792,7 @@ def make_reel(path: Path, out_root: Path) -> dict:
     draw_frame(v, v["beats"][0], False).save(out / "cover.jpg", quality=90)
     write_srt(v, durs, out / "captions.srt")
     (out / "upload_details.txt").write_text(upload_details(v, seconds), encoding="utf-8")
-    run = {"id": v["id"], "verdict": v["verdict"], "seconds": round(seconds, 1),
+    run = {"id": v["id"], "lang": v.get("lang", "hi"), "verdict": v["verdict"], "seconds": round(seconds, 1),
            "beats": [round(x, 2) for x in durs], "offline_test": config.OFFLINE_TEST,
            "music": "own track (pipeline/music.py)", "music_volume": MUSIC_LEVEL,
            "sound_effects": len(events), "loudness": loudness(reel)}

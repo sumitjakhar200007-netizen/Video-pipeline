@@ -186,3 +186,55 @@ def test_captions_pop_in():
         vr.write_ass("Ek do teen char paanch chhe", 3.0, p)
         text = p.read_text(encoding="utf-8")
     assert "\\fscx85" in text and "\\t(0,120,\\fscx100\\fscy100)" in text
+
+
+# ---------- languages and the closing "send us a reel" beat ----------
+
+def test_closing_beat_is_added_in_each_language_and_breaks_no_rule():
+    for code, lang in vr.LANGS.items():
+        v = {"lang": code, "beats": []}
+        ask = vr.ask_beat(v)
+        assert ask["kind"] == "ask" and ask["say"] and ask["subtitle"] and ask["card"]
+        for text in (ask["say"], ask["subtitle"], ask["card"], lang["caption_ask"]):
+            assert not vr._BANNED_RE.search(text), text
+            assert not vr.numbers_in(text)
+        assert not any(ch in ask["subtitle"] for ch in "अआकखगमहसय")
+
+
+@pytest.mark.parametrize("path", FILES, ids=lambda p: p.stem)
+def test_every_file_ends_with_the_closing_beat(path):
+    v = json.loads(path.read_text(encoding="utf-8"))
+    beats = vr.beats_with_ask(v)
+    assert beats[-1]["kind"] == "ask" and beats[:-1] == v["beats"]
+    img = vr.Scene(v, beats[-1]).frame(30.0, mouth_open=False)
+    assert img.size == (vr.W, vr.H)
+
+
+def test_english_files_pair_with_hinglish_ones_and_keep_their_numbers():
+    en = [p for p in FILES if p.stem.endswith("-en")]
+    assert en, "there should be English versions"
+    for p in en:
+        e = json.loads(p.read_text(encoding="utf-8"))
+        h = json.loads((p.parent / (p.stem[:-3] + ".json")).read_text(encoding="utf-8"))
+        assert e["lang"] == "en" and h.get("lang", "hi") == "hi"
+        assert e["verdict"] == h["verdict"]
+        assert [b["value"] for b in e["chart"]["bars"]] == [b["value"] for b in h["chart"]["bars"]]
+
+
+def test_english_say_must_be_english():
+    v = _good()
+    v["lang"] = "en"
+    assert any("must be English" in p for p in vr.validate(v))
+
+
+def test_english_stamp_word_is_not_shown_early():
+    v = json.loads((ROOT / "verdicts" / "nifty-vwap-9ema-en.json").read_text(encoding="utf-8"))
+    v["beats"][1]["card"] = "FALSE claim?"
+    assert any("before the verdict beat" in p for p in vr.validate(v))
+
+
+def test_upload_details_carry_the_closing_ask_and_no_paid_checks():
+    v = json.loads((ROOT / "verdicts" / "nifty-vwap-9ema-en.json").read_text(encoding="utf-8"))
+    text = vr.upload_details(v, 45)
+    assert vr.LANGS["en"]["caption_ask"] in text and "never offer paid checks" in text
+    assert text.startswith("REEL REALITY CHECK")

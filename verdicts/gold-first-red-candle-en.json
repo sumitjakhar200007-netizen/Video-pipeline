@@ -1,0 +1,84 @@
+{
+  "id": "gold-first-red-candle-en",
+  "lang": "en",
+  "verdict": "JHOOTH",
+  "checked_on": "2026-12-18",
+  "source": "Our backtest report gold_redcandle_1218 (XAUUSD 30-min, Nov 2021 to Dec 2026, MCX Gold Mini costs)",
+  "numbers": [
+    "92%",
+    "5 years",
+    "30 minute",
+    "6",
+    "7",
+    "16 versions",
+    "Jul 2024",
+    "Dec 2026",
+    "71 trades",
+    "35.2%",
+    "-2.1%",
+    "19.7%",
+    "42%"
+  ],
+  "title": "Gold setup with a 92% win rate? We tested it",
+  "caption": "A viral reel claimed a 92% win rate on gold's 30 minute chart. We ran fixed rules with MCX costs on 5 years of data. From Jul 2024 to Dec 2026: 71 trades, only 35.2% won, and the setup returned -2.1% a year. Just holding gold returned 19.7% a year.",
+  "hashtags": [
+    "#ReelRealityCheck",
+    "#Gold",
+    "#Backtest",
+    "#TradingMyth",
+    "#MythVsFact"
+  ],
+  "chart": {
+    "title": "Yearly return, Jul 2024 to Dec 2026",
+    "unit": "%",
+    "note": "Our backtest, with MCX Gold Mini costs",
+    "bars": [
+      {
+        "label": "This setup",
+        "value": -2.1
+      },
+      {
+        "label": "Just held gold",
+        "value": 19.7
+      }
+    ]
+  },
+  "beats": [
+    {
+      "kind": "hook",
+      "say": "A gold setup with a 92 percent win rate? We ran it on 5 years of data.",
+      "subtitle": "A gold setup with a 92 percent win rate? We ran it on 5 years of data.",
+      "card": "92% WIN RATE?"
+    },
+    {
+      "kind": "claim",
+      "say": "The reel says: on the 30 minute chart, after 6 or 7 green candles, trade the first red candle.",
+      "subtitle": "The reel says: on the 30 minute chart, after 6 or 7 green candles, trade the first red candle.",
+      "card": "First red candle after 6-7 greens"
+    },
+    {
+      "kind": "check",
+      "say": "We fixed the rules, added MCX costs and tested 16 versions. From July 2024 to December 2026, only 35.2 percent of 71 trades won.",
+      "subtitle": "We fixed the rules, added MCX costs and tested 16 versions. From July 2024 to December 2026, only 35.2 percent of 71 trades won.",
+      "card": "71 trades. Only 35.2% won."
+    },
+    {
+      "kind": "check",
+      "say": "And the money? The setup made minus 2.1 percent a year. Just holding gold made 19.7 percent.",
+      "subtitle": "And the money? The setup made minus 2.1 percent a year. Just holding gold made 19.7 percent.",
+      "show": "chart"
+    },
+    {
+      "kind": "verdict",
+      "say": "Verdict: false. Forget 92 percent. No version even reached 42 percent.",
+      "subtitle": "Verdict: false. Forget 92 percent. No version even reached 42 percent.",
+      "card": "Best version didn't reach 42%"
+    },
+    {
+      "kind": "takeaway",
+      "say": "Lesson: don't chase win rate. Look at the return after costs.",
+      "subtitle": "Lesson: don't chase win rate. Look at the return after costs.",
+      "card": "Look at return after costs, not win rate"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ One JSON file per reel. `python -m pytest -q tests/test_verdict_reel.py` checks 
 | Key | What it holds |
 |---|---|
 | `id` | Same as the file name without `.json`; lower case and hyphens |
-| `lang` | `hi` (Hinglish) |
+| `lang` | `hi` (Hinglish) or `en` (English; name the file `<id>-en.json` and write `say` in English) |
 | `verdict` | `SACH`, `AADHA SACH` or `JHOOTH` |
 | `checked_on`, `source` | When and from which of our tests the numbers come |
 | `numbers` | Every number the reel may say or show. Any other number anywhere in the file is refused |
@@ -24,3 +24,7 @@ no Telegram or WhatsApp groups, no "guaranteed" or "pakka profit". Keep the crea
 Music and animation need nothing in the verdict file: every reel gets the same original background track
 (`pipeline/music.py`, no licence needed) and the same moves. A chart's numbers appear only once its bar has finished
 growing, so the number lock above still covers everything on screen.
+
+Don't write the closing beat: every reel gets the same short "send us a money reel you doubt" beat at the end, in
+its own language (`LANGS` in `pipeline/verdict_reel.py`). It adds about 3 seconds, so keep a file's own beats to
+about 46 seconds.

@@ -106,10 +106,15 @@ Short 9:16 reels that give our verdict (SACH / AADHA SACH / JHOOTH) on a viral m
 backtest numbers. Hinglish voice (free Edge voice `hi-IN-MadhurNeural`), a code-drawn host with a yellow cap, cards,
 one chart, burned-in captions and an `.srt` file. No AI writer and no image service, so no keys and no quota.
 
+English versions use `"lang": "en"` (files ending `-en.json`): Indian English voice `en-IN-PrabhatNeural`, the series
+name "REEL REALITY CHECK", and TRUE / HALF TRUE / FALSE on the stamp. Every reel, in either language, ends with a
+short "send us a money reel you doubt" beat that also shows the education line; it promises nothing, since we pick
+which reels to test.
+
 Each reel comes from one checked file in `verdicts/` (format in `verdicts/README.md`). The checker refuses a file if a
 number appears that is not in its `numbers` list, if it has buy/sell/tip/"link in bio"/"comment karo" wording, if it
-tags anyone with `@`, or if the verdict shows up before the verdict beat. Every reel ends with
-"Education only. Not investment advice." and its upload details say the voice is AI.
+tags anyone with `@`, or if the verdict shows up before the verdict beat. The last two cards show
+"Education only. Not investment advice." and the upload details say the voice is AI.
 
 - Test by hand: `OFFLINE_TEST=true python -m pipeline.verdict_reel verdicts/gold-first-red-candle.json` (silent audio).
 - Real voice: Actions → Make verdict reel → Run workflow (empty = all files). It also runs by itself on a pull request
