@@ -135,10 +135,11 @@ jobs:
             output/script_rejected.json
             output/run.json
             output/upload_details.txt
+            output/upload.json
             output/voice_samples/
           if-no-files-found: ignore
-          # Download within 3 days. Old files are deleted to stay inside the free storage limit.
-          retention-days: 3
+          # Kept 14 days so a late check still finds the video (storage is free for public repos).
+          retention-days: 14
 
       - name: Remember topics (made and failed)
         if: always() && steps.make.outcome != 'skipped' && !inputs.voice_samples

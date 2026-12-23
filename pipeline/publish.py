@@ -1,6 +1,7 @@
 """Prepare everything needed to upload the video by hand: title, description, tags, hashtags, thumbnail."""
 from __future__ import annotations
 
+import json
 import logging
 import re
 from pathlib import Path
@@ -251,8 +252,14 @@ def _section(name: str, title: str, desc: str, tags: list[str]) -> str:
     )
 
 
-def short_section(script: dict) -> str:
-    """Copy-paste fields for the vertical Short cut from the same video."""
+def long_fields(script: dict, sources: list[dict]) -> dict:
+    """Title, description and tags of the long video."""
+    return {"title": _clean(_versions(script)[0]["title"], 100),
+            "description": build_description(script, sources), "tags": search_tags(script)}
+
+
+def short_fields(script: dict) -> dict:
+    """Title, description and tags of the vertical Short cut from the same video."""
     # Its own title when the script has one, so the Short and the long video don't share one title.
     title = _clean(script.get("short_title") or script["title"], 100 - len(" #shorts")) + " #shorts"
     first = strip_ai_cta(script.get("description", "")).split("\n")[0].strip()
@@ -260,9 +267,14 @@ def short_section(script: dict) -> str:
     desc = _cap_bytes(_clean(
         f"{first}\n\nVerdict: {script.get('verdict', '')}. {SHORT_TAIL[config.lang()]}\n\n"
         f"{_footer()}", 1000), 1000 - len(tail.encode("utf-8"))) + tail
-    tags = _tags(search_tags(script)[:MAX_TAGS - 1] + ["shorts"])
+    return {"title": title, "description": desc, "tags": _tags(search_tags(script)[:MAX_TAGS - 1] + ["shorts"])}
+
+
+def short_section(script: dict) -> str:
+    """Copy-paste fields and steps for the Short."""
+    f = short_fields(script)
     return (
-        "\n" + _section("SHORT (short.mp4)", title, desc, tags)
+        "\n" + _section("SHORT (short.mp4)", f["title"], f["description"], f["tags"])
         + "\nSTEPS:\n1. Upload the long video first, the same evening this package was made (views stop on days "
         "with no new upload).\n"
         "2. Upload short.mp4 from the YouTube app as a Short.\n"
@@ -309,12 +321,27 @@ END_SCREEN = ("\nEND SCREEN (after upload, on a computer): YouTube Studio > Cont
               "(the closing question), then Save. This sends viewers who finish to the next video.\n")
 
 
+def write_upload_json(script: dict, sources: list[dict], out_dir: Path, has_short: bool = False) -> Path:
+    """Write upload.json: the same fields as upload_details.txt, for pipeline/youtube_upload.py. A run without this
+    file (test run, rejected video) can never be uploaded automatically."""
+    videos = [{"kind": "long", "file": "video.mp4", "thumbnail": "thumbnail.jpg", **long_fields(script, sources)}]
+    if has_short:
+        videos.append({"kind": "short", "file": "short.mp4", **short_fields(script)})
+    for v in videos:
+        v.update(language=config.lang(), synthetic=config.image_style() == "cinematic")
+    path = out_dir / "upload.json"
+    path.write_text(json.dumps({"videos": videos}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return path
+
+
 def write_upload_package(script: dict, sources: list[dict], out_dir: Path, has_short: bool = False) -> Path:
-    """Write upload_details.txt with copy-paste-ready fields, long video and Short listed separately."""
+    """Write upload_details.txt with copy-paste-ready fields, long video and Short listed separately, and upload.json
+    with the same fields for the automatic upload."""
+    write_upload_json(script, sources, out_dir, has_short)
+    f = long_fields(script, sources)
     path = out_dir / "upload_details.txt"
     path.write_text(
-        _section("LONG VIDEO (video.mp4)", _clean(_versions(script)[0]["title"], 100),
-                 build_description(script, sources), search_tags(script))
+        _section("LONG VIDEO (video.mp4)", f["title"], f["description"], f["tags"])
         + versions_section(script)
         + END_SCREEN
         + f"\nSETTINGS:\nCategory: Education | Language: {LANGUAGE[config.lang()]} | Made for kids: No | "

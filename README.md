@@ -1,6 +1,6 @@
 # Myth-busting video pipeline (free)
 
-Makes a long Hinglish YouTube video with AI stick figure visuals every day, using only free services. You review it and upload it yourself.
+Makes a long Hinglish YouTube video with AI stick figure visuals every day, using only free services. It can upload the finished video to YouTube as private ([setup](YOUTUBE_SETUP.md)); you check it and make it public.
 
 **Each run:** pick a topic → write the script in parts (free AI: OpenRouter free models, then Cloudflare Workers AI) → pick the best Short hook and title + thumbnail pair from the plan's options → fact-check it against free web search results (DuckDuckGo, Wikipedia backup) and rewrite until it passes, or stop → stick figure images (free AI image API) → Hinglish voiceover (Microsoft Edge voices, free) → edit with slow zoom and pan plus subtitles (ffmpeg) → thumbnail → a 40-second Short with its own script → a ready-to-post package (video, thumbnail, and title, description and tags with sources).
 

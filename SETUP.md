@@ -19,6 +19,8 @@ Optional, recommended: the free OpenRouter models can be very slow (on 17 Dec on
 3. After about 25 to 40 minutes, open the run and download `video-…` at the bottom of the page.
 
 ## 3. Daily routine (uploading by hand)
+Automatic upload is in [YOUTUBE_SETUP.md](YOUTUBE_SETUP.md). The steps below are the manual way.
+
 A new video is made every day at 6:00 PM IST. Each day:
 1. Open **Actions**, tap the latest **Make video** run, and download `video-…` (a zip file). Download it within 3 days, because older files are deleted automatically to stay inside GitHub's free storage.
 2. The zip has `video.mp4`, `thumbnail.jpg` and `upload_details.txt` (title, description with sources, tags and settings).
