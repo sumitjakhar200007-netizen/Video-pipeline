@@ -25,14 +25,17 @@ import difflib
 import json
 import logging
 import re
+import unicodedata
 
-from . import config
+from . import config, style
 from .aiutil import AIError, extract_json
 from .llm import generate
 
 log = logging.getLogger(__name__)
 
 MIN_BEATS, MAX_BEATS = 3, 5          # written beats after the hook line, so the Short has 4 to 6 in all
+WRITE_TRIES = 4                      # 21 and 22 Dec: 3 tries failed on 3 different small rules each time
+RESPELT_SHARE = 0.4                  # share of Hindi words a beat respelt from Roman letters must reach
 MAX_BEAT_WORDS = 30                  # one beat is one or two short spoken sentences
 MIN_BEAT_WORDS = 3                   # shorter clips can come out under the voice's 0.5 s floor
 VIDEO_TEXT_LIMIT = 7000              # characters of the video shown to the writer (keeps requests within free limits)
@@ -42,9 +45,16 @@ _DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 
 
+_UNITS = {"hazaar": 1_000, "hazar": 1_000, "हज़ार": 1_000, "हजार": 1_000, "lakh": 100_000, "लाख": 100_000,
+          "crore": 10_000_000, "करोड़": 10_000_000}
+_SIZED = re.compile(r"(\d+(?:,\d+)*(?:\.\d+)?)\s*(" + "|".join(_UNITS) + r")(?![\w\u0900-\u097F])", re.I)
+
+
 def _numbers(text: str) -> set[str]:
-    """Numbers as digit strings, commas inside numbers dropped (1,000 == 1000)."""
-    text = str(text or "").translate(_DEV_DIGITS)
+    """Numbers as digit strings, commas inside numbers dropped (1,000 == 1000) and Indian units written out, so
+    "1.5 lakh" is the video's 150,000 (22 Dec: a correct Short was rejected for that)."""
+    text = unicodedata.normalize("NFC", str(text or "").translate(_DEV_DIGITS))
+    text = _SIZED.sub(lambda m: f"{float(m.group(1).replace(',', '')) * _UNITS[m.group(2).lower()]:.0f}", text)
     return {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text)}
 
 
@@ -105,10 +115,35 @@ def _beat_fields() -> str:
             '"scene": <number of the video scene whose picture fits this beat>}')
 
 
+def _hook_field() -> str:
+    """The hook line is stored in Roman letters only, and the Hindi voice reads Roman Hindi with English sounds. So
+    the Short's writer also spells it for the voice, in the same reply (no extra request)."""
+    if config.lang() == "en":
+        return ""
+    return ('"hook_tts": "the HOOK line above, word for word, for the Hindi voice: every Hindi word in Devanagari, '
+            'English words in Latin letters, numbers as digits", ')
+
+
+def hook_voice(value, hook: str) -> str:
+    """The hook spelt for the Hindi voice, or the Roman hook when the spelling is missing or is not the same line
+    (other numbers, no Devanagari, an English word dropped, words added or lost)."""
+    text = re.sub(r"\s+", " ", value).strip() if isinstance(value, str) else ""
+    if config.lang() == "en" or not DEVANAGARI.search(text) or _numbers(text) != _numbers(hook):
+        return hook
+    if abs(len(text.split()) - len(hook.split())) > 2:
+        return hook
+    said = {w.lower() for w in re.findall(r"[A-Za-z]+", hook)}
+    if any(w.lower() not in said for w in re.findall(r"[A-Za-z]+", text)):
+        return hook
+    return text
+
+
 def _prompt(script: dict, budget: int, feedback: str = "") -> str:
     verdict = str(script["verdict"]).strip().upper()
     lang_rule = ("Plain everyday English." if config.lang() == "en"
-                 else "Everyday Roman Hinglish, the same voice as the video, talking to one viewer (tum).")
+                 else "Everyday Roman Hinglish, talking to one viewer (tum), with the attitude of a friend who has "
+                      "had enough of this claim: blunt, a little sarcastic about the claim, never about the viewer. "
+                      "At least one beat reacts to its fact instead of only stating it.")
     return (
         "Write the script of a 40 second YouTube Short for this finished, fact-checked video. Viewers decide in the "
         "first seconds whether to swipe away, so every line must make leaving feel like a loss.\n\n"
@@ -124,11 +159,12 @@ def _prompt(script: dict, budget: int, feedback: str = "") -> str:
         f"Rules: {lang_rule} Only facts the VIDEO below already says, with the same meaning and the same certainty: no "
         "new facts, no new numbers, nothing made stronger or more certain than the video says it. Every number must "
         "appear in the video. The verdict word only in the last two beats. No greeting, no channel name, no 'part', "
-        f"no 'next video'. At most {MAX_BEAT_WORDS} words per beat and about {budget} words for all beats together. "
+        f"no 'next video'. Sentences of 3 to 10 words, never over 14; a 1 to 4 word punch line is welcome. "
+        f"At most {MAX_BEAT_WORDS} words per beat and about {budget} words for all beats together. "
         "Each beat uses the picture of a different video scene that fits what it says (give its number).\n\n"
         f"VIDEO TITLE: {script['title']}\nVERDICT: {verdict}\nVIDEO (scene number: what is said):\n"
         + _video_text(script)
-        + "\n\nReturn JSON only: {\"beats\": [" + _beat_fields() + ", ...]}"
+        + "\n\nReturn JSON only: {" + _hook_field() + "\"beats\": [" + _beat_fields() + ", ...]}"
         + (f"\n\nYour previous Short was rejected: {feedback}. Fix that." if feedback else "")
     )
 
@@ -137,7 +173,7 @@ def check_beats(beats, script: dict, budget: int) -> list[dict]:
     """Free rules. Returns the cleaned beats or raises ValueError with the reason (fed back to the writer)."""
     from .lint import _rules
     from .script import clean_overlay, fill_tts
-    from .voice import normalize_subtitle
+    from .voice import normalize_subtitle, romanized_to_devanagari
 
     if not isinstance(beats, list) or not (MIN_BEATS <= len(beats) <= MAX_BEATS):
         raise ValueError(f"need {MIN_BEATS} to {MAX_BEATS} beats")
@@ -153,6 +189,14 @@ def check_beats(beats, script: dict, budget: int) -> list[dict]:
             raise ValueError(f"beat {i + 1} is not an object")
         beat = {k: str(raw.get(k) or "").strip() for k in ("subtitle", "narration_tts", "on_screen_text")}
         fill_tts(beat)
+        if config.lang() != "en" and not DEVANAGARI.search(beat["narration_tts"]):
+            # The free models often answer in Roman letters only. The voice step would swap the common Hindi words
+            # anyway, so do it here instead of losing the whole Short over it.
+            # Only when enough of the line turns into Devanagari to sound right.
+            spelt = romanized_to_devanagari(beat["narration_tts"])
+            words = re.findall(r"[A-Za-z\u0900-\u097F]+", spelt)
+            if sum(bool(DEVANAGARI.search(w)) for w in words) >= RESPELT_SHARE * len(words):
+                beat["narration_tts"] = spelt
         beat["subtitle"] = normalize_subtitle(beat["subtitle"]) or beat["subtitle"]
         sub, tts = beat["subtitle"], beat["narration_tts"]
         if not sub or not tts:
@@ -290,21 +334,34 @@ def write_short_script(script: dict, max_seconds: float) -> list[dict] | None:
     review = ""  # what the read-through found; kept in every retry of the second write
     try:
         for attempt in range(2):  # a second write only when the read-through found a problem
-            beats, feedback = None, review
-            for _ in range(3):
+            beats, feedback, flat, reasons = None, review, None, []
+            for turn in range(WRITE_TRIES):
                 try:
                     data = extract_json(generate(_prompt(script, budget, feedback), system=_writer_system(),
                                                  json_mode=True, temperature=0.8, max_tokens=1500).text)
                     beats = check_beats(data.get("beats") if isinstance(data, dict) else None, script, budget)
-                    break
+                    voice = hook_voice(data.get("hook_tts"), hook)
+                    dull = [f"beat {i + 1}: {n}" for i, b in enumerate(beats) for n in style.notes(b)]
+                    if not dull or turn or attempt:
+                        break
+                    # Correct but flat: one more try, and these beats are kept in case it comes back worse.
+                    flat, beats = (beats, voice), None
+                    reasons.append("; ".join(dull)[:400])
+                    feedback = "; ".join(x for x in (review, *reasons) if x)
+                    log.info("Short script is correct but flat, one more try: %s", reasons[-1])
                 except (AIError, ValueError) as exc:
                     log.warning("Short script rejected: %s", str(exc)[:300])
-                    feedback = "; ".join(x for x in (review, str(exc)[:300]) if x)
+                    # Every reason so far, not just the last: the writer fixed one rule and broke the previous one.
+                    if (reason := str(exc)[:200]) not in reasons:
+                        reasons.append(reason)
+                    feedback = "; ".join(x for x in (review, *reasons) if x)
+            if beats is None and flat:
+                beats, voice = flat
             if beats is None:
                 return None
             problems = _faithful(script, beats)
             if not problems:
-                first = {"subtitle": hook, "narration_tts": hook, "on_screen_text":
+                first = {"subtitle": hook, "narration_tts": voice, "on_screen_text":
                          clean_overlay(script.get("thumbnail_text", "")), "scene": hook_picture(script)}
                 log.info("Short has its own script: %d beats", len(beats) + 1)
                 return [first] + beats

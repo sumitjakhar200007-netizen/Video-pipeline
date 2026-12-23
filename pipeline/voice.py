@@ -53,6 +53,14 @@ ROMAN_HINDI = {
     "kaam": "काम", "koi": "कोई", "kisi": "किसी", "apna": "अपना", "apni": "अपनी", "apne": "अपने",
     "bas": "बस", "naya": "नया", "nayi": "नई", "bada": "बड़ा", "badi": "बड़ी", "chhota": "छोटा", "jaise": "जैसे",
     "aise": "ऐसे", "waise": "वैसे", "kitni": "कितनी", "kaafi": "काफ़ी", "thoda": "थोड़ा", "thodi": "थोड़ी",
+    "ne": "ने", "pe": "पे", "na": "ना", "gaye": "गए", "karne": "करने", "jaata": "जाता", "jaati": "जाती",
+    "jaate": "जाते", "deta": "देता", "deti": "देती", "dete": "देते", "leta": "लेता", "leti": "लेती", "lete": "लेते",
+    "banta": "बनता", "banti": "बनती", "bante": "बनते", "unhone": "उन्होंने", "usne": "उसने", "isne": "इसने",
+    "hoga": "होगा", "hogi": "होगी", "honge": "होंगे", "diya": "दिया", "liya": "लिया", "mila": "मिला",
+    "nikla": "निकला", "nikli": "निकली", "aata": "आता", "aati": "आती", "aate": "आते", "chalta": "चलता",
+    "kehta": "कहता", "bolta": "बोलता", "bolti": "बोलती", "bolte": "बोलते", "tumhe": "तुम्हें", "tumne": "तुमने",
+    "mujhe": "मुझे", "iske": "इसके", "uske": "उसके", "unke": "उनके", "tumhare": "तुम्हारे", "hamare": "हमारे",
+    "ulta": "उल्टा", "seedha": "सीधा", "jawab": "जवाब", "sawaal": "सवाल", "mahine": "महीने", "hafte": "हफ़्ते",
     "dikhta": "दिखता", "lagta": "लगता", "lagti": "लगती", "milta": "मिलता", "milti": "मिलती",
 }
 ROMAN_HINDI = {k: v for k, v in ROMAN_HINDI.items() if v}
@@ -172,20 +180,25 @@ def romanized_to_devanagari(text: str) -> str:
 
 
 # Words that continue the previous thought: a full stop before them makes the voice stop and restart cold.
+# "Suno।", "Ab dekho।": a lead-in that only makes sense with the line after it. Any other very short sentence is a
+# punch line ("66 दिन।", "ज़ीरो proof।") and keeps its full stop, so the voice lands on it.
+_LEAD_INS = {"सुनो", "देखो", "सोचो", "मतलब", "यानी", "अच्छा", "हाँ", "नहीं", "suno", "dekho", "socho"}
+JOINED_WORDS = 16  # longest sentence made by joining two (was 22: joined lines came out long and flat)
 _CONTINUERS = ("और", "लेकिन", "पर", "तो", "क्योंकि", "मतलब", "यानी", "जो", "जिससे", "इसलिए", "बल्कि")
 
 
 def flow_punctuation(text: str) -> str:
     """Punctuate for speech so the voice runs on like a person talking: no full stop right before a word that
-    continues the thought, very short sentences joined to the next one, no stacked commas."""
+    continues the thought, short lead-ins joined to the next line, no stacked commas. Punch lines keep their stop."""
     sentences = [s for s in _SENT_SPLIT.split(text.strip()) if s]
     out: list[str] = []
     for s in sentences:
         if out:
             prev = out[-1]
             first = s.split(" ", 1)[0].strip(",")
-            short = len(re.sub(r"[.!?।]", "", prev).split()) <= 3 and not prev.endswith("?")
-            if (first in _CONTINUERS or short) and prev[-1] in ".।" and len(prev.split()) + len(s.split()) <= 22:
+            words = re.sub(r"[.!?।,]", "", prev).lower().split()
+            short = 0 < len(words) <= 3 and words[-1] in _LEAD_INS
+            if (first in _CONTINUERS or short) and prev[-1] in ".।" and len(prev.split()) + len(s.split()) <= JOINED_WORDS:
                 out[-1] = prev[:-1].rstrip() + ", " + s
                 continue
         out.append(s)
@@ -250,6 +263,7 @@ def dedupe_scenes(scenes: list[dict], min_keep: int = 8, threshold: float = 0.85
 
 
 POLISH_BATCH = 10
+MIN_POLISHED_SHARE = 0.6
 
 
 def _english() -> bool:
@@ -308,8 +322,11 @@ def polish_script(script: dict, ask_json) -> dict:
 
     Never raises for model trouble: on any failure the scene (or the whole script) stays as it was.
     """
+    from . import style
+
     new = json.loads(json.dumps(script))
     scenes = new["scenes"]
+    flat = style.script_notes(scenes)
     changed = 0
     for start in range(0, len(scenes), POLISH_BATCH):
         batch = list(range(start, min(start + POLISH_BATCH, len(scenes))))
@@ -320,7 +337,7 @@ def polish_script(script: dict, ask_json) -> dict:
             "You are the final editor of a Hinglish YouTube voiceover. The facts are already checked: do NOT add, "
             "change or remove any fact, number, name or claim.\nFor each scene below:\n"
             "- Fix grammar so it sounds like natural spoken Hinglish (Hindi grammar, everyday English words).\n"
-            "- Smooth the flow from the previous scene. Every scene must be complete sentences.\n"
+            "- Smooth the flow from the previous scene. Every scene must make sense on its own when heard.\n"
             "- If a sentence repeats something already said (in ALREADY SAID or earlier in these scenes), "
             "rephrase it to move the story forward or cut it, but keep at least one sentence per scene. An app, "
             "example or fact already explained must not be explained again, and the verdict is said only once.\n"
@@ -328,13 +345,17 @@ def polish_script(script: dict, ask_json) -> dict:
             "- subtitle: Roman Hinglish, Latin letters only.\n"
             "- Make it sound like a friend talking, not a news reader: swap formal/shuddh Hindi for the everyday "
             "word people actually say, often English (visheshagya -> expert, prakritik -> natural, pushti -> "
-            "confirm, nirnayak -> deciding, dah sanskar -> cremation). Split long sentences: at most 15 words each.\n"
+            "confirm, nirnayak -> deciding, dah sanskar -> cremation).\n"
+            "- Keep the attitude: jokes, reactions, comebacks and 1 to 4 word punch lines stay, never smoothed into "
+            "polite full sentences. Most sentences 4 to 10 words, none over 14: split long ones.\n"
+            "- A scene with a FIX note: do what the note says, with the same facts and nothing added.\n"
             "- narration_tts: the SAME sentences as subtitle, every Hindi word in Devanagari script, every English "
             "word in Latin letters (never English written in Devanagari: expert, not एक्सपर्ट), numbers as digits. "
             "No dashes, quotes, brackets, emojis or symbols.\n\n"
             "ALREADY SAID (do not repeat):\n" + json.dumps(context, ensure_ascii=False)
             + "\n\nSCENES:\n" + json.dumps({str(i): {"subtitle": scenes[i]["subtitle"],
-                                                    "narration_tts": scenes[i]["narration_tts"]}
+                                                    "narration_tts": scenes[i]["narration_tts"],
+                                                    **({"FIX": "; ".join(fix)} if (fix := flat.get(i)) else {})}
                                            for i in batch}, ensure_ascii=False)
             + '\n\nReturn JSON only: {"scenes": {"<scene number>": {"subtitle": "...", "narration_tts": "..."}}} '
             "with every scene number listed above."
@@ -399,7 +420,7 @@ def undo_new_lint(checked: dict, polished: dict, rounds: int = 3) -> dict:
 
 def finalize(script: dict, ask_json=None, polish: bool = True) -> dict:
     """Polish (optional), dedupe and normalize. Falls back to the unpolished script if anything breaks it."""
-    from .script import target_words, validate_script  # local import: script imports llm at load
+    from .script import target_words, validate_script, word_count  # local import: script imports llm at load
 
     target = target_words(script)
     base = json.loads(json.dumps(script))
@@ -410,6 +431,12 @@ def finalize(script: dict, ask_json=None, polish: bool = True) -> dict:
         except Exception as exc:  # noqa: BLE001
             log.warning("Voice polish failed, using the checked script as is: %s", exc)
             candidate = base
+    # Cutting filler makes a script shorter, and that is the point. On 21 Dec the polish tightened all 25 scenes to
+    # 399 words, the length floor (420) threw all of it away and the stiff first draft was published. So a polished
+    # script is measured against the checked one: it may lose up to 40% of the words.
+    # A script that was too short before the polish gets no such allowance.
+    long_enough = word_count(base) >= 0.7 * target
+    tight = min(target, int(word_count(base) * MIN_POLISHED_SHARE / 0.7)) if long_enough else target
     for attempt, dedupe in ((candidate, True), (candidate, False), (base, False)):
         out = json.loads(json.dumps(attempt))
         if dedupe:
@@ -418,7 +445,9 @@ def finalize(script: dict, ask_json=None, polish: bool = True) -> dict:
             sc["subtitle"] = normalize_subtitle(sc["subtitle"]) or sc["subtitle"]
             sc["narration_tts"] = normalize_tts(sc["narration_tts"]) or sc["narration_tts"]
         try:
-            validate_script(out, target)
+            validate_script(out, target if attempt is base else tight)
+            if long_enough and word_count(out) < 0.7 * target:
+                out["target_words"] = word_count(out)  # main.py checks the finished video's length against this
             return out
         except ValueError as exc:
             log.warning("Finalized script rejected (%s); trying a safer version", exc)

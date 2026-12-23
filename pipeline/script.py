@@ -27,9 +27,35 @@ _HOST_KIND = "" if config.image_style() == "cinematic" else "stickman "  # pictu
 SPOKEN_STYLE = """Spoken style (a voice reads every line, so it must sound like a real person talking, not a news reader):
 - Everyday words only, never formal or shuddh Hindi. Say expert (not visheshagya), natural (not prakritik), confirm (not pushti), proof or saboot (not pramaan), research, study, result, record, report, system, problem, important, decide, cremation, crash, treatment, chemical, effect, actually, basically.
 - English words that Indians use daily stay English. Hindi only where people really speak Hindi (hai, nahi, baal, paisa, sach, ghar, dekho).
-- Short sentences: at most 15 words, one idea each. No long chains of commas. Never sound like a headline or a textbook.
+- Short sentences: most are 4 to 10 words, none over 14, one idea each. Break the rhythm: after a normal line, land a 1 to 4 word punch ("Zero proof." "Aur result? Ulta."). No long chains of commas. Never sound like a headline or a textbook.
 - Small spoken connectors where natural (dekho, matlab, socho, sach bataun toh, ab suno), never the same one twice in a row.
-- Punctuate for speaking: a comma only where a person takes a breath, a full stop only where a thought ends. Never a comma between every phrase, never a full stop before "aur", "lekin", "toh", "kyunki" that carry the same thought on. One scene should flow into the next like one continuous talk."""
+- Punctuate for speaking: a comma only where a person takes a breath, a full stop only where a thought ends. Never a comma between every phrase, never a full stop before "aur", "lekin", "toh", "kyunki" that carry the same thought on. A punch line stands alone with its own full stop, so the voice stops on it. One scene should flow into the next like one continuous talk."""
+
+
+# Sj, 23 Dec 2026: the videos sound boring and bland. Attitude is how a checked fact is said, never a new or bigger
+# fact: the fact check still reads every line, and an exaggeration would only cost the run a rewrite.
+ATTITUDE = """Attitude (a flat, polite script is a failed script):
+- Take a side. {side}
+- React like a real person when a fact is absurd: a raised eyebrow, a dry joke, a comeback ("Seriously?", "Wah, kya logic hai"). One reaction in every 2 or 3 scenes, tied to that exact fact, never the same one twice. Never open two scenes the same way ("Kalpana karo" at most twice in a whole video). In a scene about illness, death or real suffering, no jokes.
+- Fact first, reaction second. Open a line with its strongest word or number, never with a warm-up ("Iske baare mein baat karein toh", "Yeh jaanna zaroori hai ki", "Research ke according dekha jaaye toh"). Name a source by its name only, never its publication date.
+- Attitude never changes a fact: no bigger number, no "sab", "kabhi nahi" or "100%" the research does not say. When the evidence is mixed, say that bluntly too ("Seedha jawab? Abhi pakka nahi pata.").
+How flat lines become alive (learn the move, never copy the words):
+{examples}"""
+
+MYTH_ATTITUDE = ATTITUDE.format(
+    side="You are the friend who has had enough of this forward. Tease the claim, the logic and the sales trick, "
+         "never the viewer who believed it, and never a real person, company, religion or community.",
+    examples="""- Flat: "Bahut saare log maante hain ki yeh tareeka kaam karta hai." Alive: "Family group mein yeh forward aaya hoga. Tumne bhi maan liya?"
+- Flat: "Research ke according iska average <number from the notes> hai." Alive: "<number>. Average! Forward wala number toh gaya."
+- Flat: "Iska koi scientific proof uplabdh nahi hai." Alive: "Scientific proof? Abhi tak zero." """.rstrip())
+
+WHATIF_ATTITUDE = ATTITUDE.format(
+    side="You tell history like gossip that really happened: who gambled, who blinked, what it cost. Be bold about "
+         "events and decisions, never mocking about people, religions, castes, regions or communities.",
+    examples="""- Flat: "Is yuddh ka India ke itihaas par bahut bada asar pada." Alive: "Ek subah ki ladai. Bill India ne saalon tak bhara."
+- Flat: "Agar aisa hota toh trade mein bhi badlav aa sakta tha." Alive: "Ab socho, port kiske haath mein hota? Shayad hamare."
+- Flat: "Yeh ek mahatvapurn faisla tha." Alive: "Ek faisla. Aur poora game palat gaya." """.rstrip())
+
 
 
 WRITER_SYSTEM = f"""You are the head writer of "{config.CHANNEL_NAME}", a faceless Hinglish YouTube channel about {config.NICHE}.
@@ -37,7 +63,7 @@ The channel's recurring {_HOST_KIND}host is {HOST}: curious, a little dramatic, 
 Voice: a sharp, funny Indian friend telling a story over chai. Conversational Hinglish (Hindi grammar with natural English words like "actually", "strategy", "research", "scam"). Short punchy sentences. Talk to ONE viewer ("tum", "aap"), never "dosto".
 
 How great myth-busting videos hold viewers (use these, in your own words every time):
-- Cold open: the first two sentences drop the viewer into a specific moment: a WhatsApp forward, a reel, mummy's advice, a shocking number. Then a promise of what they will find out. Never start with "Namaste", "aaj hum baat karenge", "is video mein" or a channel intro.
+- Cold open: the first sentence is under 10 words and hits at once: the claim caught in the act (a WhatsApp forward, a reel, mummy's advice), a number that sounds wrong, or a direct challenge to the viewer. The second makes it their problem. Then a promise of what they will find out. Never start with "Namaste", "aaj hum baat karenge", "is video mein" or a channel intro.
 - Stakes: why this matters to the viewer's money, health, time or pride, said early.
 - Open loops: tease a twist or answer that comes later ("aur yahin pe kahani palat jaati hai... par pehle"). Pay off every loop you open.
 - A turn every 30 to 60 seconds: a surprising fact, a mini-reveal, a question to the viewer, or {HOST} reacting. No stretch of plain explanation.
@@ -50,14 +76,14 @@ Rules you never break:
 - No hate, no targeting real private people, no defamation of named companies or people.
 - No filler: no "jaisa ki aap jaante hain", no repeating the same point, no generic motivational lines.
 - Stay on the claim: no side facts about an ingredient's plant, history or other uses. If the facts run out, end the video sooner instead of padding.
-""" + SPOKEN_STYLE
+""" + SPOKEN_STYLE + "\n" + MYTH_ATTITUDE
 
 WHATIF_SYSTEM = f"""You are the head writer of "{config.CHANNEL_NAME}", a faceless Hinglish YouTube channel about {config.NICHE}.
 The channel's recurring {_HOST_KIND}narrator is {HOST}: curious, a little dramatic, walks the viewer through the real moment in history and then into the "what if" world. Write it like a story, not a lecture.
 Voice: a sharp Indian friend telling an epic story over chai. Conversational Hinglish (Hindi grammar with natural English words). Short punchy sentences. Talk to ONE viewer ("tum", "aap"), never "dosto".
 
 How great "what if" videos hold viewers (use these, in your own words every time):
-- Cold open: drop the viewer into the real turning-point moment (a date, a place, a person, one vivid detail), then ask the "kya hota agar" question and promise a surprising ending.
+- Cold open: the first sentence is under 10 words and drops the viewer into the real turning-point moment (a date, a place, a person, one vivid detail), then ask the "kya hota agar" question and promise a surprising ending.
 - Real history first: what actually happened and why that moment mattered, accurate and specific.
 - The split: the one small change that creates the new timeline, said clearly ("yahan se kahani alag hoti hai").
 - Ripple effects step by step: 1 year later, 10 years later, 50 years later, India today. Each step follows from real constraints of the time (economy, geography, technology, what the real people actually said and wanted). Everyday details: what would a normal family's life, cricket, Bollywood, prices, the map look like.
@@ -69,7 +95,7 @@ Rules you never break:
 - Imagination must always sound like imagination: use "shayad", "ho sakta tha", "kalpana karo", "is timeline mein". Never present an imagined event as something that really happened.
 - Neutral and respectful: no blaming or mocking any religion, caste, region, language or community; no glorifying violence or war; no taking sides between today's political parties; living people are not made villains. Show several sides of historical figures.
 - No filler and no repeating the same point.
-""" + SPOKEN_STYLE
+""" + SPOKEN_STYLE + "\n" + WHATIF_ATTITUDE
 
 
 EN_SPOKEN_STYLE = """Spoken style (a voice reads every line, so it must sound like a person talking, not a narrator reading):
@@ -192,7 +218,7 @@ def pick_topic(history: list[dict], failures: dict | None = None) -> str:
 
 
 SCENE_FIELDS = """{
-      "narration_tts": "1 to 3 short complete spoken sentences in everyday Hinglish. Every Hindi word in Devanagari script (never Roman Hindi here); every English word stays in Latin letters, never written in Devanagari (expert, not एक्सपर्ट); numbers as digits, exactly as a Hinglish speaker would say them (fed to a Hindi text-to-speech voice). No dashes, quotes, brackets, emojis or symbols.",
+      "narration_tts": "2 to 4 short spoken sentences in everyday Hinglish. Every Hindi word in Devanagari script (never Roman Hindi here); every English word stays in Latin letters, never written in Devanagari (expert, not एक्सपर्ट); numbers as digits, exactly as a Hinglish speaker would say them (fed to a Hindi text-to-speech voice). No dashes, quotes, brackets, emojis or symbols.",
       "subtitle": "Exactly the same sentences, same facts and numbers, fully in Roman Hinglish (Latin letters only)",
       "on_screen_text": "1 to 4 words in CAPS shown big on screen for this scene: the key number, the claim, a reaction, e.g. 66 DIN, 21 DIN?, WAIT..., PAISA GAYA. The verdict word (MYTH!, SACH!) only in the verdict scene of the finale. Only facts already said in this scene; years and names spelt exactly as in the subtitle. Empty string if nothing fits.",
       "image_prompt": "In English, at most 25 words, one vivid cartoon scene for this exact moment: who is in it (HOST_NAME the stickman host and/or other stick figures), what they are doing, an exaggerated emotion (shocked, smug, confused, triumphant), 2 to 3 specific props tied to the topic, a specific Indian setting (kitchen, office, gym, street, phone screen close-up), and the shot (close-up, wide, side-by-side comparison without labels, over-the-shoulder). Most important thing first. Different from the previous scene. No written words, letters or numbers in the image."
@@ -332,8 +358,9 @@ def _whatif_outline_prompt(topic: str, sections: int) -> str:
         'Never the verdict (no MUMKIN THA, SHAYAD, NAMUMKIN)",\n'
         + SHORT_TITLE_FIELD +
         '  "verdict": "how plausible this timeline was: MUMKIN THA or SHAYAD or NAMUMKIN",\n'
-        '  "short_hook": "the first spoken line of the YouTube Short, Roman Hinglish, max 12 words: the most '
-        'surprising real fact or the big what-if question with the verdict, no greeting, no story setup",\n'
+        '  "short_hook": "the first spoken line of the YouTube Short, Roman Hinglish, 6 to 12 words in one '
+        'or two short sentences: the most surprising real fact or the big what-if question. Do not say the verdict '
+        '(MUMKIN THA, SHAYAD, NAMUMKIN): the Short answers it at the end. No greeting, no story setup",\n'
         + OPTIONS_FIELDS +
         '  "description": "3 short paragraphs in Roman Hinglish: the real event, the what-if, and that the '
         'alternate timeline is imagination based on history. No links.",\n'
@@ -502,8 +529,10 @@ def write_outline(topic: str, sections: int, notes: list[dict] | None = None) ->
         + SHORT_TITLE_FIELD +
         '  "verdict": "MYTH or SACH or AADHA SACH. Judge every part of the claim separately: if any part is true '
         '(e.g. henna dyes grey hair dark, but nothing reverses greying), the verdict is AADHA SACH, not MYTH",\n'
-        '  "short_hook": "the first spoken line of the YouTube Short, Roman Hinglish, max 12 words: the verdict plus '
-        'the single most surprising fact from the RESEARCH NOTES, no greeting, no story setup",\n'
+        '  "short_hook": "the first spoken line of the YouTube Short, Roman Hinglish, 6 to 12 words in one or '
+        'two short sentences: hit the belief with the single most surprising fact from the RESEARCH NOTES, so the '
+        'viewer has to know why. Do not say the verdict word (MYTH, SACH, AADHA SACH): the Short answers it at '
+        'the end. No greeting, no story setup",\n'
         + OPTIONS_FIELDS +
         '  "description": "3 short paragraphs in Roman Hinglish summarising the video and verdict. No links.",\n'
         '  "tags": ["8 to 15 short tags"],\n'
@@ -589,11 +618,11 @@ def write_section(outline: dict, index: int, previous_line: str, min_words: int 
                                     ensure_ascii=False)[:2000] if index else "")
         + (f"\nThe previous part ended with: \"{previous_line}\" (continue naturally, no repeated greeting)."
            if previous_line else
-           ("\nThis is the cold open: the first sentence drops the viewer into the real turning-point moment "
+           ("\nThis is the cold open: the first sentence, under 10 words, drops the viewer into the real turning-point moment "
             "(no greeting, no channel intro); within 3 scenes ask the 'kya hota agar' question and promise a surprise."
             if whatif else
-            "\nThis is the cold open: the first sentence drops the viewer into a specific moment with the claim "
-            "(no greeting, no channel intro). Scene 1 or 2 says what the viewer personally risks or loses if they "
+            "\nThis is the cold open: the first sentence, under 10 words, drops the viewer into a specific moment "
+            "with the claim or challenges them on it (no greeting, no channel intro). Scene 1 or 2 says what the viewer personally risks or loses if they "
             "believe the claim (money, health, time, a real mistake people make); by scene 3 or 4 give one "
             "surprising fact or number that breaks what they expected, and promise a twist. Keep scenes 1 to 4 "
             "short, 12 to 20 words each, so the picture changes fast in the first 30 seconds."))
@@ -622,7 +651,7 @@ def write_section(outline: dict, index: int, previous_line: str, min_words: int 
         + ("\nImagined events must sound imagined (shayad, ho sakta tha, is timeline mein); real facts only from "
            "the plan." if whatif else "")
         + f"\n\nAbout {WORDS_PER_SECTION + 50} spoken words in total (never fewer than {min_words} words across "
-        "all SUBTITLE lines), split into 6 to 9 scenes of about 20 to 30 words each, so the picture changes often. "
+        "all SUBTITLE lines), split into 6 to 9 scenes of about 20 to 30 words each (2 to 4 short sentences, not one long one), so the picture changes often. "
         "Every scene needs its own fresh visual idea. Every scene must tell the viewer something NEW: never repeat "
         "the claim, the hook, a question already asked, or a line from ALREADY SAID; no filler like 'chalo dekhte "
         "hain', 'ab sawaal yeh hai', 'yeh sach mein shocking hai'; no recap of earlier scenes; an app, example or "
@@ -761,7 +790,8 @@ def revise_script(script: dict, problems: list[dict]) -> dict:
             "A fact-checker found problems. Rewrite the scenes below so every problem that concerns them is fixed: "
             "remove or correct wrong claims and soften anything not well supported. When a number, study or statistic "
             "is unsupported, REMOVE it and say the point without a number; never swap in a different number. "
-            "Keep style and length per scene. "
+            "Keep each scene's length and its attitude: soften the claim, not the voice (short sentences, a reaction, no "
+            "textbook lines). "
             f"The video's verdict is {new['verdict']}.\n\nPROBLEMS:\n" + problems_text
             + "\n\nSCENES TO REWRITE (by number):\n"
             + json.dumps({str(i): new["scenes"][i] for i in batch}, ensure_ascii=False)
