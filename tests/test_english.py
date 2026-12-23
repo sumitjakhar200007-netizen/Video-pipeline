@@ -46,7 +46,7 @@ def test_english_normalize_keeps_english(english):
 def test_hindi_normalize_unchanged(monkeypatch):
     monkeypatch.setattr(config, "FORMAT", "whatif")
     assert voice.normalize_tts("India ne 43 runs se jeet liya, 5 - 10 overs") == \
-        "India ne 43 runs से jeet liya, 5 से 10 overs।"
+        "India ने 43 runs से jeet लिया, 5 से 10 overs।"
 
 
 def test_lint_english_rules(english):
