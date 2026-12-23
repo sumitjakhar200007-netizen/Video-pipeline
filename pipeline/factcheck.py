@@ -16,6 +16,7 @@ from . import config
 from .aiutil import AIError, extract_json  # base error: also covers LLMError and JSON parse errors
 from .lint import VERDICT_ZONE, fix_overlays, lint_script
 from .llm import generate
+from .numcheck import check_numbers
 from .script import _scene_index, revise_script
 
 log = logging.getLogger(__name__)
@@ -309,7 +310,7 @@ def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
 JSON_RETRIES = 3  # a model sometimes replies with broken JSON (e.g. an unescaped quote); ask again
 
 
-def _ask_checker(prompt: str):
+def _ask_checker(prompt: str, system: str | None = None):
     """One fact-check request. Retries when the reply is not valid JSON instead of failing the whole run."""
     last = ""
     for attempt in range(JSON_RETRIES):
@@ -317,7 +318,7 @@ def _ask_checker(prompt: str):
             prompt + "\n\nYour previous reply was not valid JSON. Reply again with ONE valid JSON object only: "
             "escape any double quotes inside strings, no text outside the JSON.")
         try:
-            res = generate(ask, system=checker_system(), json_mode=True,
+            res = generate(ask, system=system or checker_system(), json_mode=True,
                            temperature=0.1 + 0.2 * attempt, max_tokens=2000)
         except AIError as exc:
             raise FactCheckFailed(f"Fact check unavailable: {exc}") from exc
@@ -362,6 +363,13 @@ def _check(script: dict, starts: set[int] | None = None) -> tuple[dict, list[dic
     return combined, sources[:8], grounded
 
 
+def _number_problems(script: dict, judged: dict) -> list[dict]:
+    """Numbers the source pages don't back up. The searches are cached, so this sees the checker's evidence."""
+    if not config.FACTCHECK_OPEN_SOURCES:
+        return []
+    return check_numbers(script, lambda: gather_evidence(script), _ask_checker, judged)
+
+
 def _parts_to_recheck(problems: list[dict], failed_parts: list[int], total: int) -> set[int] | None:
     """Which parts to check again after a rewrite. None means all of them."""
     if not problems:
@@ -388,6 +396,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
     all_sources: list[dict] = []
     grounded_any = False
     starts: set[int] | None = None
+    judged_numbers: dict = {}  # results of the number check, so each line is only asked about once
     unfixed: dict[tuple[int, str], str] = {}  # (scene, subtitle) -> issue, for every scene a check ever flagged
     last_chance_used = False
     out_of_time = False
@@ -420,6 +429,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
                 problems.append({"scene": i, "issue": "[still not fixed] " + issue})
         # Rule-based checks run on the whole script every round and can't be talked out of a failure.
         problems += lint_script(script)
+        problems += _number_problems(script, judged_numbers)
         passed = verdict.get("pass") is True and not problems
         history.append({"round": round_no, "passed": passed, "problems": problems,
                         "parts_checked": "all" if starts is None else sorted(starts)})
@@ -476,6 +486,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
         raw = verdict.get("problems") or []
         problems = [p if isinstance(p, dict) else {"issue": str(p)} for p in (raw if isinstance(raw, list) else [raw])]
         problems += lint_script(script)
+        problems += _number_problems(script, judged_numbers)
         passed = verdict.get("pass") is True and not problems
         history.append({"round": len(history), "passed": passed, "problems": problems, "parts_checked": "all",
                         "dropped_scenes": gone})
