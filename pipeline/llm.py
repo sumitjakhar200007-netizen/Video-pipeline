@@ -1,10 +1,10 @@
 """One text-generation interface over the free AI providers this channel actually uses.
 
-Tried in order (only providers whose key is set are used):
-  openrouter  OPENROUTER_API_KEY            free ":free" models, about 50 requests a day (resets 00:00 UTC)
+Tried in order, after the optional gemini and groq (only providers whose key is set are used):
   cerebras    CEREBRAS_API_KEY              optional, free tier, no card (https://cloud.cerebras.ai); skipped if not set
   cloudflare  CF_API_TOKEN + CF_ACCOUNT_ID  free 10,000 neurons a day, shared with the scene images,
                                             so text use is capped (CF_TEXT_NEURON_BUDGET) to leave room for images
+  openrouter  OPENROUTER_API_KEY            free ":free" models, about 50 requests a day (resets 00:00 UTC), slow
 
 Only big models are used: small ones (e.g. gpt-oss-20b) wrote scripts with made-up numbers that failed the fact check.
 If every provider is out for the day, the run stops with a plain message saying so.
@@ -12,7 +12,9 @@ If every provider is out for the day, the run stops with a plain message saying 
 from __future__ import annotations
 
 import logging
+import queue
 import re
+import threading
 import time
 from dataclasses import dataclass
 
@@ -58,7 +60,9 @@ PROVIDERS = {
 }
 # Fast services first. 17 Dec: OpenRouter's free models took 3-15 minutes per answer and the run hit the
 # 150-minute limit, so a model that answers slowly is also moved behind faster ones for the rest of the run.
-DEFAULT_ORDER = "gemini,groq,openrouter,cerebras,cloudflare"
+# 24 Dec: Groq's daily tokens ran out during the fact check, then OpenRouter needed 42 minutes for one check and the
+# video was lost, while Cloudflare (answers in seconds) was never asked. So OpenRouter comes last.
+DEFAULT_ORDER = "gemini,groq,cerebras,cloudflare,openrouter"
 # Cloudflare neurons per million tokens (developers.cloudflare.com/workers-ai/platform/pricing).
 CF_NEURONS_PER_M = {"@cf/openai/gpt-oss-120b": (31818, 68182), "@cf/openai/gpt-oss-20b": (18182, 27273)}
 # Text may use this many of the 10,000 free daily neurons; the rest is kept for FLUX images (~60 neurons each).
@@ -89,6 +93,7 @@ UPSTREAM_LIMIT_HINTS = ("upstream", "temporarily rate-limited")
 _dead: set[str] = set()  # "provider:model" that failed for quota/availability this run
 _strikes: dict[str, int] = {}  # per-request failures per "provider:model"; too many and it is dropped
 MAX_STRIKES = 2
+REQUEST_SECONDS = float(config.env("LLM_REQUEST_SECONDS", "300"))  # the whole answer must arrive within this time
 SLOW_FAIL_SECONDS = 150  # a model that takes this long and then fails is dropped at once
 SLOW_OK_SECONDS = float(config.env("LLM_SLOW_SECONDS", "180"))  # a good answer that took longer marks the model slow
 _slow: set[str] = set()  # "provider:model" that answered slowly; tried after every other model for the rest of the run
@@ -159,6 +164,27 @@ def _count_neurons(model: str, usage: dict, max_tokens: int) -> None:
     log.info("Cloudflare text neurons used so far: %.0f of %.0f", _cf_neurons_used, CF_TEXT_NEURON_BUDGET)
 
 
+def _post(url: str, headers: dict, body: dict) -> requests.Response:
+    """requests.post with a limit on the whole answer. Its own timeout restarts whenever a byte arrives, and
+    OpenRouter sends keep-alive bytes while a model thinks (24 Dec: two answers took 16 and 17 minutes)."""
+    done: queue.Queue = queue.Queue()
+
+    def work() -> None:
+        try:
+            done.put(requests.post(url, headers=headers, json=body, timeout=REQUEST_SECONDS))
+        except Exception as exc:  # noqa: BLE001 - raised again below, in the caller's thread
+            done.put(exc)
+
+    threading.Thread(target=work, daemon=True).start()  # daemon: a stuck request never keeps the run alive
+    try:
+        result = done.get(timeout=REQUEST_SECONDS)
+    except queue.Empty:
+        raise _Skip(f"no full answer within {REQUEST_SECONDS:.0f}s") from None
+    if isinstance(result, Exception):
+        raise result
+    return result
+
+
 def _chat(p: Provider, key: str, model: str, system: str | None, prompt: str, json_mode: bool,
           temperature: float, max_tokens: int) -> str:
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
@@ -180,7 +206,7 @@ def _chat(p: Provider, key: str, model: str, system: str | None, prompt: str, js
     for attempt in range(4):
         try:
             base = p.base_url.format(account=config.env("CF_ACCOUNT_ID") or "")
-            r = requests.post(f"{base}/chat/completions", headers=headers, json=body, timeout=300)
+            r = _post(f"{base}/chat/completions", headers, body)
         except requests.RequestException as exc:
             last = str(exc)[:200]
             time.sleep(10 * (attempt + 1))

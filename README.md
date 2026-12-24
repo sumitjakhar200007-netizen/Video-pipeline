@@ -52,7 +52,7 @@ Adapted from a hook script builder prompt by Razvan Paraschiv (cut from 60 to 40
 | `CHANNEL_NAME` | Myth Ya Sach | Name the script uses |
 | `TARGET_MINUTES` | 9 | Video length |
 | `TTS_VOICE` | hi-IN-MadhurNeural | Voice (`hi-IN-SwaraNeural` is female) |
-| `LLM_PROVIDERS` | gemini,groq,openrouter,cerebras,cloudflare | Order of AI services to try (only those with a key are used; gemini, groq and cerebras are optional). A model that takes over `LLM_SLOW_SECONDS` (180) to answer is tried after the others for the rest of the run |
+| `LLM_PROVIDERS` | gemini,groq,cerebras,cloudflare,openrouter | Order of AI services to try (only those with a key are used; gemini, groq and cerebras are optional). A model that takes over `LLM_SLOW_SECONDS` (180) to answer is tried after the others for the rest of the run, and one that needs over `LLM_REQUEST_SECONDS` (300) is dropped for the run |
 | `CF_TEXT_NEURON_BUDGET` | 6500 | Cloudflare neurons a run may spend on text (rest of the free 10,000 is kept for images) |
 | `WHATIF_CHANNEL_NAME` | Kya Hota Agar | Channel name used in the "what if" series scripts |
 | `IMAGE_PROVIDERS` | cloudflare,pollinations | Order of image services to try (Cloudflare is skipped when its secrets are not set; free Pollinations without a key is limited to 1 image per 45 s) |
