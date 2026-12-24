@@ -22,7 +22,7 @@ Optional, recommended: the free OpenRouter models can be very slow (on 17 Dec on
 A new video is made every day at 6:00 PM IST. Each day:
 1. Open **Actions**, tap the latest **Make video** run, and download `video-…` (a zip file). Download it within 3 days, because older files are deleted automatically to stay inside GitHub's free storage.
 2. The zip has `video.mp4`, `thumbnail.jpg` and `upload_details.txt` (title, description with sources, tags and settings).
-3. **Watch the video before posting it.** The AI fact check catches a lot but isn't perfect.
+3. **Watch the video before posting it.** The AI fact check catches a lot but isn't perfect. It opens the source pages and compares every number in the script with them, but names (apps, people, companies) are only checked against search results.
 4. In the YouTube app, upload `video.mp4` and paste the title, description and tags. Set the thumbnail (custom thumbnails need a phone-verified channel: https://www.youtube.com/verify).
 
 If a run says **REJECTED-do-not-upload**, it failed a quality gate. Read the reason at the top of the run page and don't post that video.

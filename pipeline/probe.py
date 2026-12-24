@@ -1,7 +1,7 @@
 """Quick check of every outside service the pipeline uses, one small request each (a few minutes, not hours).
 
 Run in Actions with the "probe" option, or locally: python -m pipeline.probe
-Uses about 1 OpenRouter request, ~1-2k Cloudflare neurons and 1 Pollinations image.
+Uses about 2 OpenRouter requests, ~1-2k Cloudflare neurons and 1 Pollinations image.
 Never raises: prints PASS/FAIL per part so one broken service does not hide the others.
 """
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import requests
 
-from . import config, factcheck, images, llm
+from . import config, factcheck, images, llm, numcheck
 
 RESULTS: list[tuple[str, str, str]] = []
 HINGLISH = ('Reply only with JSON {"line": "..."}: one short Hinglish sentence (Hindi in Roman script) saying '
@@ -84,6 +84,25 @@ def main() -> int:
 
     check("web search (DuckDuckGo)")(lambda: _count(factcheck._ddg("21 day habit myth Lally study")))
     check("wikipedia")(lambda: _count(factcheck._wiki("Habit")))
+
+    @check("number check: catches a number used for the wrong thing")
+    def _():
+        # The mistake of 23 Dec 2026 (line 1), a correct number (line 2) and an example (line 3), with fixed page text.
+        url = "https://example.com/budget"
+        numcheck._pages[url] = (
+            "The 50-30-20 rule recommends saving 20% of your income. According to the RBI's Annual Report 2024-25, "
+            "India's net household financial savings stood at just 5.1% of gross national disposable income in FY "
+            "2023-24. The gap between the recommended 20% and the actual 5.1% is where financial stress lives. "
+            "The rule comes from the 2005 book All Your Worth by Elizabeth Warren and Amelia Warren Tyagi.")
+        lines = ["RBI ke data ke mutabik, aam Indian apni income ka sirf 5.1% bacha pata hai.",
+                 "Yeh rule 2005 ki book All Your Worth se popular hua.",
+                 "Maan lo tumhari salary ₹80,000 hai."]
+        script = {"topic": "The 50-30-20 budgeting rule works for Indian salaries",
+                  "scenes": [{"subtitle": s} for s in lines]}
+        found = numcheck.check_numbers(script, lambda: [{"url": url, "snippet": ""}], factcheck._ask_checker, {})
+        if [p["scene"] for p in found] != [0]:
+            raise RuntimeError(f"expected only line 0 to fail, got {json.dumps(found, ensure_ascii=False)[:250]}")
+        return found[0]["issue"][:160]
 
     def _voice(voice: str) -> str:
         import edge_tts

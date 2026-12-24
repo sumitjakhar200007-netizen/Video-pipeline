@@ -751,11 +751,20 @@ def revise_script(script: dict, problems: list[dict]) -> dict:
         meta_keys += ("short_hook",)
     if new.get("short_title"):
         meta_keys += ("short_title",)
-    problems_text = json.dumps(problems, ensure_ascii=False)[:2500]
+    verdict_note = ""
+
+    def problems_for(batch: list[int] | None) -> str:
+        """The problems of these scenes (None: of the video info) first, so a long list never cuts them off."""
+        def mine(p) -> bool:
+            idx = _scene_index(p.get("scene") if isinstance(p, dict) else None, total)
+            return idx is None or (batch is not None and idx in batch)
+        ordered = [p for p in problems if mine(p)] + [p for p in problems if not mine(p)]
+        return json.dumps(ordered, ensure_ascii=False)[:2500] + verdict_note
+
     # Video info first (small request), then flagged scenes in small batches so each request fits free limits.
     info_prompt = (
         "A fact-checker found problems in a video. Correct the video info if any problem concerns it, or the verdict "
-        "if the evidence demands; otherwise return it unchanged.\n\nPROBLEMS:\n" + problems_text
+        "if the evidence demands; otherwise return it unchanged.\n\nPROBLEMS:\n" + problems_for(None)
         + "\n\nVIDEO INFO:\n" + json.dumps({k: new[k] for k in meta_keys}, ensure_ascii=False)
         + "\n\nReturn JSON only with the same keys: " + ", ".join(meta_keys) + "."
     )
@@ -776,8 +785,8 @@ def revise_script(script: dict, problems: list[dict]) -> dict:
     if new["verdict"] != old_verdict:
         # The spoken verdict lives in the last scenes: rewrite them so the video says the new verdict too.
         flagged |= set(range(max(0, total - 6), total))
-        problems_text = (problems_text + f"\nThe verdict changed from {old_verdict} to {new['verdict']}: every "
-                         f"scene must now say {new['verdict']}, never {old_verdict}.")[:2800]
+        verdict_note = (f"\nThe verdict changed from {old_verdict} to {new['verdict']}: every "
+                         f"scene must now say {new['verdict']}, never {old_verdict}.")
 
     def complete(sc) -> bool:
         fill_tts(sc)
@@ -792,7 +801,7 @@ def revise_script(script: dict, problems: list[dict]) -> dict:
             "is unsupported, REMOVE it and say the point without a number; never swap in a different number. "
             "Keep each scene's length and its attitude: soften the claim, not the voice (short sentences, a reaction, no "
             "textbook lines). "
-            f"The video's verdict is {new['verdict']}.\n\nPROBLEMS:\n" + problems_text
+            f"The video's verdict is {new['verdict']}.\n\nPROBLEMS:\n" + problems_for(batch)
             + "\n\nSCENES TO REWRITE (by number):\n"
             + json.dumps({str(i): new["scenes"][i] for i in batch}, ensure_ascii=False)
             + "\n\nReturn JSON only: {\"scenes\": {\"<scene number>\": " + scene_fields()
