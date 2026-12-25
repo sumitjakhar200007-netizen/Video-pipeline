@@ -81,3 +81,26 @@ def test_tavily_odd_replies_do_not_crash(monkeypatch, body):
     monkeypatch.setattr(factcheck.requests, "post", lambda url, **k: Reply(200, body))
     monkeypatch.setattr(factcheck, "_ddg", lambda q: [ROW])
     assert factcheck._web("q") == [ROW]
+
+
+def test_results_without_a_real_link_are_asked_again(monkeypatch, clean):
+    import ddgs
+
+    hidden = [{"title": "T", "href": "/go/v1/ARpMjsx4", "body": "b"}]
+    good = [{"title": "T", "href": "https://x.org/a", "body": "s"}, {"title": "N", "href": None, "body": "b"}, *hidden]
+    replies = iter([hidden, good])
+    monkeypatch.setattr(ddgs.DDGS, "text", lambda self, q, **k: next(replies))
+    assert factcheck._web("q") == [ROW]
+    assert clean == [15]
+
+
+def test_research_says_why_results_were_dropped(monkeypatch, caplog):
+    long = "ghee fat facts " * 10
+    rows = [{"title": "Ghee", "url": "https://x.org/a", "snippet": long},
+            {"title": "Ghee", "url": "https://x.org/b", "snippet": "ghee is short"},
+            {"title": "Cinema", "url": "https://x.org/c", "snippet": "films " * 30},
+            {"title": "Ghee news", "url": "https://x.org/d", "snippet": long, "headline": True}]
+    monkeypatch.setattr(factcheck, "_search", lambda q: rows)
+    with caplog.at_level("INFO"):
+        assert [n["url"] for n in factcheck.research(["ghee weight"])] == ["https://x.org/a"]
+    assert "1 off-topic, 1 headline, 1 too short" in caplog.text

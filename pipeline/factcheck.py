@@ -73,8 +73,13 @@ def _ddg(query: str) -> list[dict]:
     except Exception as exc:  # noqa: BLE001 - search backends fail in many ways
         log.warning("Web search failed for %r: %s", query[:60], str(exc)[:150])
         return []
-    return [{"title": r.get("title", ""), "url": r.get("href", ""), "snippet": r.get("body", "")}
-            for r in rows or [] if r.get("href")]
+    # Brave sometimes hides the real address behind its own "/go/v1/..." link. Such a page can't be opened or named as
+    # a source, so it does not count as a result (the search is then asked again).
+    found = [{"title": r.get("title", ""), "url": r["href"], "snippet": r.get("body", "")}
+             for r in rows or [] if str(r.get("href") or "").startswith(("http://", "https://"))]
+    if rows and not found:
+        log.warning("Web search for %r gave %d results without a real link", query[:60], len(rows))
+    return found
 
 
 TAVILY_API = "https://api.tavily.com/search"
