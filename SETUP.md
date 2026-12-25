@@ -13,6 +13,8 @@ Nothing else is needed. (Optional: a free Cerebras key in `CEREBRAS_API_KEY` add
 
 Optional, recommended: the free OpenRouter models can be very slow (on 17 Dec one run hit the 150-minute limit). A free key from Groq (https://console.groq.com/keys) in the `GROQ_API_KEY` secret, or from Google AI Studio (https://aistudio.google.com/apikey) in `GEMINI_API_KEY`, makes these fast services the first choice. Each is skipped when its secret is not set. Their free daily limits are small, so Cloudflare and OpenRouter still take over when they run out.
 
+Optional, recommended: a free Tavily key (https://app.tavily.com, 1,000 searches a month, no card) in the `TAVILY_API_KEY` secret. Without it the web search depends on search engines that often refuse GitHub's machines, and a run with too few facts is rejected. If the key is missing or its free searches run out, the keyless search takes over.
+
 ## 2. First test
 1. In the repo, open **Actions → Make video → Run workflow**.
 2. Tick **dry_run** for a test (the topic will not be marked as done), then run.

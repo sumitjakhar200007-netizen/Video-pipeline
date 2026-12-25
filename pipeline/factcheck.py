@@ -1,4 +1,4 @@
-"""Automatic fact check. Evidence comes from a free web search (DuckDuckGo, Wikipedia as backup); the AI judges
+"""Automatic fact check. Evidence comes from free web search (Tavily with a free key, else keyless engines), Wikipedia, news and PubMed; the AI judges
 the script against it in small parts. Rejects the video when claims cannot be backed."""
 from __future__ import annotations
 
@@ -65,6 +65,7 @@ class NotEnoughResearch(ContentRejected):
 
 
 def _ddg(query: str) -> list[dict]:
+    """One keyless web search (the ddgs package asks several search engines). Empty when every engine refused."""
     try:
         from ddgs import DDGS
 
@@ -74,6 +75,50 @@ def _ddg(query: str) -> list[dict]:
         return []
     return [{"title": r.get("title", ""), "url": r.get("href", ""), "snippet": r.get("body", "")}
             for r in rows or [] if r.get("href")]
+
+
+TAVILY_API = "https://api.tavily.com/search"
+_tavily_off = False  # set for the rest of the run once the key is refused or its free credits are used up
+
+
+def _tavily(query: str) -> list[dict]:
+    """Web search through Tavily's free plan (1,000 searches a month, no card). Skipped without TAVILY_API_KEY."""
+    global _tavily_off
+    key = config.env("TAVILY_API_KEY")
+    if not key or _tavily_off:
+        return []
+    try:
+        r = requests.post(TAVILY_API, timeout=30, headers={"Authorization": f"Bearer {key}"},
+                          json={"query": query[:380], "max_results": 4, "search_depth": "basic"})
+        if r.status_code in (401, 403, 432, 433):  # bad key, or the plan's limit is reached
+            _tavily_off = True
+        r.raise_for_status()
+        rows = r.json().get("results") or []
+        return [{"title": str(x.get("title") or ""), "url": x["url"], "snippet": str(x.get("content") or "")}
+                for x in rows if x.get("url")]
+    except (requests.RequestException, ValueError, AttributeError, TypeError) as exc:
+        log.warning("Tavily search failed for %r: %s", query[:60], str(exc)[:150])
+        return []
+
+
+# On GitHub's shared machines only one keyless engine (Brave) answers, and it refuses many requests (HTTP 429). On
+# 25 Dec 2026 it refused 11 of 18 searches and the run had nothing to write from, so an empty search is asked again.
+SEARCH_RETRY_WAITS = (15, 30)
+SEARCH_WAIT_BUDGET = 600  # seconds of waiting for a whole run, so a dead search cannot use up the job's time
+_search_waited = 0
+
+
+def _web(query: str) -> list[dict]:
+    """Tavily when its key is set, else the keyless search with a few spaced retries."""
+    global _search_waited
+    rows = _tavily(query) or _ddg(query)
+    for wait in SEARCH_RETRY_WAITS:
+        if rows or _search_waited + wait > SEARCH_WAIT_BUDGET:
+            break
+        _search_waited += wait
+        time.sleep(wait)
+        rows = _ddg(query)
+    return rows
 
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
@@ -173,7 +218,7 @@ def _search(query: str) -> list[dict]:
     same evidence (and do not spend another minute re-searching)."""
     key = query.strip().lower()
     if key not in _search_cache:
-        _search_cache[key] = _ddg(query) + _wiki(query) + _news(query)
+        _search_cache[key] = _web(query) + _wiki(query) + _news(query)
         time.sleep(2.0)
     return [dict(r) for r in _search_cache[key]]
 
