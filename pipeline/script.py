@@ -51,7 +51,9 @@ MYTH_ATTITUDE = ATTITUDE.format(
 
 WHATIF_ATTITUDE = ATTITUDE.format(
     side="You tell history like gossip that really happened: who gambled, who blinked, what it cost. Be bold about "
-         "events and decisions, never mocking about people, religions, castes, regions or communities.",
+         "events and decisions, never mocking about people, religions, castes, regions or communities. Short lines "
+         "must not lose the framing: every scene with an imagined event says so inside that scene (shayad, ho sakta "
+         "tha, is timeline mein), because each scene is fact-checked alone and an unframed one is rejected.",
     examples="""- Flat: "Is yuddh ka India ke itihaas par bahut bada asar pada." Alive: "Ek subah ki ladai. Bill India ne saalon tak bhara."
 - Flat: "Agar aisa hota toh trade mein bhi badlav aa sakta tha." Alive: "Ab socho, port kiske haath mein hota? Shayad hamare."
 - Flat: "Yeh ek mahatvapurn faisla tha." Alive: "Ek faisla. Aur poora game palat gaya." """.rstrip())

@@ -41,6 +41,7 @@ def test_attitude_reaches_both_hinglish_writers(monkeypatch):
     assert "Attitude (" in myth and "Attitude (" in whatif and myth != whatif
     assert "{side}" not in myth + whatif and "{examples}" not in myth + whatif
     assert "communities" in whatif  # history stays respectful
+    assert "every scene with an imagined event" in whatif and "every scene with an imagined event" not in myth
 
 
 def test_measure():
