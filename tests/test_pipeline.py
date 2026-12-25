@@ -630,8 +630,7 @@ class _Resp:
 
 
 def test_llm_falls_back_across_providers(monkeypatch):
-    for k in ("CEREBRAS_API_KEY", "LLM_PROVIDERS"):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("LLM_PROVIDERS", "openrouter,cerebras,cloudflare")
     monkeypatch.setenv("CEREBRAS_API_KEY", "g")
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
     monkeypatch.setenv("OPENROUTER_MODELS", "m1")
@@ -670,7 +669,7 @@ def test_default_chain_is_free_only(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
     monkeypatch.setenv("CF_API_TOKEN", "t")
     monkeypatch.setenv("CF_ACCOUNT_ID", "a")
-    assert llm.available_providers() == ["openrouter", "cloudflare"]
+    assert llm.available_providers() == ["cloudflare", "openrouter"]
     assert set(llm.PROVIDERS) == {"openrouter", "cerebras", "cloudflare", "groq", "gemini"}
     assert "gpt-oss-20b" not in llm.PROVIDERS["cloudflare"].default_models
 
@@ -1648,6 +1647,7 @@ def test_llm_slow_model_goes_last(monkeypatch):
     """A model that answers slowly is tried after the others for the rest of the run."""
     for k in ("CEREBRAS_API_KEY", "LLM_PROVIDERS"):
         monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("LLM_PROVIDERS", "openrouter,cloudflare")
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
     monkeypatch.setenv("OPENROUTER_MODELS", "slowpoke")
     monkeypatch.setenv("CF_API_TOKEN", "t")
@@ -1676,7 +1676,40 @@ def test_llm_fast_services_come_first(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "o")
     monkeypatch.setenv("GROQ_API_KEY", "q")
     monkeypatch.setenv("GEMINI_API_KEY", "g")
-    assert llm.available_providers()[:3] == ["gemini", "groq", "openrouter"]
+    monkeypatch.setenv("CF_API_TOKEN", "t")
+    monkeypatch.setenv("CF_ACCOUNT_ID", "a")
+    monkeypatch.delenv("CEREBRAS_API_KEY", raising=False)
+    # Slow OpenRouter is last: 24 Dec it took 42 minutes for one check while Cloudflare was never asked.
+    assert llm.available_providers() == ["gemini", "groq", "cloudflare", "openrouter"]
+
+
+def test_llm_answer_that_never_finishes_is_dropped(monkeypatch):
+    """Keep-alive bytes can hold a request open far past the timeout of requests itself."""
+    import threading
+
+    release = threading.Event()
+    monkeypatch.setenv("LLM_PROVIDERS", "groq,cerebras")
+    monkeypatch.setenv("GROQ_API_KEY", "q")
+    monkeypatch.setenv("CEREBRAS_API_KEY", "c")
+    monkeypatch.setenv("CEREBRAS_MODELS", "big")
+    monkeypatch.setattr(llm, "_dead", set())
+    monkeypatch.setattr(llm, "_strikes", {})
+    monkeypatch.setattr(llm, "REQUEST_SECONDS", 0.2)
+    calls = []
+
+    def post(url, headers=None, json=None, timeout=None):
+        calls.append(url)
+        if "groq" in url:
+            release.wait(10)
+        return _Resp(200, {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]})
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    try:
+        assert llm.generate("a").provider == "cerebras"
+        assert llm.generate("b").provider == "cerebras"
+        assert len([u for u in calls if "groq" in u]) == 1  # dropped after the first stall
+    finally:
+        release.set()
 
 
 def test_llm_openrouter_starts_big_and_falls_back(monkeypatch):

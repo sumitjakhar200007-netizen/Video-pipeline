@@ -4,14 +4,14 @@ Secrets go in your repo: **Settings → Secrets and variables → Actions → Ne
 
 ## 1. AI (writes and fact-checks the script), free only
 The pipeline uses only free services, in this order:
-1. **OpenRouter** free models: secret `OPENROUTER_API_KEY` (https://openrouter.ai → Keys → Create Key). About 50 free requests a day, enough for about 2 runs.
-2. **Cloudflare Workers AI** (`gpt-oss-120b`): uses the same `CF_ACCOUNT_ID` + `CF_API_TOKEN` secrets as the images (section below), no extra key. Text is capped at 6,500 of the 10,000 free daily neurons so the images still get made.
+1. **Cloudflare Workers AI** (`gpt-oss-120b`): uses the same `CF_ACCOUNT_ID` + `CF_API_TOKEN` secrets as the images (section below), no extra key. Text is capped at 6,500 of the 10,000 free daily neurons so the images still get made.
+2. **OpenRouter** free models: secret `OPENROUTER_API_KEY` (https://openrouter.ai → Keys → Create Key). About 50 free requests a day, enough for about 2 runs. These are slow, so they come last.
 
 Both reset at 00:00 UTC (5:30 AM IST). If both are used up, the run stops with a clear message saying so; just run it again after the reset.
 
 Nothing else is needed. (Optional: a free Cerebras key in `CEREBRAS_API_KEY` adds more free capacity; the pipeline skips it when it is not set.)
 
-Optional, recommended: the free OpenRouter models can be very slow (on 17 Dec one run hit the 150-minute limit). A free key from Groq (https://console.groq.com/keys) in the `GROQ_API_KEY` secret, or from Google AI Studio (https://aistudio.google.com/apikey) in `GEMINI_API_KEY`, makes these fast services the first choice. Each is skipped when its secret is not set. Their free daily limits are small, so OpenRouter and Cloudflare still take over when they run out.
+Optional, recommended: the free OpenRouter models can be very slow (on 17 Dec one run hit the 150-minute limit). A free key from Groq (https://console.groq.com/keys) in the `GROQ_API_KEY` secret, or from Google AI Studio (https://aistudio.google.com/apikey) in `GEMINI_API_KEY`, makes these fast services the first choice. Each is skipped when its secret is not set. Their free daily limits are small, so Cloudflare and OpenRouter still take over when they run out.
 
 ## 2. First test
 1. In the repo, open **Actions → Make video → Run workflow**.
