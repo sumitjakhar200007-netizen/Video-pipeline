@@ -89,7 +89,15 @@ def test_results_without_a_real_link_are_asked_again(monkeypatch, clean):
     hidden = [{"title": "T", "href": "/go/v1/ARpMjsx4", "body": "b"}]
     good = [{"title": "T", "href": "https://x.org/a", "body": "s"}, {"title": "N", "href": None, "body": "b"}, *hidden]
     replies = iter([hidden, good])
-    monkeypatch.setattr(ddgs.DDGS, "text", lambda self, q, **k: next(replies))
+
+    class Engine:
+        def __init__(self, **k):
+            pass
+
+        def text(self, q, **k):
+            return next(replies)
+
+    monkeypatch.setattr(ddgs, "DDGS", Engine)
     assert factcheck._web("q") == [ROW]
     assert clean == [15]
 
