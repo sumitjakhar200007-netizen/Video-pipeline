@@ -1,4 +1,4 @@
-"""Automatic fact check. Evidence comes from a free web search (DuckDuckGo, Wikipedia as backup); the AI judges
+"""Automatic fact check. Evidence comes from free web search (Tavily with a free key, else keyless engines), Wikipedia, news and PubMed; the AI judges
 the script against it in small parts. Rejects the video when claims cannot be backed."""
 from __future__ import annotations
 
@@ -65,6 +65,7 @@ class NotEnoughResearch(ContentRejected):
 
 
 def _ddg(query: str) -> list[dict]:
+    """One keyless web search (the ddgs package asks several search engines). Empty when every engine refused."""
     try:
         from ddgs import DDGS
 
@@ -72,8 +73,57 @@ def _ddg(query: str) -> list[dict]:
     except Exception as exc:  # noqa: BLE001 - search backends fail in many ways
         log.warning("Web search failed for %r: %s", query[:60], str(exc)[:150])
         return []
-    return [{"title": r.get("title", ""), "url": r.get("href", ""), "snippet": r.get("body", "")}
-            for r in rows or [] if r.get("href")]
+    # Brave sometimes hides the real address behind its own "/go/v1/..." link. Such a page can't be opened or named as
+    # a source, so it does not count as a result (the search is then asked again).
+    found = [{"title": r.get("title", ""), "url": r["href"], "snippet": r.get("body", "")}
+             for r in rows or [] if str(r.get("href") or "").startswith(("http://", "https://"))]
+    if rows and not found:
+        log.warning("Web search for %r gave %d results without a real link", query[:60], len(rows))
+    return found
+
+
+TAVILY_API = "https://api.tavily.com/search"
+_tavily_off = False  # set for the rest of the run once the key is refused or its free credits are used up
+
+
+def _tavily(query: str) -> list[dict]:
+    """Web search through Tavily's free plan (1,000 searches a month, no card). Skipped without TAVILY_API_KEY."""
+    global _tavily_off
+    key = config.env("TAVILY_API_KEY")
+    if not key or _tavily_off:
+        return []
+    try:
+        r = requests.post(TAVILY_API, timeout=30, headers={"Authorization": f"Bearer {key}"},
+                          json={"query": query[:380], "max_results": 4, "search_depth": "basic"})
+        if r.status_code in (401, 403, 432, 433):  # bad key, or the plan's limit is reached
+            _tavily_off = True
+        r.raise_for_status()
+        rows = r.json().get("results") or []
+        return [{"title": str(x.get("title") or ""), "url": x["url"], "snippet": str(x.get("content") or "")}
+                for x in rows if x.get("url")]
+    except (requests.RequestException, ValueError, AttributeError, TypeError) as exc:
+        log.warning("Tavily search failed for %r: %s", query[:60], str(exc)[:150])
+        return []
+
+
+# On GitHub's shared machines only one keyless engine (Brave) answers, and it refuses many requests (HTTP 429). On
+# 25 Dec 2026 it refused 11 of 18 searches and the run had nothing to write from, so an empty search is asked again.
+SEARCH_RETRY_WAITS = (15, 30)
+SEARCH_WAIT_BUDGET = 600  # seconds of waiting for a whole run, so a dead search cannot use up the job's time
+_search_waited = 0
+
+
+def _web(query: str) -> list[dict]:
+    """Tavily when its key is set, else the keyless search with a few spaced retries."""
+    global _search_waited
+    rows = _tavily(query) or _ddg(query)
+    for wait in SEARCH_RETRY_WAITS:
+        if rows or _search_waited + wait > SEARCH_WAIT_BUDGET:
+            break
+        _search_waited += wait
+        time.sleep(wait)
+        rows = _ddg(query)
+    return rows
 
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
@@ -173,7 +223,7 @@ def _search(query: str) -> list[dict]:
     same evidence (and do not spend another minute re-searching)."""
     key = query.strip().lower()
     if key not in _search_cache:
-        _search_cache[key] = _ddg(query) + _wiki(query) + _news(query)
+        _search_cache[key] = _web(query) + _wiki(query) + _news(query)
         time.sleep(2.0)
     return [dict(r) for r in _search_cache[key]]
 
@@ -213,7 +263,7 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
     health_queries also search PubMed (study abstracts) for health and remedy claims."""
     notes: list[dict] = []
     seen: set[str] = set()
-    dropped = 0
+    dropped = {"off-topic": 0, "headline": 0, "too short": 0}
     jobs = [(q, _health_search) for q in (health_queries or [])] + [(q, _search) for q in queries]
     for q, find in jobs:
         if not str(q).strip():
@@ -223,16 +273,17 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
                 continue
             seen.add(row["url"])
             if not is_relevant(row, str(q)):
-                dropped += 1
+                dropped["off-topic"] += 1
                 continue
             if row.get("headline") or len(row["snippet"].split()) < 25:
-                dropped += 1  # a headline or a one-liner is not a fact the writer can explain
+                # a headline or a one-liner is not a fact the writer can explain
+                dropped["headline" if row.get("headline") else "too short"] += 1
                 continue
             notes.append({"title": row["title"], "url": row["url"], "snippet": row["snippet"][:600]})
         if len(notes) >= max_items:
             break
-    log.info("Research before writing: %d notes from %d queries (%d off-topic results dropped): %s",
-             len(notes), len(jobs), dropped, " | ".join(n["title"][:50] for n in notes))
+    log.info("Research before writing: %d notes from %d queries (dropped: %s): %s",
+             len(notes), len(jobs), ", ".join(f"{n} {why}" for why, n in dropped.items()), " | ".join(n["title"][:50] for n in notes))
     return notes[:max_items]
 
 

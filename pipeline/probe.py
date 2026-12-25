@@ -82,7 +82,31 @@ def main() -> int:
             raise RuntimeError("0 results")
         return f"{len(rows)} results"
 
-    check("web search (DuckDuckGo)")(lambda: _count(factcheck._ddg("21 day habit myth Lally study")))
+    @check("web search: 8 queries in a row, like a real run")
+    def _():
+        queries = ["does ghee cause weight gain", "ghee vs butter saturated fat calories", "FSSAI ghee adulteration",
+                   "Instagram best time to post study", "how Instagram ranks feed posts Mosseri",
+                   "RBI household financial savings", "21 day habit myth Lally study", "drinking water after fruit myth"]
+        found = []
+        for q in queries:
+            rows = factcheck._web(q)
+            found.append(len(rows))
+            for row in rows:  # the research step only uses results of 25 words or more
+                print(f"    {len(row['snippet'].split())} words | {q} | {row['url'][:80]}", flush=True)
+        waited = f"results per query {found}, {factcheck._search_waited}s spent waiting for retries"
+        if sum(1 for n in found if n) < 6:
+            raise RuntimeError(waited)
+        return waited
+
+    def _engine(name: str) -> str:
+        from ddgs import DDGS
+
+        return _count(DDGS(timeout=20).text("does ghee cause weight gain", region="in-en", max_results=4, backend=name))
+
+    for name in ("brave", "yahoo", "startpage", "duckduckgo", "mojeek"):
+        check(f"search engine {name} (one of several; only information)")(lambda n=name: _engine(n))
+    if config.env("TAVILY_API_KEY"):
+        check("tavily web search")(lambda: _count(factcheck._tavily("does ghee cause weight gain")))
     check("wikipedia")(lambda: _count(factcheck._wiki("Habit")))
 
     @check("number check: catches a number used for the wrong thing")
