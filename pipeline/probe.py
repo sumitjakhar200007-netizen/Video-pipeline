@@ -87,7 +87,12 @@ def main() -> int:
         queries = ["does ghee cause weight gain", "ghee vs butter saturated fat calories", "FSSAI ghee adulteration",
                    "Instagram best time to post study", "how Instagram ranks feed posts Mosseri",
                    "RBI household financial savings", "21 day habit myth Lally study", "drinking water after fruit myth"]
-        found = [len(factcheck._web(q)) for q in queries]
+        found = []
+        for q in queries:
+            rows = factcheck._web(q)
+            found.append(len(rows))
+            for row in rows:  # the research step only uses results of 25 words or more
+                print(f"    {len(row['snippet'].split())} words | {q} | {row['url'][:80]}", flush=True)
         waited = f"results per query {found}, {factcheck._search_waited}s spent waiting for retries"
         if sum(1 for n in found if n) < 6:
             raise RuntimeError(waited)

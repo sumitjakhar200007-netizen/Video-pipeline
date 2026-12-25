@@ -258,7 +258,7 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
     health_queries also search PubMed (study abstracts) for health and remedy claims."""
     notes: list[dict] = []
     seen: set[str] = set()
-    dropped = 0
+    dropped = {"off-topic": 0, "headline": 0, "too short": 0}
     jobs = [(q, _health_search) for q in (health_queries or [])] + [(q, _search) for q in queries]
     for q, find in jobs:
         if not str(q).strip():
@@ -268,16 +268,17 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
                 continue
             seen.add(row["url"])
             if not is_relevant(row, str(q)):
-                dropped += 1
+                dropped["off-topic"] += 1
                 continue
             if row.get("headline") or len(row["snippet"].split()) < 25:
-                dropped += 1  # a headline or a one-liner is not a fact the writer can explain
+                # a headline or a one-liner is not a fact the writer can explain
+                dropped["headline" if row.get("headline") else "too short"] += 1
                 continue
             notes.append({"title": row["title"], "url": row["url"], "snippet": row["snippet"][:600]})
         if len(notes) >= max_items:
             break
-    log.info("Research before writing: %d notes from %d queries (%d off-topic results dropped): %s",
-             len(notes), len(jobs), dropped, " | ".join(n["title"][:50] for n in notes))
+    log.info("Research before writing: %d notes from %d queries (dropped: %s): %s",
+             len(notes), len(jobs), ", ".join(f"{n} {why}" for why, n in dropped.items()), " | ".join(n["title"][:50] for n in notes))
     return notes[:max_items]
 
 
