@@ -141,6 +141,14 @@ def _strip_symbols(text: str, english: bool = False) -> str:
     return text.strip(", ")
 
 
+def drop_speaker(text: str) -> str:
+    """No "Bunty: ..." at the start of a sentence: the voice reads the label out (26 Dec)."""
+    from .script import HOST
+
+    names = "|".join(re.escape(x) for x in {HOST, "Bunty", "बंटी", "Narrator", "Host"} if x)
+    return re.sub(rf"(^|(?<=[.!?।])\s+)(?:{names})\s*:\s*", r"\1", text, flags=re.I)
+
+
 def _collapse_stutter(text: str) -> str:
     words = text.split(" ")
     out: list[str] = []
@@ -220,7 +228,7 @@ def normalize_tts(text: str) -> str:
 
     if config.lang() == "en":
         return normalize_tts_en(text)
-    text = _strip_symbols(str(text or ""))
+    text = _strip_symbols(drop_speaker(str(text or "")))
     text = spoken_words(text)
     text = flow_punctuation(text)
     text = romanized_to_devanagari(text)
@@ -237,7 +245,7 @@ def normalize_subtitle(text: str) -> str:
     if config.lang() == "en":
         text = re.sub(r",\s*([.!?])", r"\1", _strip_symbols(str(text or ""), english=True))
         return dedupe_sentences(_collapse_stutter(text))
-    return dedupe_sentences(_collapse_stutter(spoken_words(_strip_symbols(str(text or "")), roman=True)))
+    return dedupe_sentences(_collapse_stutter(spoken_words(_strip_symbols(drop_speaker(str(text or ""))), roman=True)))
 
 
 def _numbers(text: str) -> set[str]:

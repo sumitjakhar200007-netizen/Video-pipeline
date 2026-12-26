@@ -14,7 +14,13 @@ DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 TEASES = re.compile(
     r"\b(agle? (part|hisse|video)|agla (part|hissa)|aage (dekh|bata)\w*|ab (hum )?dekhte hain|"
     r"verdict (soon|baad|aakhir|ant)\w*|intezaar|stay tuned|(end|ant|aakhir) tak (dekh|ruk|rah|bane)\w*|"
-    r"twist (aa raha|aapka|tumhara|aane)\w*|next video)\b", re.I)
+    r"twist (aa raha|aapka|tumhara|aane)\w*|next video|(surprise|twist) dekh\w*|"
+    r"chalo (pata lag\w*|dekh\w*|jaan\w*))\b", re.I)
+# Words that mark an imagined event in the what-if series. "milta" alone is "would get"; "milta tha" is
+# ordinary past ("used to get"), which describes the real India.
+FRAMED = re.compile(
+    r"\b(shayad|kalpana|socho|sochiye|agar|imagine|maan lo|sakt[aei]|(timeline|duniya) (mein|me)|"
+    r"(jaat|hot|milt|padt|reht|bant|aat|kart|dekht|lagt)[aei](?! (tha|thi|the|hai|hain)\b))\b", re.I)
 ADMITS_REPEAT = re.compile(
     r"\b(pehle bhi (clear|bata|bol|keh|dekh)\w*|jaise (ki )?pehle bata\w*|jaisa (ki )?(maine |humne )?pehle "
     r"(bata|kaha|dekha)\w*|ek aur claim check|phir se (yaad|bata)\w*)\b", re.I)
@@ -136,6 +142,16 @@ def lint_script(script: dict) -> list[dict]:
         spoken = [i for i, sc in enumerate(scenes) if re.search(r"\bverdict\b", str(sc.get("subtitle", "")), re.I)]
         if len(spoken) > 1:
             add(spoken[1], "The verdict is announced more than once; say it once, in the finale.")
+
+    if config.FORMAT == "whatif":
+        from .script import scene_world
+
+        bare = [scene_world(script, i) in ("imagined", "finale") and i < n - VERDICT_ZONE
+                and not FRAMED.search(str(sc.get("subtitle", ""))) for i, sc in enumerate(scenes)]
+        for i in range(1, n):
+            if bare[i] and bare[i - 1]:  # one bare scene after a framed one still sounds imagined, two do not
+                add(i, "Imagined event told as if it really happened (two scenes in a row without framing). Say how "
+                       "this changed timeline differs from real history, with shayad, ho sakta tha or is timeline mein.")
 
     for i, sc in enumerate(scenes):
         m = admits_repeat.search(str(sc.get("subtitle", "")))

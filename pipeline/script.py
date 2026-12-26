@@ -223,7 +223,7 @@ SCENE_FIELDS = """{
       "narration_tts": "2 to 4 short spoken sentences in everyday Hinglish. Every Hindi word in Devanagari script (never Roman Hindi here); every English word stays in Latin letters, never written in Devanagari (expert, not एक्सपर्ट); numbers as digits, exactly as a Hinglish speaker would say them (fed to a Hindi text-to-speech voice). No dashes, quotes, brackets, emojis or symbols.",
       "subtitle": "Exactly the same sentences, same facts and numbers, fully in Roman Hinglish (Latin letters only)",
       "on_screen_text": "1 to 4 words in CAPS shown big on screen for this scene: the key number, the claim, a reaction, e.g. 66 DIN, 21 DIN?, WAIT..., PAISA GAYA. The verdict word (MYTH!, SACH!) only in the verdict scene of the finale. Only facts already said in this scene; years and names spelt exactly as in the subtitle. Empty string if nothing fits.",
-      "image_prompt": "In English, at most 25 words, one vivid cartoon scene for this exact moment: who is in it (HOST_NAME the stickman host and/or other stick figures), what they are doing, an exaggerated emotion (shocked, smug, confused, triumphant), 2 to 3 specific props tied to the topic, a specific Indian setting (kitchen, office, gym, street, phone screen close-up), and the shot (close-up, wide, side-by-side comparison without labels, over-the-shoulder). Most important thing first. Different from the previous scene. No written words, letters or numbers in the image."
+      "image_prompt": "In English, at most 25 words, one vivid cartoon scene for this exact moment: who is in it (HOST_NAME the stickman host and/or other stick figures), what they are doing, an exaggerated emotion (shocked, smug, confused, triumphant), 2 to 3 specific props tied to the topic, a specific Indian setting (kitchen, office, gym, street, phone screen close-up), and the shot (close-up, wide, side-by-side comparison without labels, over-the-shoulder). Most important thing first. Different from the previous scene. Draw what an abbreviation means here, never its everyday lookalike (LPG reforms are economic policy, not a gas cylinder). No written words, letters or numbers in the image."
     }""".replace("HOST_NAME", HOST)
 EN_SCENE_FIELDS = """{
       "subtitle": "1 to 3 short complete spoken sentences in plain English (read aloud by an English voice). Numbers as digits. No dashes, quotes, brackets, emojis or symbols.",
@@ -238,7 +238,9 @@ CINEMATIC_IMAGE_PROMPT = ("In English, at most 25 words, one realistic cinematic
                           "tied to the topic, a specific Indian setting (kitchen, office, gym, street, hospital, "
                           "phone screen close-up), the light (warm lamp, harsh tube light, golden hour) and the shot "
                           "(extreme close-up, wide, over-the-shoulder, low angle). Most important thing first. "
-                          "Different from the previous scene. No written words, letters, numbers, logos or "
+                          "Different from the previous scene. Draw what an abbreviation means here, never its "
+                          "everyday lookalike (LPG reforms are economic policy, not a gas cylinder). No written "
+                          "words, letters, numbers, logos or "
                           "charts in the image.").replace("HOST_NAME", HOST)
 
 
@@ -377,6 +379,9 @@ def _whatif_outline_prompt(topic: str, sections: int) -> str:
         "later, generations later, India today), each with one surprising consequence; the second-last section is "
         "the twist; the last section is how likely this timeline really was (the verdict, with honest reasons) and "
         "a question asking viewers what they think would have happened. "
+        "Parts 1 and 2 hold only real history. From part 3 on, every point says how the new timeline DIFFERS from "
+        "what really happened: a point that is also true of real India, or a real result of the real event, does not "
+        "belong there. "
         "Headings must be specific to this topic, never generic like 'Introduction' or 'Conclusion'. "
         "Every item in claims and every fact in points must come from the RESEARCH NOTES. "
         "NO REPEATS: each fact appears in exactly one section; no two sections cover the same idea; every section "
@@ -553,6 +558,28 @@ def write_outline(topic: str, sections: int, notes: list[dict] | None = None) ->
     return _ask_json(prompt, _check_outline(sections), 0.9, "outline", max_tokens=4000)
 
 
+def scene_world(script: dict, index: int) -> str:
+    """"real", "imagined" or "finale" for a scene of the Hinglish what-if series ("" for other videos). The outline
+    fixes the order: part 1 the real moment, part 2 what really happened, then the changed timeline, and the last
+    part ends the changed timeline and gives the verdict."""
+    scenes = script.get("scenes") or []
+    part = scenes[index].get("section") if index < len(scenes) else None
+    if config.FORMAT != "whatif" or isinstance(part, bool) or not isinstance(part, int):
+        return ""
+    last = max((sc["section"] for sc in scenes if isinstance(sc.get("section"), int)), default=0)
+    if part < 2:
+        return "real"
+    return "finale" if part == last else "imagined"
+
+
+REAL_WORLD_RULE = ("\nThis part is REAL HISTORY only: what truly happened, in the order it happened. Never tell the "
+                   "imagined change here as an event; the change may only appear as a question ('kya hota agar').")
+IMAGINED_RULE = ("\nThis part is the CHANGED TIMELINE. The real event did not happen here, so none of its real results "
+                 "did either. Every scene shows one concrete way this India is DIFFERENT from the real one (what a "
+                 "family buys, pays, watches, waits for) and says so with shayad, ho sakta tha or is timeline mein. If "
+                 "a line would also be true of real India, leave it out. Never bring back a real event of part 2.")
+
+
 def _check_scenes(min_words: int):
     def check(data) -> None:
         scenes = data.get("scenes") if isinstance(data, dict) else None
@@ -621,7 +648,8 @@ def write_section(outline: dict, index: int, previous_line: str, min_words: int 
         + (f"\nThe previous part ended with: \"{previous_line}\" (continue naturally, no repeated greeting)."
            if previous_line else
            ("\nThis is the cold open: the first sentence, under 10 words, drops the viewer into the real turning-point moment "
-            "(no greeting, no channel intro); within 3 scenes ask the 'kya hota agar' question and promise a surprise."
+            "(no greeting, no channel intro); within 3 scenes ask the 'kya hota agar' question, naming one thing in the viewer's own life that "
+            "would be different."
             if whatif else
             "\nThis is the cold open: the first sentence, under 10 words, drops the viewer into a specific moment "
             "with the claim or challenges them on it (no greeting, no channel intro). Scene 1 or 2 says what the viewer personally risks or loses if they "
@@ -650,8 +678,8 @@ def write_section(outline: dict, index: int, previous_line: str, min_words: int 
             "verdict, and say it once only) with the one-line reason, the second-last gives one practical action, "
             "the last asks the viewer in the comments which viral claim to check next. No new facts after the "
             "verdict, and never announce it before ('verdict sunte hain')."))
-        + ("\nImagined events must sound imagined (shayad, ho sakta tha, is timeline mein); real facts only from "
-           "the plan." if whatif else "")
+        + ("" if not whatif else REAL_WORLD_RULE if index < 2 else IMAGINED_RULE
+           + (" Only the verdict's reason may use real history." if index == total - 1 else ""))
         + f"\n\nAbout {WORDS_PER_SECTION + 50} spoken words in total (never fewer than {min_words} words across "
         "all SUBTITLE lines), split into 6 to 9 scenes of about 20 to 30 words each (2 to 4 short sentences, not one long one), so the picture changes often. "
         "Every scene needs its own fresh visual idea. Every scene must tell the viewer something NEW: never repeat "

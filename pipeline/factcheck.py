@@ -318,11 +318,24 @@ MAX_DROPPED_SCENES = 3   # the last resort cuts at most this many scenes (and at
 KEEP_OPENING_SCENES = 3  # the hook is never cut
 
 
+# The what-if checker sees which world each scene is in. On 26 Dec a video passed that told the imagined change as fact
+# in its opening, and real results of the reforms inside the timeline where the reforms never happened.
+WORLDS = {"real": " (REAL HISTORY)", "imagined": " (CHANGED TIMELINE)", "finale": " (CHANGED TIMELINE, THEN VERDICT)"}
+WORLD_RULE = ("\nThe label after each scene number says which world it is in. Fail a REAL HISTORY scene that tells the "
+              "imagined change as something that happened. Fail a CHANGED TIMELINE scene that tells a real event or a "
+              "real result of the event that did not happen in this timeline, that describes India just as it really "
+              "is, or that has no framing words (shayad, ho sakta tha, is timeline mein). In the last part the verdict "
+              "may give real history as its reason.")
+
+
 def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
+    from .script import scene_world
+
     rows = []
     for i in range(start, end):
         sc = script["scenes"][i]
-        row = f"[{i}] SPOKEN: {sc['narration_tts']}\n    SUBTITLE: {sc['subtitle']}"
+        world = WORLDS.get(scene_world(script, i), "")
+        row = f"[{i}]{world} SPOKEN: {sc['narration_tts']}\n    SUBTITLE: {sc['subtitle']}"
         if sc.get("on_screen_text"):
             row += f"\n    ON-SCREEN TEXT: {sc['on_screen_text']}"
         rows.append(row)
@@ -344,6 +357,7 @@ def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
         + ("\n\nREST OF THE VIDEO (only to spot contradictions and repeats; do not report problems in these "
            "scenes):\n" + rest if rest else "")
         + "\n\nEVIDENCE (search results):\n" + ev
+        + (WORLD_RULE if any(scene_world(script, i) for i in range(start, end)) else "")
         + "\n\nCheck everything factual in these scenes"
         + (", the title, the thumbnail text and the description" if first else "")
         + ". Skip story moments and the claim being tested; check only real-world facts stated as true. "
