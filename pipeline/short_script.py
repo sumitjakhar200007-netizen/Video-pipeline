@@ -58,6 +58,31 @@ def _numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text)}
 
 
+_NUMBER_WORDS = {
+    1: "ek एक", 2: "do दो", 3: "teen tiin तीन", 4: "char chaar चार", 5: "paanch panch पांच पाँच", 6: "chhe chhah छह छः छे",
+    7: "saat सात", 8: "aath आठ", 9: "nau नौ", 10: "das दस", 11: "gyarah ग्यारह", 12: "barah बारह", 15: "pandrah पंद्रह",
+    18: "atharah अठारह", 20: "bees बीस", 25: "pachees पच्चीस", 30: "tees तीस", 40: "chalis चालीस", 50: "pachas पचास",
+    60: "saath साठ", 70: "sattar सत्तर", 80: "assi अस्सी", 90: "nabbe नब्बे", 100: "sau सौ"}
+_WORD_VALUE = {unicodedata.normalize("NFC", w): n for n, ws in _NUMBER_WORDS.items() for w in ws.split()}
+
+
+def _numbers_said(text: str) -> set[str]:
+    """_numbers() plus numbers written as words ("तीन हफ़्ते"), only to compare a line with its own spelling."""
+    text = unicodedata.normalize("NFC", str(text or ""))
+    return _numbers(text) | _numbers(re.sub(r"[A-Za-z\u0900-\u0963\u0970-\u097F]+",
+                                            lambda m: str(_WORD_VALUE.get(m.group(0).lower(), m.group(0))), text))
+
+
+def same_numbers(a: str, b: str) -> bool:
+    """Both lines say the same numbers, whether as digits or as words ("3 hafte" and "तीन हफ़्ते")."""
+    return _numbers(a) <= _numbers_said(b) and _numbers(b) <= _numbers_said(a)
+
+
+def _free_scene(wanted: int, taken: set[int], total: int) -> int:
+    """The unused scene nearest to the wanted one (later first), or the wanted one when all are used."""
+    return next((s for d in range(total) for s in (wanted + d, wanted - d) if 0 <= s < total and s not in taken), wanted)
+
+
 def word_budget(max_seconds: float, beats: int) -> int:
     """Spoken words that fit in max_seconds with the pause after each beat."""
     from .script import words_per_minute
@@ -214,8 +239,9 @@ def check_beats(beats, script: dict, budget: int) -> list[dict]:
         new = (_numbers(sub) | _numbers(tts)) - known
         if new:
             raise ValueError(f"beat {i + 1} has numbers the video never says: {sorted(new)}")
-        if _numbers(sub) != _numbers(tts):
-            raise ValueError(f"beat {i + 1} subtitle and narration_tts have different numbers")
+        if not same_numbers(sub, tts):
+            raise ValueError(f"beat {i + 1} subtitle and narration_tts have different numbers: "
+                             f"{sorted(_numbers(sub))} and {sorted(_numbers(tts))}")
         for rule, what in ((teases, "a teaser line"), (admits_repeat, "a repeat line"), (headline, "a headline")):
             m = rule.search(sub)
             if m:
@@ -229,10 +255,8 @@ def check_beats(beats, script: dict, budget: int) -> list[dict]:
             scene = int(scene.strip())
         if isinstance(scene, bool) or not isinstance(scene, int) or not 0 <= scene < n_scenes:
             raise ValueError(f"beat {i + 1} needs 'scene', a video scene number from 0 to {n_scenes - 1}")
-        if scene in pictures:
-            raise ValueError(f"beat {i + 1} reuses the picture of scene {scene}"
-                             + (" (the hook line shows it)" if scene == hook_pic else "")
-                             + "; pick a different scene")
+        # A picture shown twice is not worth losing the Short over: take the nearest scene not used yet.
+        scene = _free_scene(scene, pictures, n_scenes)
         pictures.add(scene)
         overlay = clean_overlay(beat["on_screen_text"])
         if _numbers(overlay) - _numbers(sub):

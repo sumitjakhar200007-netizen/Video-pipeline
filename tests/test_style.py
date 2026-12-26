@@ -178,7 +178,60 @@ def test_roman_only_beats_are_respelt_for_the_voice():
 def test_every_earlier_reason_stays_in_the_feedback(monkeypatch):
     first, second = good_beats(), good_beats()
     say(first[0], "Average 70 din.")
-    second[1]["scene"] = 3
+    second[1]["scene"] = 99
     seen = _writer(monkeypatch, [{"beats": first}, {"beats": second}, {"beats": good_beats()}])
     assert short_script.write_short_script(video(), 40)
-    assert "never says" in seen[2] and "reuses the picture" in seen[2]
+    assert "never says" in seen[2] and "needs 'scene'" in seen[2]
+
+
+# Faults of the 26 Dec what-if video
+
+def test_a_reused_picture_is_swapped_for_the_nearest_free_one():
+    beats = good_beats()
+    beats[1]["scene"], beats[2]["scene"] = 3, 1  # used by beat 1, used by the hook
+    assert [b["scene"] for b in short_script.check_beats(beats, video(), 80)] == [3, 4, 2, 6]
+
+
+def test_number_words_match_digits():
+    same = short_script.same_numbers
+    assert same("Sirf 3 hafte ke paise.", "सिर्फ तीन हफ़्ते के पैसे।") and same("1 lakh log", "एक लाख लोग")
+    assert same("Ek idea, 66 din.", "एक idea, 66 दिन।") and same("3 hafte", "3 हफ़्ते")
+    assert not same("Sirf 3 hafte.", "सिर्फ चार हफ़्ते।") and not same("66 din", "दिन")
+
+
+def test_speaker_label_is_not_spoken():
+    assert voice.normalize_subtitle("Bunty: Yahan se kahani alag hai.") == "Yahan se kahani alag hai."
+    assert voice.normalize_tts("बंटी: यहाँ से कहानी अलग है।") == "यहाँ से कहानी अलग है।"
+    assert voice.normalize_subtitle("Bunty ne dekha.") == "Bunty ne dekha."
+
+
+def _whatif(lines_by_part):
+    return {"verdict": "SHAYAD", "title": "t", "claims": ["c"], "scenes": [
+        {"subtitle": s, "narration_tts": s, "section": p} for p, part in enumerate(lines_by_part) for s in part]}
+
+
+PARTS = [["1991 mein paisa khatam tha."], ["Sona girvi rakha gaya."],
+         ["Shayad reform nahi aate.", "Private bank khul gaye.", "Mobile har haath mein tha."],
+         ["Is timeline mein phone ki line lambi hoti.", "a", "b", "Shayad.", "c"]]
+
+
+def test_scene_worlds_reach_the_checker_and_lint_flags_unframed_runs(monkeypatch):
+    from pipeline import factcheck
+    from pipeline.lint import lint_script
+    s = _whatif(PARTS)
+    assert script.scene_world(s, 0) == "" and "CHANGED TIMELINE" not in factcheck._prompt(s, [], 0, 5)
+    monkeypatch.setattr(config, "FORMAT", "whatif")
+    assert [script.scene_world(s, i) for i in (0, 1, 2, 5)] == ["real", "real", "imagined", "finale"]
+    p = factcheck._prompt(s, [], 0, 5)
+    assert "[0] (REAL HISTORY)" in p and "[3] (CHANGED TIMELINE)" in p and "Fail a CHANGED TIMELINE scene" in p
+    assert [x["scene"] for x in lint_script(s) if "as if it really" in x["issue"]] == [4]
+
+
+@pytest.mark.parametrize("index, rule", [(0, "REAL HISTORY only"), (1, "REAL HISTORY only"),
+                                         (2, "CHANGED TIMELINE"), (3, "CHANGED TIMELINE")])
+def test_each_part_is_told_its_world(monkeypatch, index, rule):
+    monkeypatch.setattr(config, "FORMAT", "whatif")
+    seen = []
+    monkeypatch.setattr(script, "_ask_json", lambda p, *a, **k: seen.append(p) or {"scenes": []})
+    script.write_section({"title": "t", "verdict": "SHAYAD", "sections": [{"heading": "h", "points": []}] * 4}, index, "")
+    assert rule in seen[0] and ("REAL HISTORY only" in seen[0]) != ("CHANGED TIMELINE" in seen[0])

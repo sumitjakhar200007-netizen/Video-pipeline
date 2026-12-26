@@ -56,8 +56,6 @@ def test_good_beats_pass():
 
 @pytest.mark.parametrize("change, reason", [
     (lambda b: b[0].update(subtitle="Average 70 din lage.", narration_tts="यह 70 din"), "never says"),
-    (lambda b: b[1].update(scene=3), "reuses the picture"),
-    (lambda b: b[1].update(scene=1), "hook line shows it"),
     (lambda b: b[1].update(scene=99), "needs 'scene'"),
     (lambda b: say(b[0], "Verdict pehle hi: MYTH."), "gives the verdict away"),
     (lambda b: (say(b[3], "Range 18 se 254 din thi."), b[3].update(on_screen_text="")), "must say the verdict"),
