@@ -49,41 +49,102 @@
    "-6Hz"
   ]
  },
+ "music": [
+  {
+   "title": "I Can Feel it Coming",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Industrial Cinematic",
+   "section": "The machine that eats people",
+   "at": 0
+  },
+  {
+   "title": "Crypto",
+   "section": "The inventor",
+   "at": 0
+  },
+  {
+   "title": "Controlled Chaos",
+   "section": "The copy",
+   "at": 0
+  },
+  {
+   "title": "Stormfront",
+   "section": "The flood",
+   "at": 185
+  },
+  {
+   "title": "I Can Feel it Coming",
+   "section": "The ending",
+   "at": 0
+  }
+ ],
  "lines": [
   {
    "who": "N",
-   "text": "This woman is not a woman. She is a machine, wearing a human face. And she is about to bring down an entire city.",
+   "text": "In November 2025, a company cut open its robot, live on stage. People online swore there was a human hiding inside.",
    "shots": [
-    5430,
-    5447
+    3037,
+    3088
    ],
    "overlay": "",
-   "pause": 0.15,
+   "pause": 0.35,
    "section": "Intro"
   },
   {
    "who": "N",
-   "text": "This movie came out in 1927. No spoken dialogue. No computers. Just one question that feels uncomfortably modern. What happens when a machine can pretend to be human?",
+   "text": "There was only a machine.",
    "shots": [
-    212,
-    1433,
-    3037,
-    3092
+    [
+     4883.4,
+     4.4
+    ]
    ],
-   "overlay": "",
+   "overlay": "NO HUMAN INSIDE",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 2026, more than 38,000 humanoid robots were shipped in just nine months. One company is even taking orders for robots with lifelike skin, and a human face.",
+   "shots": [
+    5430,
+    5440,
+    5452
+   ],
+   "overlay": "38,000 IN 9 MONTHS",
    "pause": 0.15,
    "section": ""
   },
   {
    "who": "N",
-   "text": "The film never tells you what year it is. But when it was re-released in 1984, a title card gave an answer. 2026.",
+   "text": "But back in 1927, one film already showed how this could go wrong. A machine steals a woman's face, and uses it to bring down an entire city.",
+   "shots": [
+    212,
+    [
+     5495.2,
+     2.6
+    ],
+    6264,
+    8191
+   ],
+   "overlay": "",
+   "pause": 0.15,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "And when it was re-released in 1984, a title card gave the story a year. 2026.",
    "shots": [
     1456,
     1968,
     7335
    ],
    "overlay": "2026",
-   "pause": 0.15,
+   "pause": 0.5,
    "section": ""
   },
   {
