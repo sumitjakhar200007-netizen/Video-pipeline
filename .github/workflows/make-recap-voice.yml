@@ -15,6 +15,9 @@ jobs:
   voice:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]  # several machines: quicker, and gentler on the free voice service
     steps:
       # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
       - name: Get the code
@@ -28,10 +31,11 @@ jobs:
       - name: Make the voice lines
         run: |
           for f in recaps/*.json; do
-            python -m pipeline.recap_voice "$f" "out/$(basename "$f" .json)"
+            python -m pipeline.recap_voice "$f" "out/$(basename "$f" .json)" ${{ matrix.shard }} 6
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: recap-voice
+          name: recap-voice-${{ matrix.shard }}
           path: out/
           retention-days: 7

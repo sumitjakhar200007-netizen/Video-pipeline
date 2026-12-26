@@ -1,6 +1,6 @@
 """Voice lines for a movie recap (recaps/<id>.json), made with the free Edge voices.
 
-    python -m pipeline.recap_voice recaps/metropolis-1927.json out/
+    python -m pipeline.recap_voice recaps/metropolis-1927.json out/ [shard shards]
 
 Each line names its speaker; "voices" maps a speaker to [voice, rate, pitch]. Saves line_000.mp3 ... plus
 line_000.json with the time of every word, so captions can follow the voice exactly. No AI writer, no pictures.
@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-RETRY_WAITS = (3, 10, 30)
+RETRY_WAITS = (2, 4, 6, 10, 15, 20, 30, 45, 60, 60)  # the free service often drops for a moment
 
 
 async def speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> None:
@@ -31,10 +31,10 @@ async def speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> Non
     path.with_suffix(".json").write_text(json.dumps(words), encoding="utf-8")
 
 
-async def main(source: Path, out: Path) -> None:
+async def main(source: Path, out: Path, shard: int = 0, shards: int = 1) -> None:
     recap = json.loads(source.read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
-    slots = asyncio.Semaphore(4)  # a few lines at a time: quick, without tripping the service's rate limit
+    slots = asyncio.Semaphore(2)  # a few lines at a time: quick, without tripping the service's rate limit
 
     async def one(i: int, line: dict) -> None:
         voice, rate, pitch = recap["voices"][line["who"]]
@@ -50,9 +50,9 @@ async def main(source: Path, out: Path) -> None:
                     print(f"line {i} failed ({exc!r}); trying again in {wait}s", flush=True)
                     await asyncio.sleep(wait)
 
-    await asyncio.gather(*(one(i, line) for i, line in enumerate(recap["lines"])))
-    print(f"{len(recap['lines'])} lines saved to {out}")
+    await asyncio.gather(*(one(i, line) for i, line in enumerate(recap["lines"]) if i % shards == shard))
+    print(f"voice lines saved to {out}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main(Path(sys.argv[1]), Path(sys.argv[2])))
+    asyncio.run(main(Path(sys.argv[1]), Path(sys.argv[2]), *map(int, sys.argv[3:5])))
