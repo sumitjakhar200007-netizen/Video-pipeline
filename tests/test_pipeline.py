@@ -516,7 +516,7 @@ def test_news_and_pubmed_parsing(monkeypatch):
 def test_short_opens_with_hook(monkeypatch, tmp_path):
     from pipeline import shorts
     rendered = []
-    monkeypatch.setattr(shorts, "_render", lambda i, img, aud, dur, sc, work: rendered.append((i, sc["subtitle"]))
+    monkeypatch.setattr(shorts, "_render", lambda i, img, aud, dur, sc, work, **k: rendered.append((i, sc["subtitle"]))
                         or tmp_path / f"c{i}.mp4")
     monkeypatch.setattr(shorts, "_run", lambda *a, **k: None)
     scenes = [{"subtitle": f"s{i}"} for i in range(30)]

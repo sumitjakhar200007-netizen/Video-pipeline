@@ -59,6 +59,8 @@ Adapted from a hook script builder prompt by Razvan Paraschiv (cut from 60 to 40
 | `THUMB_VERDICT` | off | `on` puts the verdict badge (MYTH / SACH / SHAYAD...) back on Hindi thumbnails. Off because the badge answers the title's question before anyone clicks |
 | `SHORT_MAX_SECONDS` | 40 | Longest Short. Was 58; viewers left the 56-second air purifier Short after 9 seconds on average |
 
+Watermark: every long video, Short and reel carries the channel's logo and handle, see-through (40%), and it jumps to a new spot each time the picture changes (`pipeline/watermark.py`). `WATERMARK=0` turns it off, `WATERMARK_OPACITY` (0 to 1) sets how visible it is, and the handle comes from `YT_HANDLE`.
+
 Background music: put royalty-free `.mp3` files (for example from the YouTube Audio Library) in `assets/music/`. With no files there, the video has no music.
 
 ## Test without any keys
