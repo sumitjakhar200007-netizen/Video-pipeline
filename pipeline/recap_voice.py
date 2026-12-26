@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-RETRY_WAITS = (5, 15, 30, 60, 120)
+RETRY_WAITS = (3, 10, 30)
 
 
 async def speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> None:
@@ -41,11 +41,13 @@ async def main(source: Path, out: Path) -> None:
         async with slots:
             for wait in (*RETRY_WAITS, None):
                 try:
-                    return await speak(line["text"], voice, rate, pitch, out / f"line_{i:03d}.mp3")
+                    await asyncio.wait_for(speak(line["text"], voice, rate, pitch, out / f"line_{i:03d}.mp3"), 45)
+                    print(f"line {i} ok", flush=True)
+                    return
                 except Exception as exc:  # noqa: BLE001 - network errors vary by version
                     if wait is None:
                         raise
-                    print(f"line {i} failed ({exc}); trying again in {wait}s", flush=True)
+                    print(f"line {i} failed ({exc!r}); trying again in {wait}s", flush=True)
                     await asyncio.sleep(wait)
 
     await asyncio.gather(*(one(i, line) for i, line in enumerate(recap["lines"])))
