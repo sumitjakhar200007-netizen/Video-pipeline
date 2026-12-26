@@ -1,0 +1,52 @@
+"""Voice lines for a movie recap (recaps/<id>.json), made with the free Edge voices.
+
+    python -m pipeline.recap_voice recaps/metropolis-1927.json out/
+
+Each line names its speaker; "voices" maps a speaker to [voice, rate, pitch]. Saves line_000.mp3 ... plus
+line_000.json with the time of every word, so captions can follow the voice exactly. No AI writer, no pictures.
+"""
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+RETRY_WAITS = (5, 15, 30, 60, 120)
+
+
+async def speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> None:
+    import edge_tts
+
+    words = []
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+    with path.open("wb") as fh:
+        async for part in comm.stream():
+            if part["type"] == "audio":
+                fh.write(part["data"])
+            elif part["type"] == "WordBoundary":  # times are in 100-nanosecond units
+                words.append([part["offset"] / 1e7, part["duration"] / 1e7, part["text"]])
+    if path.stat().st_size < 1_000 or not words:
+        raise RuntimeError("empty audio")
+    path.with_suffix(".json").write_text(json.dumps(words), encoding="utf-8")
+
+
+async def main(source: Path, out: Path) -> None:
+    recap = json.loads(source.read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    for i, line in enumerate(recap["lines"]):
+        voice, rate, pitch = recap["voices"][line["who"]]
+        for wait in (*RETRY_WAITS, None):
+            try:
+                await speak(line["text"], voice, rate, pitch, out / f"line_{i:03d}.mp3")
+                break
+            except Exception as exc:  # noqa: BLE001 - network errors vary by version
+                if wait is None:
+                    raise
+                print(f"line {i} failed ({exc}); trying again in {wait}s", flush=True)
+                await asyncio.sleep(wait)
+    print(f"{len(recap['lines'])} lines saved to {out}")
+
+
+if __name__ == "__main__":
+    asyncio.run(main(Path(sys.argv[1]), Path(sys.argv[2])))
