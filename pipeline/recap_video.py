@@ -153,7 +153,7 @@ def render_line(job: dict) -> str:
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(PICTURES),
          "-i", "-", "-vf", f"fps={FPS},ass={job['ass']},format=yuv420p", "-frames:v", str(n * FPS // PICTURES),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-threads", "1", out.name],
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-threads", "1", out.name],
         cwd=out.parent, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     for k, (shot, count) in enumerate(zip(shots, counts)):
         mark = watermark(job["mark"], job["first_shot"] + k)
