@@ -5,6 +5,7 @@ where a new chapter starts.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -13,6 +14,7 @@ import numpy as np
 
 RATE = 44100
 BAR = 7.0
+CUE_LUFS = -20.0  # every finished track is brought to this before the mix
 CHORDS = [(38, 50, 57, 62, 65), (34, 50, 58, 62, 65), (31, 50, 55, 58, 62), (33, 49, 57, 61, 64),
           (38, 53, 57, 62, 69), (36, 48, 55, 60, 64), (34, 53, 58, 62, 65), (33, 52, 57, 61, 64)]
 
@@ -90,6 +92,13 @@ def make_track(path: Path, seconds: float, chapters: list[float]) -> Path:
     return path
 
 
+def loudness(raw: bytes) -> float:
+    """How loud 32-bit stereo sound is to the ear, in LUFS (a deep drone measures quieter than its level says)."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ac", "2", "-ar", str(RATE), "-i", "-", "-af",
+                          "ebur128", "-f", "null", "-"], input=raw, capture_output=True, check=True).stderr.decode()
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
 def lay_tracks(path: Path, seconds: float, music: list[dict], sections: list[tuple[float, str]], folder: Path,
                fade: float = 2.0) -> Path:
     """Finished tracks from `folder` (<title>.mp3), one after another: each starts at its chapter and crossfades into
@@ -106,7 +115,7 @@ def lay_tracks(path: Path, seconds: float, music: list[dict], sections: list[tup
         x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
         if len(x) < need - RATE // 10:
             raise ValueError(f"{m['title']} is {(need - len(x)) / RATE:.1f} s too short for its chapters")
-        x = x[:need] * (0.12 / np.sqrt((x ** 2).mean()))
+        x = x[:need] * 10 ** ((CUE_LUFS - loudness(raw[:need * 8])) / 20)
         n = round(fade * RATE)
         ramp = np.sin(np.linspace(0, np.pi / 2, n))[:, None]
         if k:

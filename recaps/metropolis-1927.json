@@ -57,32 +57,32 @@
  },
  "music": [
   {
-   "title": "I Can Feel it Coming",
+   "title": "Darkest Child",
    "section": "Intro",
    "at": 0
   },
   {
-   "title": "Industrial Cinematic",
+   "title": "Metaphysik",
    "section": "The machine that eats people",
    "at": 0
   },
   {
-   "title": "Crypto",
+   "title": "It is Lost",
    "section": "The inventor",
    "at": 0
   },
   {
-   "title": "Controlled Chaos",
+   "title": "Inexorable",
    "section": "The copy",
    "at": 0
   },
   {
-   "title": "Stormfront",
+   "title": "Lost Frontier",
    "section": "The flood",
-   "at": 185
+   "at": 0
   },
   {
-   "title": "I Can Feel it Coming",
+   "title": "Darkest Child",
    "section": "The ending",
    "at": 0
   }
@@ -90,56 +90,24 @@
  "lines": [
   {
    "who": "N",
-   "text": "In November 2025, a company cut open its own robot, live on stage. Because people online swore there was a human hiding inside.",
+   "text": "In 2025, a robot was cut open on stage, to prove there was no human inside.",
    "shots": [
     3037,
     3088
    ],
    "overlay": "",
-   "pause": 0.5,
+   "pause": 0.2,
    "section": "Intro"
   },
   {
    "who": "D",
-   "text": "There wasn't.",
+   "text": "In 1927, this film saw it coming.",
    "shots": [
+    212,
     [
      4883.4,
      4.4
     ]
-   ],
-   "overlay": "NO HUMAN INSIDE",
-   "pause": 1.1,
-   "section": ""
-  },
-  {
-   "who": "N",
-   "text": "In 2026, more than 38,000 humanoid robots were shipped, in just nine months.",
-   "shots": [
-    5430,
-    5440
-   ],
-   "overlay": "38,000 IN 9 MONTHS",
-   "pause": 0.25,
-   "section": ""
-  },
-  {
-   "who": "D",
-   "text": "One company is already taking orders for robots with lifelike skin. And a human face.",
-   "shots": [
-    5452,
-    5456
-   ],
-   "overlay": "",
-   "pause": 0.6,
-   "section": ""
-  },
-  {
-   "who": "N",
-   "text": "But one film saw where this could end. In 1927.",
-   "shots": [
-    212,
-    1433
    ],
    "overlay": "",
    "pause": 0.5,
@@ -148,49 +116,13 @@
   },
   {
    "who": "D",
-   "text": "In it, a machine steals a woman's face. And almost nobody notices.",
-   "shots": [
-    [
-     5495.2,
-     2.6
-    ],
-    6264,
-    8191
-   ],
-   "overlay": "",
-   "pause": 0.8,
-   "section": ""
-  },
-  {
-   "who": "N",
-   "text": "When the film came back in 1984, a title card gave the story a year.",
-   "shots": [
-    1456,
-    1968
-   ],
-   "overlay": "",
-   "pause": 0.25,
-   "section": ""
-  },
-  {
-   "who": "D",
-   "text": "2026.",
-   "shots": [
-    7335
-   ],
-   "overlay": "2026",
-   "pause": 1.3,
-   "section": ""
-  },
-  {
-   "who": "D",
    "text": "This is Metropolis.",
    "shots": [
     1978
    ],
    "overlay": "",
-   "pause": 1.0,
-   "section": ""
+   "pause": 0.6,
+   "section": "Two cities"
   },
   {
    "who": "N",
@@ -202,7 +134,7 @@
    ],
    "overlay": "",
    "pause": 0.25,
-   "section": "Two cities"
+   "section": ""
   },
   {
    "who": "D",
@@ -1186,6 +1118,49 @@
    ],
    "overlay": "",
    "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When the film came back in 1984, a title card gave the story a year.",
+   "shots": [
+    1456,
+    1968
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "2026.",
+   "shots": [
+    7335
+   ],
+   "overlay": "2026",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 2026, more than 38,000 humanoid robots were shipped, in just nine months.",
+   "shots": [
+    5430,
+    5440
+   ],
+   "overlay": "38,000 IN 9 MONTHS",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "One company is already taking orders for robots with lifelike skin. And a human face.",
+   "shots": [
+    5452,
+    5456
+   ],
+   "overlay": "",
+   "pause": 0.6,
    "section": ""
   },
   {
