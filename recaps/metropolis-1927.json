@@ -3,6 +3,8 @@
  "film_label": "METROPOLIS (1927)  dir. Fritz Lang",
  "watermark": "AI.recapclips",
  "tempo": {
+  "N": 1.07,
+  "D": 1.03,
   "FREDERSEN": 0.9,
   "GROT": 0.9
  },
@@ -567,17 +569,6 @@
   },
   {
    "who": "N",
-   "text": "And yes, if she looks familiar, there is a reason. She inspired the look of C-3PO, from Star Wars.",
-   "shots": [
-    3036,
-    3048
-   ],
-   "overlay": "",
-   "pause": 0.25,
-   "section": ""
-  },
-  {
-   "who": "N",
    "text": "Then Rotwang cracks the maps. They lead to catacombs, buried far below the workers' city. So the two men go down, to see who is waiting there.",
    "shots": [
     3272,
@@ -593,9 +584,9 @@
    "who": "N",
    "text": "It's Maria. Standing among candles and crosses, speaking to a hall full of exhausted men. And hidden in that crowd is Freder.",
    "shots": [
-    3668,
-    3706,
-    3690
+    4028,
+    3690,
+    3668
    ],
    "overlay": "",
    "pause": 0.25,
@@ -1069,7 +1060,7 @@
    "text": "But she doesn't scream. She laughs.",
    "shots": [
     8184,
-    8188
+    8191
    ],
    "overlay": "",
    "pause": 0.6,
@@ -1079,7 +1070,7 @@
    "who": "N",
    "text": "And then the skin burns away. And they finally see what they have been following.",
    "shots": [
-    8191,
+    8194,
     8197
    ],
    "overlay": "",
@@ -1141,7 +1132,10 @@
    "who": "N",
    "text": "And one of them falls.",
    "shots": [
-    8431.5
+    [
+     8431.5,
+     2.8
+    ]
    ],
    "overlay": "",
    "pause": 1.0,
@@ -1192,30 +1186,6 @@
    ],
    "overlay": "",
    "pause": 1.2,
-   "section": ""
-  },
-  {
-   "who": "N",
-   "text": "The story behind the film is just as strange. Its own director, Fritz Lang, later called it silly.",
-   "shots": [
-    236,
-    250
-   ],
-   "overlay": "",
-   "pause": 0.25,
-   "section": ""
-  },
-  {
-   "who": "N",
-   "text": "It cost more than five million marks, and it flopped. Then it was cut to pieces. Some scenes were lost for eighty years, until a longer copy turned up in Buenos Aires, in 2008.",
-   "shots": [
-    258,
-    1398,
-    1462,
-    1470
-   ],
-   "overlay": "",
-   "pause": 0.6,
    "section": ""
   },
   {
