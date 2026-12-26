@@ -34,17 +34,21 @@ async def speak(text: str, voice: str, rate: str, pitch: str, path: Path) -> Non
 async def main(source: Path, out: Path) -> None:
     recap = json.loads(source.read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
-    for i, line in enumerate(recap["lines"]):
+    slots = asyncio.Semaphore(4)  # a few lines at a time: quick, without tripping the service's rate limit
+
+    async def one(i: int, line: dict) -> None:
         voice, rate, pitch = recap["voices"][line["who"]]
-        for wait in (*RETRY_WAITS, None):
-            try:
-                await speak(line["text"], voice, rate, pitch, out / f"line_{i:03d}.mp3")
-                break
-            except Exception as exc:  # noqa: BLE001 - network errors vary by version
-                if wait is None:
-                    raise
-                print(f"line {i} failed ({exc}); trying again in {wait}s", flush=True)
-                await asyncio.sleep(wait)
+        async with slots:
+            for wait in (*RETRY_WAITS, None):
+                try:
+                    return await speak(line["text"], voice, rate, pitch, out / f"line_{i:03d}.mp3")
+                except Exception as exc:  # noqa: BLE001 - network errors vary by version
+                    if wait is None:
+                        raise
+                    print(f"line {i} failed ({exc}); trying again in {wait}s", flush=True)
+                    await asyncio.sleep(wait)
+
+    await asyncio.gather(*(one(i, line) for i, line in enumerate(recap["lines"])))
     print(f"{len(recap['lines'])} lines saved to {out}")
 
 

@@ -47,7 +47,7 @@
    "who": "N",
    "text": "This woman is not a woman. She is a machine, wearing a human face. And she is about to bring down an entire city.",
    "shots": [
-    5406,
+    5430,
     5447
    ],
    "overlay": "",
@@ -73,7 +73,7 @@
    "shots": [
     1456,
     1968,
-    7332
+    7335
    ],
    "overlay": "2026",
    "pause": 0.15,
@@ -142,8 +142,8 @@
    "text": "Then one day, the doors of his garden open. A young woman walks in, with a crowd of poor children around her. Her name is Maria.",
    "shots": [
     698,
-    729,
-    740
+    731,
+    738
    ],
    "overlay": "",
    "pause": 0.15,
@@ -153,7 +153,7 @@
    "who": "MARIA",
    "text": "Look, children. These are your brothers. Your sisters.",
    "shots": [
-    748
+    745.4
    ],
    "overlay": "",
    "pause": 0.35,
@@ -190,7 +190,7 @@
    "shots": [
     1117,
     1130,
-    1164
+    1168
    ],
    "overlay": "",
    "pause": 0.15,
@@ -225,8 +225,8 @@
    "who": "N",
    "text": "Freder runs to his father. People died down there. He expects shock. Maybe anger. This is what he gets.",
    "shots": [
-    1538,
-    1580,
+    1541,
+    1583,
     1604
    ],
    "overlay": "",
@@ -237,7 +237,10 @@
    "who": "FREDERSEN",
    "text": "Such accidents will occur.",
    "shots": [
-    1614
+    [
+     1631.8,
+     3.2
+    ]
    ],
    "overlay": "",
    "pause": 0.35,
@@ -315,19 +318,31 @@
    "who": "N",
    "text": "By the end he is hanging on it like a man on a cross, begging for the shift to finish.",
    "shots": [
-    3364,
-    3386
+    3364
    ],
    "overlay": "",
    "pause": 0.15,
    "section": ""
   },
   {
+   "who": "FREDER",
+   "text": "Father! Father! Will ten hours never end?",
+   "shots": [
+    [
+     3373,
+     4.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
    "who": "N",
    "text": "Meanwhile, his father takes the maps to the strangest house in the city. Inside lives Rotwang, an inventor with wild white hair, and one artificial hand.",
    "shots": [
-    2736,
-    2758,
+    2742,
+    2768,
     2788
    ],
    "overlay": "",
@@ -338,8 +353,11 @@
    "who": "N",
    "text": "These two have history. They loved the same woman. Her name was Hel. She chose Fredersen, and she died giving birth to Freder. Rotwang never got over it.",
    "shots": [
-    2866,
-    2907,
+    [
+     2871.6,
+     5.4
+    ],
+    2909,
     2917
    ],
    "overlay": "",
@@ -373,7 +391,7 @@
    "who": "ROTWANG",
    "text": "It lacks but one thing. A soul.",
    "shots": [
-    3104
+    3106
    ],
    "overlay": "",
    "pause": 0.35,
@@ -383,7 +401,7 @@
    "who": "FREDERSEN",
    "text": "It is better without one.",
    "shots": [
-    2966
+    2970.6
    ],
    "overlay": "",
    "pause": 0.5,
@@ -429,11 +447,11 @@
    "who": "N",
    "text": "She tells them about the Tower of Babel. The men who dreamed it, and the men who built it, could not understand each other. So it all came crashing down.",
    "shots": [
-    3798,
+    3800,
     3842,
-    3930,
+    3935,
     3972,
-    4000
+    4001
    ],
    "overlay": "",
    "pause": 0.15,
@@ -465,7 +483,7 @@
    "who": "N",
    "text": "The workers leave. Freder stays. And Maria understands. The man she has been waiting for is right in front of her.",
    "shots": [
-    4246,
+    4238,
     4318,
     4332
    ],
@@ -478,8 +496,8 @@
    "text": "But his father has been watching everything, through a hole in the wall. He sees a woman with more power over his workers than he has. So he gives Rotwang an order.",
    "shots": [
     3740,
-    4128,
-    4138
+    4134,
+    4141
    ],
    "overlay": "",
    "pause": 0.15,
@@ -490,7 +508,7 @@
    "text": "Keep the girl in your house, while her image preaches my will to the workmen.",
    "shots": [
     4180,
-    4200
+    4205
    ],
    "overlay": "",
    "pause": 0.5,
@@ -501,8 +519,8 @@
    "text": "So Rotwang hunts her through the dark. She has one candle. He has a torch, and he uses that beam of light like a weapon.",
    "shots": [
     4552,
-    4558,
-    4618,
+    4560.3,
+    4622,
     4688
    ],
    "overlay": "",
@@ -513,13 +531,28 @@
    "who": "N",
    "text": "She runs. She hides. There is nowhere to go. And he drags her back to his house.",
    "shots": [
-    4728,
-    4744,
+    4730,
     4858,
-    4888
+    [
+     4869,
+     8
+    ]
    ],
    "overlay": "",
    "pause": 0.15,
+   "section": ""
+  },
+  {
+   "who": "ROTWANG",
+   "text": "Now I am ready for you!",
+   "shots": [
+    [
+     4883.4,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
    "section": ""
   },
   {
@@ -552,7 +585,10 @@
    "who": "N",
    "text": "Same face. Same body. No soul.",
    "shots": [
-    5488
+    [
+     5495.2,
+     3
+    ]
    ],
    "overlay": "",
    "pause": 0.7,
@@ -565,7 +601,7 @@
     5592,
     5648,
     5657,
-    5690
+    5694
    ],
    "overlay": "",
    "pause": 0.15,
@@ -588,7 +624,7 @@
    "who": "N",
    "text": "Then she goes underground. The workers trust that face. So they listen. And she tells them something the real Maria never would.",
    "shots": [
-    6078,
+    6080,
     6100,
     6118
    ],
@@ -600,7 +636,10 @@
    "who": "FALSE MARIA",
    "text": "You have waited long enough!",
    "shots": [
-    6158
+    [
+     6162.4,
+     3.2
+    ]
    ],
    "overlay": "",
    "pause": 0.35,
@@ -610,7 +649,10 @@
    "who": "FALSE MARIA",
    "text": "Whose hands work the machines?",
    "shots": [
-    6240
+    [
+     6244,
+     4
+    ]
    ],
    "overlay": "",
    "pause": 0.4,
@@ -620,8 +662,11 @@
    "who": "N",
    "text": "Freder shouts that this is not Maria. Nobody listens. They attack him instead, and a worker dies protecting him. Then the crowd follows a machine, to smash the machines.",
    "shots": [
-    6250,
-    6296,
+    6254,
+    [
+     6285.6,
+     4
+    ],
     6318,
     6388,
     6356
@@ -646,7 +691,7 @@
    "who": "N",
    "text": "Only Grot, the foreman, tries to stop them.",
    "shots": [
-    6700
+    6702
    ],
    "overlay": "",
    "pause": 0.15,
@@ -656,7 +701,7 @@
    "who": "GROT",
    "text": "If you smash this machine, your homes will be flooded!",
    "shots": [
-    6729
+    6731
    ],
    "overlay": "",
    "pause": 0.35,
@@ -669,7 +714,7 @@
     6796,
     6826,
     6874,
-    6978
+    6980
    ],
    "overlay": "",
    "pause": 0.15,
@@ -695,7 +740,10 @@
     7038,
     7050,
     7070,
-    7128
+    [
+     7134,
+     6
+    ]
    ],
    "overlay": "",
    "pause": 0.15,
@@ -718,8 +766,8 @@
    "who": "N",
    "text": "Freder fights his way through the flood and finds them. Together they get the children up the stairs, just before the water takes everything.",
    "shots": [
-    7218,
-    7258,
+    7222.5,
+    7264,
     7304,
     7408,
     7420
@@ -744,7 +792,10 @@
    "who": "FREDERSEN",
    "text": "Only one thing matters now. Where is my son?",
    "shots": [
-    7470
+    [
+     7477.5,
+     5
+    ]
    ],
    "overlay": "",
    "pause": 0.35,
@@ -754,7 +805,10 @@
    "who": "THE SPY",
    "text": "Tomorrow, thousands will be asking: where is my son?",
    "shots": [
-    7500
+    [
+     7488.8,
+     3
+    ]
    ],
    "overlay": "",
    "pause": 0.5,
@@ -764,10 +818,10 @@
    "who": "N",
    "text": "Down in the machine halls, the workers are dancing around the wreckage. Until Grot makes them hear one question. Where are your children?",
    "shots": [
-    7590,
+    7593,
     7612,
     7648,
-    7662
+    7661
    ],
    "overlay": "",
    "pause": 0.15,
@@ -777,9 +831,8 @@
    "who": "N",
    "text": "The joy dies in a second. They think their children have drowned. And they want someone to pay for it.",
    "shots": [
-    7670,
     7678,
-    7690
+    7694
    ],
    "overlay": "",
    "pause": 0.15,
@@ -802,9 +855,9 @@
    "who": "N",
    "text": "She doesn't beg. She laughs. And then the human skin burns away, and everyone sees what is underneath.",
    "shots": [
-    8180,
-    8188,
-    8200
+    8184,
+    8191,
+    8197
    ],
    "overlay": "",
    "pause": 0.15,
@@ -814,7 +867,10 @@
    "who": "GROT",
    "text": "That is the thing you have worshipped!",
    "shots": [
-    8203
+    [
+     8216,
+     3
+    ]
    ],
    "overlay": "",
    "pause": 0.5,
@@ -824,10 +880,10 @@
    "who": "N",
    "text": "But Rotwang has lost his mind. He thinks the real Maria is Hel, the woman he lost. And he drags her up to the roof of the cathedral.",
    "shots": [
-    8050,
-    8108,
+    8054,
+    8111,
     8240,
-    8398
+    8402
    ],
    "overlay": "",
    "pause": 0.15,
@@ -838,9 +894,12 @@
    "text": "Freder goes after them. And his father can only watch from below, on his knees, while his son fights for his life.",
    "shots": [
     8370,
-    8346,
-    8408,
-    8418
+    [
+     8353.4,
+     6
+    ],
+    8410,
+    8420
    ],
    "overlay": "",
    "pause": 0.15,
@@ -850,9 +909,10 @@
    "who": "N",
    "text": "Rotwang slips, and falls. Freder and Maria are alive. And his father's hair has turned white.",
    "shots": [
-    8432,
+    8431.5,
+    8440,
     8482,
-    8538
+    8542
    ],
    "overlay": "",
    "pause": 0.5,
@@ -874,8 +934,8 @@
    "who": "MARIA",
    "text": "Brain and hands want to come together, but they have not the heart. You must show them the way.",
    "shots": [
-    8566,
-    8588
+    8568,
+    8594
    ],
    "overlay": "",
    "pause": 0.4,
@@ -885,7 +945,7 @@
    "who": "N",
    "text": "Freder takes his father's hand. He takes the worker's hand. And he joins them together.",
    "shots": [
-    8628,
+    8630,
     8638,
     8648
    ],
@@ -921,9 +981,12 @@
    "who": "N",
    "text": "And today, we really do have machines that can wear a human face, and tell a crowd exactly what it wants to hear.",
    "shots": [
-    4878,
+    [
+     4883.4,
+     4.4
+    ],
     5452,
-    6260
+    6264
    ],
    "overlay": "",
    "pause": 0.15,
@@ -933,9 +996,15 @@
    "who": "N",
    "text": "So here is my question. If that machine looked and sounded like someone you trust, would you have noticed? Tell me in the comments.",
    "shots": [
-    6280,
-    6160,
-    5490
+    6242.5,
+    [
+     6172,
+     8
+    ],
+    [
+     5495.2,
+     2.6
+    ]
    ],
    "overlay": "",
    "pause": 1.2,
