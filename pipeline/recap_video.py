@@ -1,6 +1,6 @@
 """Movie recap video from real frames of a film that is out of copyright (recaps/<id>.json).
 
-    python -m pipeline.recap_video recaps/metropolis-1927.json film.mp4 voice_dir/ out/
+    python -m pipeline.recap_video recaps/metropolis-1927.json film.mp4 voice_dir/ out/ [music_dir/]
 
 Nothing is generated: every picture is a frame of the film, shown at 5 pictures a second like stop motion, over the
 recap's voice lines (recap_voice.py) and our own music (recap_music.py). The channel's see-through watermark jumps to
@@ -188,7 +188,7 @@ def plan(recap: dict, voice: Path) -> list[dict]:
 def write_ass(row: dict, path: Path, film_label: str) -> None:
     line, dur = row["line"], row["pictures"] / PICTURES
     ev = []
-    if line["who"] == "N":
+    if line["who"] in ("N", "D"):  # the narrator, and the narrator's darker voice
         for s, e, text in captions(line["text"], row["words"], row["lead"], min(dur, row["speech"] + 0.2)):
             ev.append(f"Dialogue: 0,{ts(s)},{ts(e)},Cap,,0,0,0,,{text}")
     else:
@@ -196,13 +196,13 @@ def write_ass(row: dict, path: Path, film_label: str) -> None:
                   f"{{\\c&HFFFFFF&\\fs36}}{line['who']}{{\\r}}\\N“{line['text']}”")
     if line.get("overlay"):
         ev.append(f"Dialogue: 1,{ts(max(0.2, dur - 2.6))},{ts(dur)},Pop,,0,0,0,,{{\\fad(150,100)}}{line['overlay']}")
-    if row["i"] == 1:
+    if line.get("label"):
         ev.append(f"Dialogue: 1,{ts(0.2)},{ts(5)},Film,,0,0,0,,{{\\fad(200,300)}}{film_label}")
     path.write_text(ASS.format(f=FONT) + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def make(source: Path, film: Path, voice: Path, out: Path) -> Path:
-    from .recap_music import make_track
+def make(source: Path, film: Path, voice: Path, out: Path, music: Path | None = None) -> Path:
+    from .recap_music import lay_tracks, make_track
 
     recap = json.loads(source.read_text(encoding="utf-8"))
     work = out / "work"
@@ -236,12 +236,15 @@ def make(source: Path, film: Path, voice: Path, out: Path) -> Path:
         w.setframerate(RATE)
         w.writeframes(track.tobytes())
     sections = [(r["start"], r["line"]["section"]) for r in rows if r["line"].get("section")]
-    make_track(work / "music.wav", total, [s for s, _ in sections])
+    if recap.get("music"):
+        lay_tracks(work / "music.wav", total, recap["music"], sections, music)
+    else:
+        make_track(work / "music.wav", total, [s for s, _ in sections])
     final = out / "video.mp4"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "list.txt",
          "-i", "voice.wav", "-i", "music.wav", "-filter_complex",
-         "[1:a]highpass=f=70,asplit[v][k];[2:a]volume=0.5[m];"
-         "[m][k]sidechaincompress=threshold=0.03:ratio=4:attack=40:release=500[d];"
+         "[1:a]highpass=f=70,asplit[v][k];[2:a]volume=0.85[m];"
+         "[m][k]sidechaincompress=threshold=0.05:ratio=1.8:attack=40:release=400[d];"
          "[v][d]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
          "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
          "-movflags", "+faststart", str(final.resolve())], cwd=work)
@@ -252,5 +255,5 @@ def make(source: Path, film: Path, voice: Path, out: Path) -> Path:
 
 
 if __name__ == "__main__":
-    a = [Path(x) for x in sys.argv[1:5]]
+    a = [Path(x) for x in sys.argv[1:6]]
     print(make(*a))

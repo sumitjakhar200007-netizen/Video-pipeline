@@ -5,6 +5,7 @@ where a new chapter starts.
 """
 from __future__ import annotations
 
+import subprocess
 import wave
 from pathlib import Path
 
@@ -86,4 +87,38 @@ def make_track(path: Path, seconds: float, chapters: list[float]) -> Path:
         wf.setsampwidth(2)
         wf.setframerate(RATE)
         wf.writeframes((buf * 32767).astype("<i2").tobytes())
+    return path
+
+
+def lay_tracks(path: Path, seconds: float, music: list[dict], sections: list[tuple[float, str]], folder: Path,
+               fade: float = 2.0) -> Path:
+    """Finished tracks from `folder` (<title>.mp3), one after another: each starts at its chapter and crossfades into
+    the next. `at` skips into the track. All are brought to the same loudness first."""
+    starts = {name: t for t, name in sections}
+    cues = [(starts[m["section"]], m) for m in music]
+    out = np.zeros((round(seconds * RATE), 2))
+    for k, (start, m) in enumerate(cues):
+        end = min(seconds, cues[k + 1][0] + fade) if k + 1 < len(cues) else seconds
+        need = round((end - start) * RATE)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(m.get("at", 0)), "-t", f"{end - start:.3f}", "-i",
+                              str(folder / f"{m['title']}.mp3"), "-ac", "2", "-ar", str(RATE), "-f", "f32le", "-"],
+                             capture_output=True, check=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(np.float64)
+        if len(x) < need - RATE // 10:
+            raise ValueError(f"{m['title']} is {(need - len(x)) / RATE:.1f} s too short for its chapters")
+        x = x[:need] * (0.12 / np.sqrt((x ** 2).mean()))
+        n = round(fade * RATE)
+        ramp = np.sin(np.linspace(0, np.pi / 2, n))[:, None]
+        if k:
+            x[:n] *= ramp
+        x[-n:] *= ramp[::-1]
+        i = round(start * RATE)
+        x = x[:len(out) - i]
+        out[i:i + len(x)] += x
+    out = np.clip(out, -0.98, 0.98)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes((out * 32767).astype(np.int16).tobytes())
     return path
