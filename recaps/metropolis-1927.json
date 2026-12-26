@@ -1,5 +1,12 @@
 {
  "id": "metropolis-1927",
+ "film_label": "METROPOLIS (1927)  dir. Fritz Lang",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 0.92,
+  "FREDERSEN": 0.9,
+  "GROT": 0.9
+ },
  "voices": {
   "N": [
    "en-US-AndrewNeural",
@@ -129,9 +136,9 @@
    "who": "N",
    "text": "Our hero is Freder. His father, Joh Fredersen, is the master of Metropolis. And Freder has never asked who keeps the lights on.",
    "shots": [
-    640,
-    668,
-    688
+    688,
+    2157,
+    668
    ],
    "overlay": "",
    "pause": 0.15,
