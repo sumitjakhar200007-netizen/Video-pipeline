@@ -1,0 +1,1304 @@
+{
+ "id": "last-man-on-earth-1964",
+ "film_label": "THE LAST MAN ON EARTH (1964)  Vincent Price",
+ "watermark": "AI.recapclips",
+ "look": {
+  "size": [
+   1280,
+   720
+  ],
+  "crop": [
+   0,
+   90,
+   1280,
+   630
+  ],
+  "speed": 1.0,
+  "lift": 58
+ },
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ],
+  "MORGAN": [
+   "en-US-RogerNeural",
+   "-6%",
+   "-6Hz"
+  ],
+  "RUTH": [
+   "en-US-AriaNeural",
+   "-4%",
+   "-2Hz"
+  ],
+  "BEN": [
+   "en-US-EricNeural",
+   "+0%",
+   "-6Hz"
+  ],
+  "VIRGINIA": [
+   "en-US-JennyNeural",
+   "-25%",
+   "-6Hz"
+  ],
+  "KATHY": [
+   "en-US-AnaNeural",
+   "+0%",
+   "+0Hz"
+  ],
+  "SOLDIER": [
+   "en-US-GuyNeural",
+   "-6%",
+   "-4Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "Sunset",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The plague",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Not alone",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The cure",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The ending",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "who": "N",
+   "text": "In 2020, half the world was told to stay home.",
+   "shots": [
+    [
+     34,
+     3
+    ],
+    [
+     66,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "This man locks himself in every night. Because the dead know where he lives.",
+   "shots": [
+    1504,
+    [
+     1448,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "They come after sunset. They beat on his walls. And they call him by name.",
+   "shots": [
+    [
+     1082,
+     2
+    ],
+    [
+     1090,
+     2.4
+    ],
+    [
+     1516,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The last man"
+  },
+  {
+   "who": "BEN",
+   "text": "Come out, Morgan!",
+   "shots": [
+    [
+     1462,
+     1.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That one used to be his best friend.",
+   "shots": [
+    [
+     1478.6,
+     1.2
+    ],
+    [
+     4775.8,
+     1.6
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And one night, the voice at the door was his wife's.",
+   "shots": [
+    3087,
+    3099
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But before this story ends, somebody will call him the monster. And they will have a point.",
+   "shots": [
+    1684,
+    1691
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His name is Robert Morgan. It is 1968. And as far as he knows, he is the last living man on Earth.",
+   "shots": [
+    26,
+    [
+     90,
+     6
+    ],
+    [
+     146,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "Another day to live through. Better get started.",
+   "shots": [
+    [
+     96,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The city is silent. Cars sit where they stopped. Bodies lie where they fell. And outside one church, there is a sign.",
+   "shots": [
+    38,
+    42,
+    882,
+    50
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The end has come.",
+   "shots": [
+    [
+     69,
+     3
+    ]
+   ],
+   "overlay": "THE END HAS COME",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A plague did this. It killed people. Then it brought them back. By day, they hide. They can't stand sunlight, or garlic, or their own reflection.",
+   "shots": [
+    58,
+    62,
+    938,
+    398,
+    390
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So the daylight belongs to him. He carves wooden stakes. He picks a street on the map. And he goes door to door.",
+   "shots": [
+    506,
+    514,
+    494,
+    930
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He finds them asleep. He does what he came to do. And he takes the bodies to a burning pit.",
+   "shots": [
+    938,
+    954,
+    706,
+    737
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Three years of this. And he never stops to ask who they were.",
+   "shots": [
+    720,
+    740
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He has one rule. Be home before dark.",
+   "shots": [
+    1002,
+    1034
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, one day, he goes to visit his wife's tomb. He sits beside her. He is so tired.",
+   "shots": [
+    1292,
+    1326,
+    1344
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Sunset"
+  },
+  {
+   "who": "N",
+   "text": "And he falls asleep.",
+   "shots": [
+    [
+     1368.6,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "The sun's already set. They'll be everywhere!",
+   "shots": [
+    [
+     1380,
+     2
+    ],
+    1387
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They are already at his car. He fights his way in, and drives home through the dark.",
+   "shots": [
+    1404,
+    1412,
+    1419,
+    1428
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But home is worse. The whole crowd is waiting there. And every hand wants him.",
+   "shots": [
+    1444,
+    1448,
+    1476
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He swings. He pushes. He gets the door shut with inches to spare.",
+   "shots": [
+    1484,
+    1492,
+    1500,
+    1506
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That night, he plays his old home movies. He laughs. He can't stop laughing. Until it isn't laughing any more.",
+   "shots": [
+    1564,
+    1572,
+    1628,
+    1652
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Because he remembers how it started.",
+   "shots": [
+    1690
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Three years earlier. A children's party. This is his wife, Virginia. This is Kathy, his little girl. And this is Ben, his friend from the lab.",
+   "shots": [
+    [
+     1867,
+     2
+    ],
+    [
+     1869.5,
+     2.5
+    ],
+    1739,
+    [
+     1806,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The plague"
+  },
+  {
+   "who": "N",
+   "text": "A strange disease is spreading through Europe. Some say it travels on the wind. But Morgan has an answer for that.",
+   "shots": [
+    1884,
+    1766,
+    1788
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "I'm a scientist, not an alarmist.",
+   "shots": [
+    1799
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Soon, it isn't only Europe. And at the lab, Ben has started to believe something that nobody wants to say out loud.",
+   "shots": [
+    2068,
+    2092,
+    2168
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "BEN",
+   "text": "Stories about people who have died, and have come back.",
+   "shots": [
+    2198
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Morgan won't listen. Then the disease walks into his own house.",
+   "shots": [
+    2208,
+    2036
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "KATHY",
+   "text": "Mommy! Help me!",
+   "shots": [
+    2360
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Kathy is going blind. And there is a new law. Every body must be burned. No funeral. No grave. A truck comes, and takes them to the pit.",
+   "shots": [
+    2408,
+    2280,
+    2416,
+    2424
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "No one is to come into this house. Now remember that.",
+   "shots": [
+    2391
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But when he gets home, a truck is pulling away. Virginia is alone. She had called for help. And they took Kathy.",
+   "shots": [
+    2648,
+    2660,
+    2688,
+    2704
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He races to the pit. The fire is already burning.",
+   "shots": [
+    2749,
+    2764
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "I want my daughter!",
+   "shots": [
+    2809
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SOLDIER",
+   "text": "Mister, a lot of daughters are in there. Including my own.",
+   "shots": [
+    2814,
+    2819
+   ],
+   "overlay": "",
+   "pause": 1.1,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then Virginia dies too. And this time, he makes a choice. Nobody is going to burn her. He drives her out of the city, and buries her with his own hands.",
+   "shots": [
+    2888,
+    2912,
+    2954,
+    2978,
+    3002
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It is the worst mistake he ever makes.",
+   "shots": [
+    3026
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That same night, he is sitting in the empty house. And he hears something. At the front door.",
+   "shots": [
+    3040,
+    3056,
+    3066
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The handle begins to turn.",
+   "shots": [
+    [
+     3083.5,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "VIRGINIA",
+   "text": "Robert.",
+   "shots": [
+    3099.5
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He knows that voice. So he opens the door.",
+   "shots": [
+    [
+     3101.5,
+     2.5
+    ],
+    3105
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Virginia came back.",
+   "shots": [
+    [
+     3112,
+     5
+    ]
+   ],
+   "overlay": "SHE CAME BACK",
+   "pause": 1.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So now you know why he hunts them. And why he never opens that door.",
+   "shots": [
+    [
+     3121.8,
+     3
+    ],
+    3146,
+    1690
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, after three years alone, something impossible appears outside his house. A dog. Alive.",
+   "shots": [
+    3270,
+    3294,
+    3302
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Not alone"
+  },
+  {
+   "who": "N",
+   "text": "He runs after it, and loses it. But he finds something stranger. Dead vampires, killed with iron spears.",
+   "shots": [
+    3318,
+    3334,
+    3350,
+    3398,
+    3406
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Morgan only uses wood.",
+   "shots": [
+    3414
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "Someone else is alive in this world.",
+   "shots": [
+    3416
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That night, the dog crawls back to him, hurt. He washes it. He talks to it. For one evening, he isn't alone.",
+   "shots": [
+    3506,
+    3522,
+    3542,
+    3590
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "We're going to have lots of happy times together.",
+   "shots": [
+    3586
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then he checks its blood.",
+   "shots": [
+    3638
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The dog is infected too.",
+   "shots": [
+    3646
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He buries it the next morning. And standing over that small grave, he looks up. There is a woman. Walking. In daylight.",
+   "shots": [
+    3670,
+    3678,
+    3694,
+    3702,
+    3717
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": "Ruth"
+  },
+  {
+   "who": "N",
+   "text": "He runs at her. She runs for her life. He thinks she is just scared.",
+   "shots": [
+    3726,
+    3734,
+    3749
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "She is. Of him.",
+   "shots": [
+    3758
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her name is Ruth. He takes her home. Then he pushes garlic in her face. And she turns away.",
+   "shots": [
+    3798,
+    3870,
+    3918,
+    3932
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "You are infected.",
+   "shots": [
+    3966
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "I've had a sensitive stomach all my life.",
+   "shots": [
+    3974
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He wants to test her blood. She won't let him touch her. So she asks him something instead. Why is he still alive?",
+   "shots": [
+    4014,
+    4022,
+    4126
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Years ago, in Panama, a bat bit him in his sleep. He thinks it gave him a weak form of the germ. And his blood learned to beat it.",
+   "shots": [
+    4142,
+    4148,
+    4166
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then he walks in on her. And she is holding a needle.",
+   "shots": [
+    4236,
+    4240,
+    4251
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "Without that injection, I'll be one again.",
+   "shots": [
+    4260
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Ruth is infected. But she has a drug that holds the germ back. And she isn't the only one.",
+   "shots": [
+    4270,
+    4280,
+    4290
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "There are quite a number of us.",
+   "shots": [
+    4298
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A whole hidden society. Sick, but alive, and thinking. They sent her to spy on him. After three years alone, all he wants to know is if he can join.",
+   "shots": [
+    4308,
+    4316,
+    4324,
+    4356
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "You can't join us. You're a monster to them.",
+   "shots": [
+    [
+     4342,
+     4
+    ]
+   ],
+   "overlay": "A MONSTER",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "Many of the people you destroyed were still alive.",
+   "shots": [
+    4363
+   ],
+   "overlay": "",
+   "pause": 1.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "I didn't know.",
+   "shots": [
+    4370
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Three years. Door to door. And some of them were just like Ruth.",
+   "shots": [
+    930,
+    938,
+    720
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And tonight, they are coming to kill him. She has a gun, to hold him there until they arrive.",
+   "shots": [
+    4377,
+    4398,
+    4406
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The cure"
+  },
+  {
+   "who": "N",
+   "text": "But she can't do it. And then, she collapses.",
+   "shots": [
+    4418,
+    4426,
+    4438
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Now he could let her die. Instead, he sits down beside her, and gives her his own blood.",
+   "shots": [
+    4454,
+    4489,
+    4503,
+    4517
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She wakes up. He holds out the garlic. And this time, she doesn't turn away.",
+   "shots": [
+    4555,
+    4603,
+    4612,
+    4620
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "My blood has saved you, Ruth. You and I can save all the others.",
+   "shots": [
+    4570,
+    4579
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The cure was inside him the whole time.",
+   "shots": [
+    4589
+   ],
+   "overlay": "THE CURE IS HIM",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "We'll never be alone again.",
+   "shots": [
+    4685
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He is wrong.",
+   "shots": [
+    4757
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Headlights. Men in black, with guns and metal spears. First, they kill the dead around his house. One by one.",
+   "shots": [
+    4765,
+    4769,
+    4773,
+    4781
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "The ending"
+  },
+  {
+   "who": "N",
+   "text": "Ben climbs onto the roof. They get him too. So Morgan has to watch his best friend die. Again.",
+   "shots": [
+    [
+     4802,
+     1.8
+    ],
+    [
+     4805.4,
+     2
+    ],
+    [
+     4811.5,
+     3
+    ],
+    [
+     4815.5,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then they come for him. He runs through the empty city. He throws smoke bombs. He is hit, but he keeps running.",
+   "shots": [
+    4847,
+    4877,
+    4888,
+    4964,
+    4980
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Until there is only one place left. A church.",
+   "shots": [
+    5008,
+    5020
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They fill the room. There is nowhere to go. And he screams at them from the altar.",
+   "shots": [
+    5056,
+    5084,
+    5096
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "You're freaks! I'm a man! The last man!",
+   "shots": [
+    5112
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And a spear flies.",
+   "shots": [
+    [
+     5115,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Ruth holds him while he dies. And he says one last thing.",
+   "shots": [
+    5124,
+    5126
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "MORGAN",
+   "text": "They were afraid of me.",
+   "shots": [
+    5130
+   ],
+   "overlay": "",
+   "pause": 1.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Now he understands. He was afraid of the thing that came at night. They were afraid of the thing that came in the day.",
+   "shots": [
+    [
+     1448,
+     2
+    ],
+    930,
+    720,
+    5140
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the only blood that could have saved them all is on the floor.",
+   "shots": [
+    5147,
+    5161
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A baby is crying. Ruth tries to calm it.",
+   "shots": [
+    5172
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "RUTH",
+   "text": "We're all safe now.",
+   "shots": [
+    5180
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But she knows what they just killed.",
+   "shots": [
+    5188
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This story comes from the novel I Am Legend. The same book gave us the Will Smith movie, and helped inspire Night of the Living Dead.",
+   "shots": [
+    [
+     1524,
+     2
+    ],
+    [
+     3534,
+     2
+    ],
+    [
+     1462,
+     1.8
+    ],
+    [
+     1516,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Today"
+  },
+  {
+   "who": "N",
+   "text": "And the blood part? In 2025, scientists built an antivenom using the blood of a man who has been bitten by snakes about two hundred times.",
+   "shots": [
+    2100,
+    4510,
+    4496
+   ],
+   "overlay": "200 SNAKE BITES",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In mice, it worked against nineteen deadly species. One man's blood. Just like Morgan's.",
+   "shots": [
+    2140,
+    2232,
+    4580
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So who was the real monster? The dead at his door? Or the man at theirs?",
+   "shots": [
+    1456,
+    930
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Tell me in the comments. Before it gets dark.",
+   "shots": [
+    1682,
+    [
+     1692,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}

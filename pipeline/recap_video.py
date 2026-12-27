@@ -25,7 +25,8 @@ RATE = 48000          # of the sound
 PICTURES = 5          # pictures a second
 FPS = 25              # of the video file; each picture is held for FPS / PICTURES frames
 # How a film is read, unless the recap's own "look" says otherwise: the size its frames are read at, the part without
-# the print's black edges, and how fast it plays (old silent prints run slow; sound films need 1.0).
+# the print's black edges, and how fast it plays (old silent prints run slow; sound films need 1.0). An optional "lift" brightens
+# night shots (see lift()).
 LOOK = {"size": [640, 480], "crop": [10, 6, 630, 470], "speed": 1.25}
 WATERMARK_ALPHA = 78       # of 255
 FONT = "Inter"
@@ -122,7 +123,20 @@ def shot_frames(film: str, shot, pictures: int, look: dict = LOOK) -> list[Image
     frames = [Image.frombytes("RGB", (src_w, src_h), raw[k:k + size]) for k in range(0, len(raw) - size + 1, size)]
     if not frames:
         raise RuntimeError(f"no film frames at {start}")
+    frames = lift(frames, look.get("lift", 0))
     return frames + [frames[-1]] * (pictures - len(frames))
+
+
+def lift(frames: list[Image.Image], target: float) -> list[Image.Image]:
+    """Brighten a night shot until its picture reaches the target brightness (0 to 255), so it reads on a phone. One
+    curve for the whole shot, so nothing flickers; blacks stay black, and shots that are bright enough are untouched."""
+    means = [np.asarray(f.convert("L").resize((64, 36)))[6:30].mean() for f in frames]
+    mean = float(np.median(means))
+    if not target or mean >= target:
+        return frames
+    gamma = max(0.55, math.log(target / 255) / math.log(max(mean, 1) / 255))
+    curve = [round(255 * (v / 255) ** gamma) for v in range(256)] * 3
+    return [f.point(curve) for f in frames]
 
 
 def watermark(text: str, index: int) -> Image.Image:
