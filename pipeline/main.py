@@ -8,7 +8,7 @@ import os
 import random
 import sys
 
-from . import config
+from . import config, written
 from .images import generate_images
 from .thumbnail import make_thumbnail
 from .tts import media_duration, synthesize
@@ -111,7 +111,7 @@ def make_own_short(script: dict, images: list, out, report: dict | None = None) 
 
     (out / "short_script.json").unlink(missing_ok=True)  # never leave an older run's beats beside a cut Short
     try:
-        beats = write_short_script(script, MAX_SECONDS)
+        beats = (written.short_beats if script.get("written") else write_short_script)(script, MAX_SECONDS)
         if not beats:
             return None
         voiced = synthesize(beats, out / "audio_short")
@@ -151,9 +151,17 @@ def write_summary(report: dict) -> None:
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as fh:
             fh.write(f"## {report.get('status', '').upper()}: {report.get('title', report.get('topic', ''))}\n\n")
-            for key in ("topic", "verdict", "minutes", "short_seconds", "short_script", "fallback_images", "error"):
+            for key in ("topic", "writer", "verdict", "minutes", "short_seconds", "short_script", "fallback_images", "error"):
                 if report.get(key) not in (None, ""):
                     fh.write(f"- **{key}**: {report[key]}\n")
+
+
+def mark_nothing_made() -> None:
+    """Tell the workflow there is no video, so it does not offer an empty download."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("made=false\n")
 
 
 def run() -> int:
@@ -166,7 +174,20 @@ def run() -> int:
         if config.OFFLINE_TEST:
             script = offline_script()
             fact = {"grounded": False, "rounds": [], "sources": [{"title": "offline test", "url": ""}]}
+        elif written_script := written.pick(history, config.TOPIC_OVERRIDE):
+            report.update(topic=written_script["topic"], writer="written script")
+            log.info("Written script: %s", written_script["id"])
+            script = written.prepare(written_script)
+            fact = {"grounded": True, "rounds": [], "checked_on": script["checked_on"], "sources": script["sources"]}
+        elif config.WRITTEN_ONLY and not config.TOPIC_OVERRIDE:
+            report["status"] = "nothing to make"
+            report["error"] = "No new script is waiting in scripts/, so no video was made."
+            write_summary(report)
+            mark_nothing_made()
+            log.info(report["error"])
+            return 0
         else:
+            report["writer"] = "free AI"
             from .factcheck import ContentRejected, NotEnoughResearch, fact_check_loop
             from .script import pick_topic, write_script
 
@@ -288,7 +309,8 @@ def run() -> int:
         if config.DRY_RUN or config.OFFLINE_TEST:
             report["status"] = "rendered (test run)"
         else:
-            if config.lang() != "en":  # the polish prompt is for Hinglish; the English description is written fresh
+            # The polish prompt is for Hinglish; the English description is written fresh, a written one is final.
+            if config.lang() != "en" and not script.get("written"):
                 script["description"] = polish_description(script.get("description", ""),
                                                            " ".join(sc["subtitle"] for sc in script["scenes"]))
             write_upload_package(script, fact["sources"], out, has_short=(out / "short.mp4").exists())

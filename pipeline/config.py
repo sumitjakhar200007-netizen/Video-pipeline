@@ -124,6 +124,8 @@ FACTCHECK_OPEN_SOURCES = env_bool("FACTCHECK_OPEN_SOURCES", True)
 # Run controls
 DRY_RUN = env_bool("DRY_RUN", False)
 TOPIC_OVERRIDE = env("TOPIC")
+# Scheduled runs only make scripts from scripts/ (written.py). None waiting: the run ends without a video.
+WRITTEN_ONLY = env_bool("WRITTEN_ONLY", False)
 OFFLINE_TEST = env_bool("OFFLINE_TEST", False)  # no network: fake script, drawn images, silent audio
 
 # The workflow stops the job after 150 minutes. Pictures, voice and video take about 30 more minutes after the fact

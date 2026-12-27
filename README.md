@@ -6,6 +6,9 @@ Makes a long Hinglish YouTube video with AI stick figure visuals every day, usin
 
 It runs on **GitHub Actions** every day at 6:00 PM IST. Nothing has to run on your phone or computer.
 
+**Since 27 Dec 2026 the daily runs only make scripts from [scripts/](scripts/README.md)**, written and fact-checked by hand. A day with no
+new script there makes no video. The free AI writer described here still works when you start a run by hand.
+
 Setup steps are in [SETUP.md](SETUP.md).
 
 ## Hook and title check (free, no extra AI request)

@@ -100,6 +100,8 @@ def build(script: dict, thumb_text: str) -> list[dict]:
     thumbnail words the video would use today (verdict tail already removed)."""
     from .script import thumbnail_words
 
+    if script.get("written"):  # written by hand, in Hindi script and Roman letters
+        return [{"title": v["title"], "thumbnail_text": v["thumbnail_text"]} for v in script["title_versions"]]
     titles = _alternatives(script, "title", packaging.tidy(script["title"]) or script["title"])
     thumbs = [thumbnail_words(t) for t in _alternatives(script, "thumbnail", thumb_text)]
     thumbs = [t for i, t in enumerate(thumbs) if t and t.lower() not in {x.lower() for x in thumbs[:i]}] or [thumb_text]
