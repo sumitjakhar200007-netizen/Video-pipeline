@@ -7,7 +7,7 @@
     python -m pipeline.recap_tools music recap.json music/                      # downloads the recap's tracks
     python -m pipeline.recap_tools length recap.json voice/                     # how long the video will be
     python -m pipeline.recap_tools check recap.json voice/ out/                 # the finished video against the script
-    python -m pipeline.recap_tools pack out/video.mp4 folder/ name              # three 1080p sizes for the phone
+    python -m pipeline.recap_tools pack out/video.mp4 folder/ name              # one 1080p file under 150 MB
 
 `listen` and `check` need faster-whisper (pip install faster-whisper, in its own virtual environment).
 """
@@ -179,18 +179,22 @@ def check(recap: str, voice: str, out: str) -> bool:
     return ok
 
 
-SIZES = (("best", 23, "160k"), ("medium", 27, "160k"), ("small", 32, "128k"))
+LIMIT_MB = 150  # Sj, 27 Dec 2026: one file per recap, under this size
 
 
-def pack(video: str, folder: str, name: str) -> None:
-    """Three 1080p copies, best first: the phone app refuses files somewhere above 134 MB."""
+def pack(video: str, folder: str, name: str) -> Path:
+    """One 1080p copy at the best quality that stays under LIMIT_MB, so the phone can download it."""
     Path(folder).mkdir(parents=True, exist_ok=True)
-    for label, crf, sound in SIZES:
-        out = Path(folder) / f"{name}-{label}.mp4"
+    out = Path(folder) / f"{name}.mp4"
+    for crf in (23, 25, 27, 30):
         run(["ffmpeg", "-y", "-v", "error", "-i", video, "-crf", str(crf), "-c:v", "libx264", "-preset", "medium",
-             "-x264-params", "aq-mode=3", "-g", "250", "-c:a", "aac", "-b:a", sound, "-movflags", "+faststart",
+             "-x264-params", "aq-mode=3", "-g", "250", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
              str(out)])
-        print(out, f"{out.stat().st_size / 1e6:.0f} MB", flush=True)
+        size = out.stat().st_size / 1e6
+        print(out, f"{size:.0f} MB", flush=True)
+        if size < LIMIT_MB:
+            return out
+    raise RuntimeError(f"{out} is still over {LIMIT_MB} MB")
 
 
 if __name__ == "__main__":
