@@ -1,0 +1,1210 @@
+{
+ "id": "metropolis-1927",
+ "film_label": "METROPOLIS (1927)  dir. Fritz Lang",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03,
+  "FREDERSEN": 0.9,
+  "GROT": 0.9
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "MARIA": [
+   "en-GB-SoniaNeural",
+   "-4%",
+   "+0Hz"
+  ],
+  "FALSE MARIA": [
+   "en-GB-SoniaNeural",
+   "+4%",
+   "-12Hz"
+  ],
+  "FREDER": [
+   "en-US-EricNeural",
+   "-2%",
+   "+0Hz"
+  ],
+  "FREDERSEN": [
+   "en-GB-ThomasNeural",
+   "-8%",
+   "-10Hz"
+  ],
+  "ROTWANG": [
+   "en-US-GuyNeural",
+   "-10%",
+   "-14Hz"
+  ],
+  "GROT": [
+   "en-US-RogerNeural",
+   "+0%",
+   "-6Hz"
+  ],
+  "THE SPY": [
+   "en-GB-RyanNeural",
+   "-6%",
+   "-6Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The machine that eats people",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The inventor",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "The copy",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The flood",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The ending",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "who": "N",
+   "text": "In 2025, a robot was cut open on stage, to prove there was no human inside.",
+   "shots": [
+    3037,
+    3088
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "In 1927, this film saw it coming.",
+   "shots": [
+    212,
+    [
+     4883.4,
+     4.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "D",
+   "text": "This is Metropolis.",
+   "shots": [
+    1978
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": "Two cities"
+  },
+  {
+   "who": "N",
+   "text": "This city has a secret. At the top, the rich live in sunlight. And they never look down.",
+   "shots": [
+    1444,
+    552,
+    566
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "They should.",
+   "shots": [
+    302
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Because far below, men walk in rows. Same clothes. Same steps. One shift goes in. What is left of the other comes out.",
+   "shots": [
+    308,
+    315,
+    364
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "An elevator drops them deep into the ground, to a city without a sky. This is where they live. This is where they hide their children.",
+   "shots": [
+    424,
+    440,
+    500
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Remember those children.",
+   "shots": [
+    504
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This is Freder. His father, Joh Fredersen, rules all of Metropolis. And Freder has never once asked who keeps the lights on.",
+   "shots": [
+    688,
+    2157,
+    668
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Until one day, the doors of his garden open.",
+   "shots": [
+    698
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A stranger is standing there. A young woman, with a crowd of poor children around her. Her name is Maria.",
+   "shots": [
+    731,
+    738
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "MARIA",
+   "text": "Look, children. These are your brothers. Your sisters.",
+   "shots": [
+    745.4
+   ],
+   "overlay": "",
+   "pause": 0.45,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Within minutes, she is gone. But Freder can't get her out of his head. So he follows her down, to a place he was never supposed to see.",
+   "shots": [
+    818,
+    828,
+    842
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The machine halls.",
+   "shots": [
+    1028
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "The machine that eats people"
+  },
+  {
+   "who": "N",
+   "text": "Men move like parts of the machine. No one stops. And one of them is about to collapse.",
+   "shots": [
+    1052,
+    1092,
+    1106
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The pressure climbs. He reaches for the wheel. He can't get there.",
+   "shots": [
+    1117,
+    1130
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then, it blows.",
+   "shots": [
+    1168
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Through the smoke, Freder sees something that should not be there. The machine has a face. It has a mouth. And the workers are marched straight into it.",
+   "shots": [
+    1196,
+    1228,
+    1240,
+    1272
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then the monster is gone. The injured are carried away. New men step in. And the machine starts again, as if nothing happened.",
+   "shots": [
+    1322,
+    1340,
+    1366
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder runs to his father. People died down there. He expects shock. What he gets is colder.",
+   "shots": [
+    1541,
+    1583,
+    1604
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FREDERSEN",
+   "text": "Such accidents will occur.",
+   "shots": [
+    [
+     1631.8,
+     3.2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "FREDERSEN",
+   "text": "What do these men matter to you?",
+   "shots": [
+    1706
+   ],
+   "overlay": "",
+   "pause": 0.45,
+   "section": ""
+  },
+  {
+   "who": "FREDER",
+   "text": "They are my brothers.",
+   "shots": [
+    1738
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But something else is worrying Fredersen. His foreman, Grot, brings him strange maps. Found in the pockets of dead workers. Someone is planning something.",
+   "shots": [
+    2146,
+    2156,
+    2182
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He fires his assistant, Josaphat, on the spot. Then he does something no father should. He sends a spy after his own son.",
+   "shots": [
+    2298,
+    2308,
+    2496
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder goes back down. At a giant dial, he finds a man about to collapse. So he swaps clothes with him. He swaps lives.",
+   "shots": [
+    2634,
+    2668,
+    2690
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "Swapping lives"
+  },
+  {
+   "who": "N",
+   "text": "Now the master's own son is trapped on that dial. Wherever the lights flash, he must drag the arms. And he has seen what happens when a man can't.",
+   "shots": [
+    3326,
+    3338,
+    3352
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Hour after hour after hour.",
+   "shots": [
+    3364
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FREDER",
+   "text": "Father! Father! Will ten hours never end?",
+   "shots": [
+    [
+     3373,
+     4.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Meanwhile, his father takes the maps to the strangest house in the city. Inside lives Rotwang, an inventor with one artificial hand, and a very old grudge.",
+   "shots": [
+    2742,
+    2768,
+    2788
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "The inventor"
+  },
+  {
+   "who": "N",
+   "text": "Both men loved the same woman. Her name was Hel. She chose Fredersen. And she died giving birth to Freder.",
+   "shots": [
+    [
+     2871.6,
+     5.4
+    ],
+    2909,
+    2917
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Rotwang never let her go. He built something to replace her.",
+   "shots": [
+    2946,
+    2992
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "A metal woman.",
+   "shots": [
+    2996
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She stands up. She walks. She holds out her hand. And remember, this is 1927.",
+   "shots": [
+    3022,
+    3068,
+    3086
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "ROTWANG",
+   "text": "It lacks but one thing. A soul.",
+   "shots": [
+    3106
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "FREDERSEN",
+   "text": "It is better without one.",
+   "shots": [
+    2970.6
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then Rotwang cracks the maps. They lead to catacombs, buried far below the workers' city. So the two men go down, to see who is waiting there.",
+   "shots": [
+    3272,
+    3430,
+    3558,
+    3597
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It's Maria. Standing among candles and crosses, speaking to a hall full of exhausted men. And hidden in that crowd is Freder.",
+   "shots": [
+    4028,
+    3690,
+    3668
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": "The promise"
+  },
+  {
+   "who": "N",
+   "text": "She tells them about the Tower of Babel. The men who dreamed it, and the men who built it, could not understand each other. And it all came down.",
+   "shots": [
+    3800,
+    3842,
+    3935,
+    3972,
+    4001
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It is a warning. But then, she makes a promise. Someone is coming. Someone who can join the top of the city to the bottom.",
+   "shots": [
+    4028,
+    4060,
+    4088
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "MARIA",
+   "text": "The mediator between brain and hands must be the heart.",
+   "shots": [
+    4306
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The workers leave. Freder stays. And Maria understands. The man she has been waiting for is right in front of her.",
+   "shots": [
+    4238,
+    4318,
+    4332
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But they are not alone.",
+   "shots": [
+    3740
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Behind the wall, his father has seen everything. A woman with more power over his workers than he has. So he gives Rotwang an order.",
+   "shots": [
+    4134,
+    4141
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FREDERSEN",
+   "text": "Keep the girl in your house, while her image preaches my will to the workmen.",
+   "shots": [
+    4180,
+    4205
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So Rotwang comes for her.",
+   "shots": [
+    4552
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": "The copy"
+  },
+  {
+   "who": "N",
+   "text": "She has one candle. Then the light goes out. All that is left is his torch, hunting her through the dark.",
+   "shots": [
+    4560.3,
+    4622,
+    4688
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She runs. She hides. Every way out is shut. And he drags her back to his house.",
+   "shots": [
+    4730,
+    4858,
+    [
+     4869,
+     8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "ROTWANG",
+   "text": "Now I am ready for you!",
+   "shots": [
+    [
+     4883.4,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He locks Maria inside a glass tube. He places the robot behind her. And he throws the switch.",
+   "shots": [
+    5218,
+    5280,
+    5298,
+    5334
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Rings of light crawl over the metal body. Inside it, a heart begins to glow. And slowly, the machine grows Maria's face.",
+   "shots": [
+    5348,
+    5408,
+    5428,
+    5444
+   ],
+   "overlay": "THE COPY IS ALIVE",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Same face. Same body. No soul.",
+   "shots": [
+    [
+     5495.2,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder finds Maria in his father's arms. At least, he thinks it's Maria. His mind breaks, and he falls into a fever.",
+   "shots": [
+    5592,
+    5648,
+    5657,
+    5694
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The false Maria"
+  },
+  {
+   "who": "N",
+   "text": "While he lies there, the thing with her face goes to work. First, the rich. They lose their minds. Friends turn on each other over her.",
+   "shots": [
+    5816,
+    5830,
+    5838,
+    5847
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then, she goes underground.",
+   "shots": [
+    6080
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The workers trust that face. So they listen. And she tells them something the real Maria never would.",
+   "shots": [
+    6100,
+    6118
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FALSE MARIA",
+   "text": "You have waited long enough!",
+   "shots": [
+    [
+     6162.4,
+     3.2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FALSE MARIA",
+   "text": "Whose hands work the machines?",
+   "shots": [
+    [
+     6244,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Only Freder sees the truth. He shouts that this is not Maria. They attack him, and a worker dies protecting him. Then the crowd follows a machine, to smash the machines.",
+   "shots": [
+    6254,
+    [
+     6285.6,
+     4
+    ],
+    6318,
+    6388,
+    6356
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Men and women storm the gates. No one stays behind.",
+   "shots": [
+    6530,
+    6538
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And no one remembers the children.",
+   "shots": [
+    6580
+   ],
+   "overlay": "",
+   "pause": 1.1,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Only one man tries to stop them. Grot, the foreman. Because he knows what this machine holds back.",
+   "shots": [
+    6702,
+    6710
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The flood"
+  },
+  {
+   "who": "GROT",
+   "text": "If you smash this machine, your homes will be flooded!",
+   "shots": [
+    6731
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They smash it anyway. The great machine tears itself apart.",
+   "shots": [
+    6796,
+    6826
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And far below, the water starts to rise.",
+   "shots": [
+    6874,
+    6980
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But the real Maria has escaped. She reaches the workers' city. The streets are flooding. The children are alone.",
+   "shots": [
+    6854,
+    6928,
+    6966,
+    7018
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She climbs to the great gong, and rings it with everything she has. And from every door, they come running.",
+   "shots": [
+    7038,
+    7050,
+    7070,
+    [
+     7134,
+     6
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Here is the disturbing part. Those are real children, in real water. Five hundred of them, from the poorest parts of Berlin, for fourteen days. And the director kept that water cold.",
+   "shots": [
+    7158,
+    7168,
+    7230,
+    7242
+   ],
+   "overlay": "500 REAL CHILDREN",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder fights through the flood, and finds them. There is only one way out. Up. And they make it, just before the water takes everything.",
+   "shots": [
+    7222.5,
+    7264,
+    7304,
+    7408,
+    7420
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Above them, the lights of the city die. And the man who controls everything realizes there is one thing he can't control.",
+   "shots": [
+    7328,
+    7348,
+    7366
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "FREDERSEN",
+   "text": "Only one thing matters now. Where is my son?",
+   "shots": [
+    [
+     7477.5,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "THE SPY",
+   "text": "Tomorrow, thousands will be asking: where is my son?",
+   "shots": [
+    [
+     7488.8,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the ruined machine halls, the workers are dancing. They think they have won. Until Grot asks them one question.",
+   "shots": [
+    7593,
+    7612,
+    7648
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "The fire"
+  },
+  {
+   "who": "D",
+   "text": "Where are your children?",
+   "shots": [
+    7661
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The dancing stops. They think their children have drowned. And someone has to pay for it.",
+   "shots": [
+    7678,
+    7694
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They find the false Maria, still celebrating. They drag her to a pile of wrecked cars, tie her to a stake, and set it on fire.",
+   "shots": [
+    7752,
+    7828,
+    7918,
+    7950
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But she doesn't scream. She laughs.",
+   "shots": [
+    8184,
+    8191
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then the skin burns away. And they finally see what they have been following.",
+   "shots": [
+    8194,
+    8197
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "GROT",
+   "text": "That is the thing you have worshipped!",
+   "shots": [
+    [
+     8216,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But it isn't over. Rotwang has lost his mind. He looks at the real Maria, and sees Hel, the woman he lost. And he drags her to the roof of the cathedral.",
+   "shots": [
+    8054,
+    8111,
+    8240,
+    8402
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder goes after them. His father can only watch from below, on his knees.",
+   "shots": [
+    8370,
+    [
+     8353.4,
+     6
+    ],
+    8410
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They fight on the edge.",
+   "shots": [
+    8420
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And one of them falls.",
+   "shots": [
+    [
+     8431.5,
+     2.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It's Rotwang. Freder and Maria are alive. And his father's hair has turned white.",
+   "shots": [
+    8440,
+    8482,
+    8542
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "At the cathedral doors, the master and the foreman stand face to face. Neither one moves. So Maria turns to Freder.",
+   "shots": [
+    8512,
+    8528,
+    8556
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The ending"
+  },
+  {
+   "who": "MARIA",
+   "text": "Brain and hands want to come together, but they have not the heart. You must show them the way.",
+   "shots": [
+    8568,
+    8594
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Freder takes his father's hand. He takes the worker's hand. And he joins them together.",
+   "shots": [
+    8630,
+    8638,
+    8648
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When the film came back in 1984, a title card gave the story a year.",
+   "shots": [
+    1456,
+    1968
+   ],
+   "overlay": "",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "2026.",
+   "shots": [
+    7335
+   ],
+   "overlay": "2026",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 2026, more than 38,000 humanoid robots were shipped, in just nine months.",
+   "shots": [
+    5430,
+    5440
+   ],
+   "overlay": "38,000 IN 9 MONTHS",
+   "pause": 0.25,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "One company is already taking orders for robots with lifelike skin. And a human face.",
+   "shots": [
+    5452,
+    5456
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And now, we really are building machines with human faces. Machines that can tell us exactly what we want to hear.",
+   "shots": [
+    [
+     4883.4,
+     4.4
+    ],
+    5452,
+    6264
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So if one of them looked and sounded like someone you trust... would you notice?",
+   "shots": [
+    6242.5,
+    [
+     6172,
+     8
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.2,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Tell me in the comments. While we still know who is human.",
+   "shots": [
+    [
+     5495.2,
+     2.6
+    ],
+    5452
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}
