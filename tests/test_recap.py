@@ -60,3 +60,15 @@ def test_art_reads_both_kinds_of_answer():
     coded = SimpleNamespace(headers={"content-type": "application/json"},
                             json=lambda: {"result": {"image": base64.b64encode(b"jpg").decode()}})
     assert picture(raw) == picture(coded) == b"jpg"
+
+
+def test_art_words_leave_the_corner_free():
+    from PIL import Image
+
+    from pipeline.recap_art import SIZE, words
+
+    for rows in (["LAST MAN", "|ALIVE"], ["DEAD WIFE |RETURNS"]):
+        im = words(Image.new("RGB", SIZE, (90, 90, 90)), rows)
+        colours = {c for _, c in im.getcolors(1 << 24)}
+        assert (255, 255, 255) in colours and (255, 225, 0) in colours
+        assert im.crop((1130, 0, *SIZE)).getcolors() == [((SIZE[0] - 1130) * SIZE[1], (90, 90, 90))]
