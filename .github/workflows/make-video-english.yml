@@ -59,6 +59,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER || secrets.OPEN_ROUTER }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY || secrets.CEREBRAS }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}  # optional free key (console.groq.com); fast, used first
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}  # optional free key (tavily.com, no card); reliable web search
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # optional free key (aistudio.google.com); fast, used first
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}

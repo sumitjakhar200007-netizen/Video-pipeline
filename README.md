@@ -2,7 +2,7 @@
 
 Makes a long Hinglish YouTube video with AI stick figure visuals every day, using only free services. It can upload the finished video to YouTube as private ([setup](YOUTUBE_SETUP.md)); you check it and make it public.
 
-**Each run:** pick a topic → write the script in parts (free AI: OpenRouter free models, then Cloudflare Workers AI) → pick the best Short hook and title + thumbnail pair from the plan's options → fact-check it against free web search results (DuckDuckGo, Wikipedia backup) and rewrite until it passes, or stop → stick figure images (free AI image API) → Hinglish voiceover (Microsoft Edge voices, free) → edit with slow zoom and pan plus subtitles (ffmpeg) → thumbnail → a 40-second Short with its own script → a ready-to-post package (video, thumbnail, and title, description and tags with sources).
+**Each run:** pick a topic → write the script in parts (free AI: OpenRouter free models, then Cloudflare Workers AI) → pick the best Short hook and title + thumbnail pair from the plan's options → fact-check it against free web search results (Tavily with a free key, else keyless search engines; plus Wikipedia, news and PubMed) and rewrite until it passes, or stop → stick figure images (free AI image API) → Hinglish voiceover (Microsoft Edge voices, free) → edit with slow zoom and pan plus subtitles (ffmpeg) → thumbnail → a 40-second Short with its own script → a ready-to-post package (video, thumbnail, and title, description and tags with sources).
 
 It runs on **GitHub Actions** every day at 6:00 PM IST. Nothing has to run on your phone or computer.
 
@@ -52,7 +52,7 @@ Adapted from a hook script builder prompt by Razvan Paraschiv (cut from 60 to 40
 | `CHANNEL_NAME` | Myth Ya Sach | Name the script uses |
 | `TARGET_MINUTES` | 9 | Video length |
 | `TTS_VOICE` | hi-IN-MadhurNeural | Voice (`hi-IN-SwaraNeural` is female) |
-| `LLM_PROVIDERS` | gemini,groq,openrouter,cerebras,cloudflare | Order of AI services to try (only those with a key are used; gemini, groq and cerebras are optional). A model that takes over `LLM_SLOW_SECONDS` (180) to answer is tried after the others for the rest of the run |
+| `LLM_PROVIDERS` | gemini,groq,cerebras,cloudflare,openrouter | Order of AI services to try (only those with a key are used; gemini, groq and cerebras are optional). A model that takes over `LLM_SLOW_SECONDS` (180) to answer is tried after the others for the rest of the run, and one that needs over `LLM_REQUEST_SECONDS` (300) is dropped for the run |
 | `CF_TEXT_NEURON_BUDGET` | 6500 | Cloudflare neurons a run may spend on text (rest of the free 10,000 is kept for images) |
 | `WHATIF_CHANNEL_NAME` | Kya Hota Agar | Channel name used in the "what if" series scripts |
 | `IMAGE_PROVIDERS` | cloudflare,pollinations | Order of image services to try (Cloudflare is skipped when its secrets are not set; free Pollinations without a key is limited to 1 image per 45 s) |

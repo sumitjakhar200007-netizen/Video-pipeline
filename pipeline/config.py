@@ -118,6 +118,8 @@ MAX_FALLBACK_IMAGE_SHARE = float(env("MAX_FALLBACK_IMAGE_SHARE", "0.15"))
 # Fact check
 FACTCHECK_REQUIRE_GROUNDING = env_bool("FACTCHECK_REQUIRE_GROUNDING", True)
 FACTCHECK_MAX_REWRITES = int(env("FACTCHECK_MAX_REWRITES", "4"))
+# Open the source pages and check what each number in the script measures there (numcheck.py).
+FACTCHECK_OPEN_SOURCES = env_bool("FACTCHECK_OPEN_SOURCES", True)
 
 # Run controls
 DRY_RUN = env_bool("DRY_RUN", False)

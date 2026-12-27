@@ -18,6 +18,10 @@ Each beat has `kind` (`hook` first, then `claim`, one or more `check`, one `verd
 (the same words in Roman letters for the captions) and `card` (a few words for the card). Add `"show": "chart"` to a
 check beat to show the chart instead of a card.
 
+How the lines should sound (Sj, 23 Dec 2026: no bland scripts): the hook is under 12 words and leaves a question open,
+never the verdict. Most sentences are 4 to 10 words, none over 14. Put the number first, then a short reaction
+("71 trades. Jeete sirf 35.2 percent."). Tease the claim, never the viewer or the creator.
+
 Rules the checker enforces: education only, no buy or sell calls, no tips, no "link in bio", no "comment karo",
 no Telegram or WhatsApp groups, no "guaranteed" or "pakka profit". Keep the creator of the original reel unnamed.
 

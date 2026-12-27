@@ -216,6 +216,10 @@ def run() -> int:
                     record_failure(topic)
                 raise
         report.update(topic=script["topic"], title=script["title"], verdict=script["verdict"], factcheck=fact)
+        from . import style
+
+        report["style"] = style.measure(script)  # to compare runs: sentence length and flat lines left
+        log.info("Script style: %s", report["style"])
         (out / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
 
         scenes = script["scenes"]

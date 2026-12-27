@@ -1,4 +1,4 @@
-"""Automatic fact check. Evidence comes from a free web search (DuckDuckGo, Wikipedia as backup); the AI judges
+"""Automatic fact check. Evidence comes from free web search (Tavily with a free key, else keyless engines), Wikipedia, news and PubMed; the AI judges
 the script against it in small parts. Rejects the video when claims cannot be backed."""
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from . import config
 from .aiutil import AIError, extract_json  # base error: also covers LLMError and JSON parse errors
 from .lint import VERDICT_ZONE, fix_overlays, lint_script
 from .llm import generate
+from .numcheck import check_numbers
 from .script import _scene_index, revise_script
 
 log = logging.getLogger(__name__)
@@ -64,6 +65,7 @@ class NotEnoughResearch(ContentRejected):
 
 
 def _ddg(query: str) -> list[dict]:
+    """One keyless web search (the ddgs package asks several search engines). Empty when every engine refused."""
     try:
         from ddgs import DDGS
 
@@ -71,8 +73,57 @@ def _ddg(query: str) -> list[dict]:
     except Exception as exc:  # noqa: BLE001 - search backends fail in many ways
         log.warning("Web search failed for %r: %s", query[:60], str(exc)[:150])
         return []
-    return [{"title": r.get("title", ""), "url": r.get("href", ""), "snippet": r.get("body", "")}
-            for r in rows or [] if r.get("href")]
+    # Brave sometimes hides the real address behind its own "/go/v1/..." link. Such a page can't be opened or named as
+    # a source, so it does not count as a result (the search is then asked again).
+    found = [{"title": r.get("title", ""), "url": r["href"], "snippet": r.get("body", "")}
+             for r in rows or [] if str(r.get("href") or "").startswith(("http://", "https://"))]
+    if rows and not found:
+        log.warning("Web search for %r gave %d results without a real link", query[:60], len(rows))
+    return found
+
+
+TAVILY_API = "https://api.tavily.com/search"
+_tavily_off = False  # set for the rest of the run once the key is refused or its free credits are used up
+
+
+def _tavily(query: str) -> list[dict]:
+    """Web search through Tavily's free plan (1,000 searches a month, no card). Skipped without TAVILY_API_KEY."""
+    global _tavily_off
+    key = config.env("TAVILY_API_KEY")
+    if not key or _tavily_off:
+        return []
+    try:
+        r = requests.post(TAVILY_API, timeout=30, headers={"Authorization": f"Bearer {key}"},
+                          json={"query": query[:380], "max_results": 4, "search_depth": "basic"})
+        if r.status_code in (401, 403, 432, 433):  # bad key, or the plan's limit is reached
+            _tavily_off = True
+        r.raise_for_status()
+        rows = r.json().get("results") or []
+        return [{"title": str(x.get("title") or ""), "url": x["url"], "snippet": str(x.get("content") or "")}
+                for x in rows if x.get("url")]
+    except (requests.RequestException, ValueError, AttributeError, TypeError) as exc:
+        log.warning("Tavily search failed for %r: %s", query[:60], str(exc)[:150])
+        return []
+
+
+# On GitHub's shared machines only one keyless engine (Brave) answers, and it refuses many requests (HTTP 429). On
+# 25 Dec 2026 it refused 11 of 18 searches and the run had nothing to write from, so an empty search is asked again.
+SEARCH_RETRY_WAITS = (15, 30)
+SEARCH_WAIT_BUDGET = 600  # seconds of waiting for a whole run, so a dead search cannot use up the job's time
+_search_waited = 0
+
+
+def _web(query: str) -> list[dict]:
+    """Tavily when its key is set, else the keyless search with a few spaced retries."""
+    global _search_waited
+    rows = _tavily(query) or _ddg(query)
+    for wait in SEARCH_RETRY_WAITS:
+        if rows or _search_waited + wait > SEARCH_WAIT_BUDGET:
+            break
+        _search_waited += wait
+        time.sleep(wait)
+        rows = _ddg(query)
+    return rows
 
 
 WIKI_API = "https://en.wikipedia.org/w/api.php"
@@ -172,7 +223,7 @@ def _search(query: str) -> list[dict]:
     same evidence (and do not spend another minute re-searching)."""
     key = query.strip().lower()
     if key not in _search_cache:
-        _search_cache[key] = _ddg(query) + _wiki(query) + _news(query)
+        _search_cache[key] = _web(query) + _wiki(query) + _news(query)
         time.sleep(2.0)
     return [dict(r) for r in _search_cache[key]]
 
@@ -212,7 +263,7 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
     health_queries also search PubMed (study abstracts) for health and remedy claims."""
     notes: list[dict] = []
     seen: set[str] = set()
-    dropped = 0
+    dropped = {"off-topic": 0, "headline": 0, "too short": 0}
     jobs = [(q, _health_search) for q in (health_queries or [])] + [(q, _search) for q in queries]
     for q, find in jobs:
         if not str(q).strip():
@@ -222,16 +273,17 @@ def research(queries: list[str], max_items: int = 20, health_queries: list[str] 
                 continue
             seen.add(row["url"])
             if not is_relevant(row, str(q)):
-                dropped += 1
+                dropped["off-topic"] += 1
                 continue
             if row.get("headline") or len(row["snippet"].split()) < 25:
-                dropped += 1  # a headline or a one-liner is not a fact the writer can explain
+                # a headline or a one-liner is not a fact the writer can explain
+                dropped["headline" if row.get("headline") else "too short"] += 1
                 continue
             notes.append({"title": row["title"], "url": row["url"], "snippet": row["snippet"][:600]})
         if len(notes) >= max_items:
             break
-    log.info("Research before writing: %d notes from %d queries (%d off-topic results dropped): %s",
-             len(notes), len(jobs), dropped, " | ".join(n["title"][:50] for n in notes))
+    log.info("Research before writing: %d notes from %d queries (dropped: %s): %s",
+             len(notes), len(jobs), ", ".join(f"{n} {why}" for why, n in dropped.items()), " | ".join(n["title"][:50] for n in notes))
     return notes[:max_items]
 
 
@@ -266,11 +318,24 @@ MAX_DROPPED_SCENES = 3   # the last resort cuts at most this many scenes (and at
 KEEP_OPENING_SCENES = 3  # the hook is never cut
 
 
+# The what-if checker sees which world each scene is in. On 26 Dec a video passed that told the imagined change as fact
+# in its opening, and real results of the reforms inside the timeline where the reforms never happened.
+WORLDS = {"real": " (REAL HISTORY)", "imagined": " (CHANGED TIMELINE)", "finale": " (CHANGED TIMELINE, THEN VERDICT)"}
+WORLD_RULE = ("\nThe label after each scene number says which world it is in. Fail a REAL HISTORY scene that tells the "
+              "imagined change as something that happened. Fail a CHANGED TIMELINE scene that tells a real event or a "
+              "real result of the event that did not happen in this timeline, that describes India just as it really "
+              "is, or that has no framing words (shayad, ho sakta tha, is timeline mein). In the last part the verdict "
+              "may give real history as its reason.")
+
+
 def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
+    from .script import scene_world
+
     rows = []
     for i in range(start, end):
         sc = script["scenes"][i]
-        row = f"[{i}] SPOKEN: {sc['narration_tts']}\n    SUBTITLE: {sc['subtitle']}"
+        world = WORLDS.get(scene_world(script, i), "")
+        row = f"[{i}]{world} SPOKEN: {sc['narration_tts']}\n    SUBTITLE: {sc['subtitle']}"
         if sc.get("on_screen_text"):
             row += f"\n    ON-SCREEN TEXT: {sc['on_screen_text']}"
         rows.append(row)
@@ -292,6 +357,7 @@ def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
         + ("\n\nREST OF THE VIDEO (only to spot contradictions and repeats; do not report problems in these "
            "scenes):\n" + rest if rest else "")
         + "\n\nEVIDENCE (search results):\n" + ev
+        + (WORLD_RULE if any(scene_world(script, i) for i in range(start, end)) else "")
         + "\n\nCheck everything factual in these scenes"
         + (", the title, the thumbnail text and the description" if first else "")
         + ". Skip story moments and the claim being tested; check only real-world facts stated as true. "
@@ -309,7 +375,7 @@ def _prompt(script: dict, evidence: list[dict], start: int, end: int) -> str:
 JSON_RETRIES = 3  # a model sometimes replies with broken JSON (e.g. an unescaped quote); ask again
 
 
-def _ask_checker(prompt: str):
+def _ask_checker(prompt: str, system: str | None = None):
     """One fact-check request. Retries when the reply is not valid JSON instead of failing the whole run."""
     last = ""
     for attempt in range(JSON_RETRIES):
@@ -317,7 +383,7 @@ def _ask_checker(prompt: str):
             prompt + "\n\nYour previous reply was not valid JSON. Reply again with ONE valid JSON object only: "
             "escape any double quotes inside strings, no text outside the JSON.")
         try:
-            res = generate(ask, system=checker_system(), json_mode=True,
+            res = generate(ask, system=system or checker_system(), json_mode=True,
                            temperature=0.1 + 0.2 * attempt, max_tokens=2000)
         except AIError as exc:
             raise FactCheckFailed(f"Fact check unavailable: {exc}") from exc
@@ -362,6 +428,13 @@ def _check(script: dict, starts: set[int] | None = None) -> tuple[dict, list[dic
     return combined, sources[:8], grounded
 
 
+def _number_problems(script: dict, judged: dict) -> list[dict]:
+    """Numbers the source pages don't back up. The searches are cached, so this sees the checker's evidence."""
+    if not config.FACTCHECK_OPEN_SOURCES:
+        return []
+    return check_numbers(script, lambda: gather_evidence(script), _ask_checker, judged)
+
+
 def _parts_to_recheck(problems: list[dict], failed_parts: list[int], total: int) -> set[int] | None:
     """Which parts to check again after a rewrite. None means all of them."""
     if not problems:
@@ -388,6 +461,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
     all_sources: list[dict] = []
     grounded_any = False
     starts: set[int] | None = None
+    judged_numbers: dict = {}  # results of the number check, so each line is only asked about once
     unfixed: dict[tuple[int, str], str] = {}  # (scene, subtitle) -> issue, for every scene a check ever flagged
     last_chance_used = False
     out_of_time = False
@@ -420,6 +494,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
                 problems.append({"scene": i, "issue": "[still not fixed] " + issue})
         # Rule-based checks run on the whole script every round and can't be talked out of a failure.
         problems += lint_script(script)
+        problems += _number_problems(script, judged_numbers)
         passed = verdict.get("pass") is True and not problems
         history.append({"round": round_no, "passed": passed, "problems": problems,
                         "parts_checked": "all" if starts is None else sorted(starts)})
@@ -476,6 +551,7 @@ def fact_check_loop(script: dict) -> tuple[dict, dict]:
         raw = verdict.get("problems") or []
         problems = [p if isinstance(p, dict) else {"issue": str(p)} for p in (raw if isinstance(raw, list) else [raw])]
         problems += lint_script(script)
+        problems += _number_problems(script, judged_numbers)
         passed = verdict.get("pass") is True and not problems
         history.append({"round": len(history), "passed": passed, "problems": problems, "parts_checked": "all",
                         "dropped_scenes": gone})

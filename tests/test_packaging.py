@@ -202,7 +202,7 @@ def test_hook_lines_must_be_text():
 
 
 def test_a_verdict_plus_fact_hook_beats_a_fact_free_teaser():
-    """The myth outline asks for "the verdict plus the most surprising fact"; the scorer must not undo that."""
+    """A hook that gives the verdict with a real fact still beats a pile of questions with no fact in it."""
     myth = ctx(verdict="MYTH")
     good = "MYTH! Purifier khidki khuli ho toh hawa saaf hi nahi karta."
     teaser = "Kya purifier sach mein kaam karta hai? Kyun koi nahi batata? Kaise?"

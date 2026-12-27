@@ -40,28 +40,28 @@ log = logging.getLogger(__name__)
 # a screen recording, and must not invent a person's numbers). Examples are shapes with <placeholders>, never facts.
 HOOK_FORMULAS = [
     {"id": "statistic", "shape": "a surprising number from the research notes, said flat, then what it means",
-     "hi": "<number from the notes> mein se sirf <number> pe yeh kaam karta hai.",
+     "hi": "<number from the notes>. Itna hi asar hai <claim> ka.",
      "en": "<number from the notes> hours without sleep and your brain starts to <effect>."},
     {"id": "contrarian", "shape": "the advice everyone repeats, then the turn against it",
-     "hi": "Sab kehte hain <claim>. Research bilkul ulta bolti hai.",
+     "hi": "<claim>? Achha. Phir <contradicting fact> kaise?",
      "en": "Everyone says you'd <expected result>. You wouldn't."},
     {"id": "mistake", "shape": "the mistake the viewer is probably making right now",
-     "hi": "Tum bhi <common habit> karte ho? Wahi asli galti hai.",
+     "hi": "Tum bhi <common habit> karte ho? <what the notes say it really does>.",
      "en": "You think <common belief>. That's exactly what kills you first."},
     {"id": "warning", "shape": "a real cost the viewer is about to pay",
-     "hi": "<thing> try karne se pehle yeh ek baat sun lo.",
+     "hi": "<thing> pe paisa laga rahe ho? <real cost or risk>.",
      "en": "Don't <tempting action> until you hear what happens on day <number>."},
     {"id": "question", "shape": "the exact question the viewer would type into YouTube search",
-     "hi": "Kya sach mein <claim>? Research ka jawab ulta hai.",
+     "hi": "Kya sach mein <claim>? <fact that makes it doubtful>.",
      "en": "What if you <scenario>? Your body has a problem with that."},
     {"id": "impossible", "shape": "a true fact that sounds impossible, said plainly",
      "hi": "<everyday thing> se <surprising true effect>, aur research yahi kehti hai.",
      "en": "You could <surprising true thing> without <what everyone assumes you need>."},
     {"id": "nobody", "shape": "the detail almost nobody knows",
-     "hi": "<topic> ke baare mein yeh baat koi nahi batata.",
+     "hi": "<topic> bechne wale <specific fact> kabhi nahi batate.",
      "en": "Almost nobody knows what <topic> does to your <body part or life>."},
     {"id": "origin", "shape": "where the claim or the moment really came from",
-     "hi": "Yeh <claim> shuru kahan se hua? Ek <surprising source> se.",
+     "hi": "<claim>? Yeh line <surprising source> se uthi hai.",
      "en": "This whole idea started with <surprising real source>."},
     {"id": "time_jump", "shape": "two moments in time, one jump between them",
      "hi": "Pehle din sab theek. <number> din baad <consequence>.",
@@ -74,7 +74,8 @@ def formulas_prompt() -> str:
     key = "en" if config.lang() == "en" else "hi"
     rows = "\n".join(f'- {f["id"]}: {f["shape"]}. Shape only: "{f[key]}"' for f in HOOK_FORMULAS)
     return ("\nHOOK FORMULAS (for short_hook_options; the <...> parts are placeholders to fill with this topic's "
-            "real facts, never text to copy, and any number must come from the RESEARCH NOTES):\n" + rows + "\n"
+            "real facts, never text to copy, any number must come from the RESEARCH NOTES, and no hook may state the "
+            "opposite of your verdict as true):\n" + rows + "\n"
             "Every short_hook, title and thumbnail option is scored with fixed rules (names the topic, specific, "
             "leaves a question open, 6 to 12 words for a hook, no greeting, no vague hype words, thumbnail words the "
             "title does not already use) and the best one is used, so make every option a real contender.\n")
@@ -101,7 +102,7 @@ VAGUE = set(("amazing incredible insane crazy huge massive ultimate best powerfu
              "mindblowing shocking epic perfect everything kamaal zabardast khatarnak gazab jabardast hairan "
              "chaunka chaunkane hosh").split())
 VAGUE_PHRASES = re.compile(r"\b(you won'?t believe|mind[- ]?blowing|game[- ]?changer|truth revealed|ye cheez|"
-                           r"yeh cheez|is cheez|kuch aisa|hosh ud|dimaag hil)\b", re.I)
+                           r"yeh cheez|is cheez|kuch aisa|hosh ud|dimaag hil|koi nahi batata|ek baat sun lo)\b", re.I)
 GREETING = re.compile(r"\b(namaste|namaskar|hello|hi dosto|dosto|doston|welcome|aaj hum|aaj ki video|is video "
                       r"(mein|me)|in this video|today we|subscribe\w*|(this|our|my|mere|hamare|humare) channel)\b",
                       re.I)
@@ -397,8 +398,10 @@ def score_hook(line: str, ctx: Context) -> dict:
     vague = sum(1 for w in words if w in VAGUE) + len(VAGUE_PHRASES.findall(text))
     filler = sum(1 for w in words if w in FILLER)
     host = 1 if ctx.names_host(text) else 0  # new viewers don't know the host's name
-    # A myth/what-if hook may say the video's own verdict: the Short plays after the click, and "MYTH! <fact>" makes
-    # the viewer want the why. This is what the outline prompt asks for, so it must not lose to a fact-free teaser.
+    # The Short holds its answer back to the last beats, so a hook that says the verdict gives away the reason to stay.
+    # It stays allowed and still beats a teaser with no fact, but loses to a line that gives a fact and holds the
+    # answer. The English series keeps its own scoring.
+    english = "IMPOSSIBLE" in ctx.verdicts
     verdict_said = 1 if (ctx.own_verdict(text) or (ctx.verdict == "SHAYAD" and " SHAYAD " in ctx._answer_words(text))
                          ) else 0
     nums = len(numbers(text))
@@ -410,11 +413,11 @@ def score_hook(line: str, ctx: Context) -> dict:
         # Named things beyond the topic ("khidki", "band kamra") and numbers are what make a line concrete; a line
         # with neither is a tease that fits any video.
         "SPECIFICITY": _clamp(30 + 22 * min(nums, 2) + min(30, 10 * len(beyond))
-                              + 12 * verdict_said - 16 * (vague + host) - 5 * filler),
+                              + (12 * verdict_said if english else 0) - 16 * (vague + host) - 5 * filler),
         "ON_TOPIC": 100 if ctx.names_subject(text) else 25,
         # Two open words are enough; piling up "kya? kyun? kaise?" is a tease, not more curiosity.
         "CURIOSITY": _clamp(24 + 22 * min(2, len({m.lower() for m in CURIOSITY.findall(text)}))
-                            + (18 if text.endswith("?") else 0) + 40 * verdict_said
+                            + (18 if text.endswith("?") or (questions and not english) else 0) + (40 if english else 12) * verdict_said
                             - 15 * max(0, questions - 1)  # stacked questions tease instead of telling
                             - (18 if CLOSES.search(text) else 0)),
         # Viewers swipe within about two seconds: 6 to 12 words is what can be said in that time.
