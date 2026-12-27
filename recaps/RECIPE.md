@@ -5,8 +5,8 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
 ## The format
 
 - A sci-fi film (or close to it) whose copyright has expired in the US **and** India. Next film: `films.json`.
-- 8 to 10 minutes, English. Story starts **before 0:10**: two lines of hook tied to something true about today, then
-  the story. Facts about today go at the end.
+- 8 to 10 minutes, English. Story starts **before 0:10**: two lines of hook, the film's premise tied to something
+  true about today, then the story. Facts about today go at the end.
 - Only real pictures from the film, 5 a second. Nothing generated. The picture always shows what is being said.
 - Suspense, not a plain summary: short sentences, reveals held back, pauses after them. About 1,400 words.
 - The film's own key dialogue, word for word, each character with their own voice.
@@ -16,11 +16,13 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
 
 ## What the channel's own numbers say (July 2025 to December 2026)
 
-- Viewers of the longer recaps leave after 1:20 to 3:30 on average, and the best one kept 27%. So the first three minutes
-  matter most: put the film's strangest event before 1:30, skip backstory, and cut anything that does not move the
-  story. End each chapter on an open question, and never answer the title's question early.
+- People leave in the first minute. On both retention graphs we have, only 30 to 37% are left at 0:30 and 24 to 33%
+  at 0:55; after that the line is flat or rises to the end. So the story holds, the opening loses them: show what the
+  title promises at once, no setup and no introducing the cast, and bring the first big event into the first minute.
+- Some viewers jump to the ending. Raise the ending's question in the first seconds and answer it only at the end.
 - The best video had a title that says the premise in plain words: "Scientists Revive a 40,000-Year-Old Neanderthal".
   Do the same: who, what impossible thing, then the film's name and "Movie Recap" at the end. No riddles, no hashtags.
+  "Ending Explained" at the end of the title is worth testing on some of them.
 - The hook shows that same premise, so the viewer gets what the title promised within 10 seconds.
 - No Shorts: 31 of them brought 1 subscriber and under 10 hours.
 - The best video needed eight months to take off. Do not change the format because of one slow week.
