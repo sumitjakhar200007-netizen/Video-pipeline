@@ -1,20 +1,144 @@
 {
- "about": "Films for AI.recapclips, next first. us and india say why the film's copyright has expired there. youtube is the 12-month Google Trends average on YouTube search, on one scale (metropolis 1927 = 57), checked 27 Dec 2026.",
+ "about": "Films for AI.recapclips, next first. us and india say why the film's copyright has expired there. youtube is the 12-month Google Trends average on YouTube search, on one scale (metropolis 1927 = 57), checked 27 Dec 2026. Order: the channel's best theme first (someone revived or thrown into another time), then search interest.",
  "films": [
-  {"id": "metropolis-1927", "status": "uploaded 27 Dec 2026"},
-  {"id": "last-man-on-earth-1964", "title": "The Last Man on Earth (1964)", "status": "next", "us": "not renewed", "india": "60 years ended with 2024", "youtube": 0.3,
+  {
+   "id": "metropolis-1927",
+   "status": "uploaded 27 Dec 2026"
+  },
+  {
+   "id": "last-man-on-earth-1964",
+   "title": "The Last Man on Earth (1964)",
+   "status": "next",
+   "us": "not renewed",
+   "india": "60 years ended with 2024",
+   "youtube": 0.3,
    "source": "https://archive.org/download/TheLastManOnEarthHD/The%20Last%20Man%20on%20Earth%20HD.mp4",
-   "look": {"size": [1280, 720], "crop": [0, 90, 1280, 630], "speed": 1.0}},
-  {"id": "brain-that-wouldnt-die-1962", "title": "The Brain That Wouldn't Die (1962)", "status": "waiting", "us": "no copyright notice", "india": "60 years ended with 2022", "youtube": 0.4, "source": "archive.org TheBrainThatWouldntDie_165 (480p)"},
-  {"id": "frankenstein-1931", "title": "Frankenstein (1931)", "status": "not before 1 January 2027", "us": "expires at the end of 2026", "india": "60 years ended with 1991", "source": "find one; the studio may still file claims"},
-  {"id": "dr-jekyll-and-mr-hyde-1931", "title": "Dr. Jekyll and Mr. Hyde (1931)", "status": "not before 1 January 2027", "us": "expires at the end of 2026", "india": "60 years ended with 1991", "source": "find one"},
-  {"id": "teenagers-from-outer-space-1959", "title": "Teenagers from Outer Space (1959)", "status": "waiting", "us": "not renewed", "india": "60 years ended with 2019", "youtube": 0.3, "source": "archive.org TeenagersFromOuterSpace1959 (480p)"},
-  {"id": "nosferatu-1922", "title": "Nosferatu (1922)", "status": "waiting (horror, not sci-fi)", "us": "older than 95 years", "india": "60 years ended with 1982", "youtube": 37.9, "source": "avoid the modern restorations"},
-  {"id": "the-lost-world-1925", "title": "The Lost World (1925)", "status": "waiting", "us": "older than 95 years", "india": "60 years ended with 1985", "youtube": 1.9, "source": "avoid the modern restorations"},
-  {"id": "carnival-of-souls-1962", "title": "Carnival of Souls (1962)", "status": "waiting (horror)", "us": "no copyright notice", "india": "60 years ended with 2022", "youtube": 0.3, "source": "archive.org CarnivalofSouls (480p)"}
+   "look": {
+    "size": [
+     1280,
+     720
+    ],
+    "crop": [
+     0,
+     90,
+     1280,
+     630
+    ],
+    "speed": 1.0
+   }
+  },
+  {
+   "id": "just-imagine-1930",
+   "title": "Just Imagine (1930)",
+   "status": "waiting",
+   "premise": "a man killed by lightning in 1930 is brought back to life in 1980",
+   "us": "older than 95 years",
+   "india": "60 years ended with 1990",
+   "youtube": 0.0,
+   "source": "https://archive.org/download/just-imagine_1930/JUST%20IMAGINE%20-%20%281930%29.mp4 (720p, with a .srt transcript; a comedy with songs, so leave the songs out)",
+   "look": {
+    "size": [
+     1280,
+     720
+    ],
+    "crop": [
+     160,
+     0,
+     1120,
+     720
+    ],
+    "speed": 1.0
+   }
+  },
+  {
+   "id": "frankenstein-1931",
+   "title": "Frankenstein (1931)",
+   "status": "not before 1 January 2027",
+   "us": "expires at the end of 2026",
+   "india": "60 years ended with 1991",
+   "source": "find one; the studio may still file claims",
+   "youtube": 39.6,
+   "premise": "a dead man is brought to life"
+  },
+  {
+   "id": "a-connecticut-yankee-1931",
+   "title": "A Connecticut Yankee (1931)",
+   "status": "not before 1 January 2027",
+   "premise": "a man of 1931 wakes up at King Arthur's court",
+   "us": "expires at the end of 2026",
+   "india": "60 years ended with 1991",
+   "youtube": 0.0,
+   "source": "archive.org connecticutyankee1931originaltheatricalprintrecreation (960x720)"
+  },
+  {
+   "id": "eegah-1962",
+   "title": "Eegah (1962)",
+   "status": "waiting",
+   "premise": "a caveman is found alive in the modern desert",
+   "us": "not renewed (Wikimedia Commons)",
+   "india": "60 years ended with 2022",
+   "youtube": 6.4,
+   "source": "archive.org Eegah.1962 (480p, colour; black edge on the right); Wikimedia Commons has a 1080p copy"
+  },
+  {
+   "id": "brain-that-wouldnt-die-1962",
+   "title": "The Brain That Wouldn't Die (1962)",
+   "status": "waiting",
+   "us": "no copyright notice",
+   "india": "60 years ended with 2022",
+   "youtube": 0.4,
+   "source": "archive.org TheBrainThatWouldntDie_165 (480p)"
+  },
+  {
+   "id": "nosferatu-1922",
+   "title": "Nosferatu (1922)",
+   "status": "waiting (horror, not sci-fi)",
+   "us": "older than 95 years",
+   "india": "60 years ended with 1982",
+   "youtube": 37.9,
+   "source": "avoid the modern restorations"
+  },
+  {
+   "id": "the-lost-world-1925",
+   "title": "The Lost World (1925)",
+   "status": "waiting",
+   "us": "older than 95 years",
+   "india": "60 years ended with 1985",
+   "youtube": 1.9,
+   "source": "avoid the modern restorations"
+  },
+  {
+   "id": "dr-jekyll-and-mr-hyde-1931",
+   "title": "Dr. Jekyll and Mr. Hyde (1931)",
+   "status": "not before 1 January 2027",
+   "us": "expires at the end of 2026",
+   "india": "60 years ended with 1991",
+   "source": "find one",
+   "youtube": 0.3
+  },
+  {
+   "id": "teenagers-from-outer-space-1959",
+   "title": "Teenagers from Outer Space (1959)",
+   "status": "waiting",
+   "us": "not renewed",
+   "india": "60 years ended with 2019",
+   "youtube": 0.3,
+   "source": "archive.org TeenagersFromOuterSpace1959 (480p)"
+  },
+  {
+   "id": "carnival-of-souls-1962",
+   "title": "Carnival of Souls (1962)",
+   "status": "waiting (horror)",
+   "us": "no copyright notice",
+   "india": "60 years ended with 2022",
+   "youtube": 0.3,
+   "source": "archive.org CarnivalofSouls (480p)"
+  }
  ],
  "not_usable": {
   "Plan 9 from Outer Space (1959)": "a renewal is claimed and the rights are disputed",
-  "Night of the Living Dead (1968)": "free in the US, protected in India until the end of 2028"
+  "Night of the Living Dead (1968)": "free in the US, protected in India until the end of 2028",
+  "Beyond the Time Barrier (1960)": "good premise, but no source found that says its copyright expired",
+  "Indestructible Man (1956)": "good premise, but Wikipedia's list has no reason for its expiry; confirm first"
  }
 }
