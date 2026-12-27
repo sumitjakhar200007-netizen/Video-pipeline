@@ -35,6 +35,7 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
    `N` is the narrator and `D` the narrator's darker voice, for reveals. A shot is a start time, or
    `[start, seconds]` when a cut or a title card follows. Take `voices`, `tempo`, `music` and `watermark` from
    Metropolis; give new characters their own Edge voices, never the narrator's. `look` is in `films.json`.
+   A film with dark night scenes needs `"lift": 58` in `look`: it brightens only the dark shots.
 3. `shots`, and look at every page: no title cards, no pictures that miss the words.
 4. Commit and push on a `claude/` branch. The "Make recap voice" run records the lines; download its artifacts.
    `length` must say ok twice. Cut or tighten lines if it does not.

@@ -37,3 +37,14 @@ class Recap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_lift_brightens_only_dark_shots():
+    from PIL import Image
+
+    from pipeline.recap_video import lift
+
+    dark, bright = Image.new("RGB", (64, 36), (20, 20, 20)), Image.new("RGB", (64, 36), (90, 90, 90))
+    assert lift([dark], 58)[0].getpixel((9, 9))[0] > 40
+    assert lift([bright], 58)[0].getpixel((9, 9)) == (90, 90, 90)
+    assert lift([dark], 0)[0].getpixel((9, 9)) == (20, 20, 20)
