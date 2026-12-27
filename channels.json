@@ -1,0 +1,17 @@
+{
+  "privacy": "private",
+  "channels": [
+    {
+      "name": "Kya Sach Me?",
+      "id": "UCMa5H_fFiU4Xz9jUcydYoXA",
+      "sources": ["myth", "whatif"],
+      "videos": ["long", "short"]
+    },
+    {
+      "name": "",
+      "id": "",
+      "sources": [],
+      "videos": ["short"]
+    }
+  ]
+}

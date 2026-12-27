@@ -9,6 +9,10 @@ from pipeline import config, publish
 from pipeline import youtube_upload as U
 
 
+KSM = {"name": "Kya Sach Me?", "id": "UCMa5H_fFiU4Xz9jUcydYoXA", "sources": ["myth", "whatif"],
+       "videos": ["long", "short"], "number": 1}
+
+
 class Resp:
     def __init__(self, status, body=None, headers=None):
         self.status_code, self._body, self.headers = status, body or {}, headers or {}
@@ -22,7 +26,7 @@ class FakeYouTube:
     """Acts as the requests session. `faults` maps the n-th PUT to 'drop' (nothing arrives), 'lost' (it arrives but
     the reply is lost), 'half' (half the chunk is stored) or a status code."""
 
-    def __init__(self, faults=None, channel=U.KYA_SACH_ME, titles=(), privacy=None, thumb=200):
+    def __init__(self, faults=None, channel=KSM["id"], titles=(), privacy=None, thumb=200):
         self.faults, self.channel, self.titles = faults or {}, channel, list(titles)
         self.privacy, self.thumb = privacy, thumb
         self.headers, self.sessions, self.videos, self.puts, self.thumbs = {}, [], [], 0, []
@@ -89,14 +93,8 @@ def package(tmp_path, monkeypatch):
     return tmp_path
 
 
-def client(fake):
-    c = U.Client("t")
-    c.s = fake
-    return c
-
-
 def go(fake, folder, privacy="private"):
-    return U.upload_package(client(fake), folder, privacy, U.KYA_SACH_ME, sleep=lambda s: None)
+    return U.upload_package(client(fake), folder, privacy, KSM, sleep=lambda s: None)
 
 
 def test_uploads_both_as_private_with_same_fields_as_the_text_file(package):
@@ -164,9 +162,6 @@ def test_bad_packages_are_refused_before_any_upload(package):
     fake = FakeYouTube()
     with pytest.raises(U.UploadError, match="short.mp4"):
         go(fake, package)
-    (package / "upload.json").unlink()
-    with pytest.raises(U.UploadError, match="No upload.json"):
-        go(fake, package)
     assert fake.sessions == []
 
 
@@ -179,38 +174,118 @@ def test_warnings_reach_the_review_note(package):
     assert "Only you can see these" not in U.review_text(done, "public")
 
 
-def run_main(monkeypatch, package, fake, scopes, privacy=""):
-    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
-        monkeypatch.setenv(k, "x")
-    monkeypatch.setenv("UPLOAD_PRIVACY", privacy)
-    monkeypatch.delenv("YT_CHANNEL_ID", raising=False)
-    monkeypatch.setattr(U, "get_token", lambda *a: ("t", scopes))
-    monkeypatch.setattr(U, "Client", lambda t: client_of(fake))
-    return U.main([str(package)])
+FULL = {"https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"}
+SECOND = {"name": "Second", "id": "UC" + "b" * 22, "sources": ["verdict-hi"], "videos": ["short"]}
 
 
-def client_of(fake, real=U.Client):
+@pytest.fixture
+def main(package, monkeypatch, tmp_path_factory):
+    """Runs the whole program with fake sign-ins: token t1 opens fakes[1], t2 opens fakes[2]."""
+    def run(fakes, channels=(KSM, SECOND), privacy="private", scopes=FULL, event="workflow_run", tokens=(1, 2)):
+        path = tmp_path_factory.mktemp("cfg") / "channels.json"
+        path.write_text(json.dumps({"privacy": privacy, "channels": list(channels)}))
+        monkeypatch.setattr(U, "CHANNELS_FILE", path)
+        monkeypatch.setenv("EVENT", event)
+        monkeypatch.setenv("YT_CLIENT_ID", "id")
+        monkeypatch.setenv("YT_CLIENT_SECRET", "secret")
+        for n in (1, 2):
+            monkeypatch.setenv(f"YT_REFRESH_TOKEN_{n}", f"t{n}" if n in tokens else "")
+        monkeypatch.setattr(U, "get_token", lambda i, s, t: (t, scopes))
+        monkeypatch.setattr(U, "Client", lambda t: client(fakes[int(t[1:])]))
+        return U.main([str(package)])
+    return run
+
+
+def client(fake, real=U.Client):
     c = real("t")
     c.s = fake
     return c
 
 
-FULL = {"https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"}
+def add_reel(package, lang="hi"):
+    from pipeline import verdict_reel
+
+    v = {"title": "Gold setup?", "caption": "Humne test kiya.", "hashtags": ["#Gold", "#MythVsFact"], "lang": lang}
+    d = package / "gold"
+    d.mkdir()
+    (d / "reel.mp4").write_bytes(b"r" * 500)
+    (d / "upload.json").write_text(verdict_reel.upload_json(v), encoding="utf-8")
 
 
-def test_main_defaults_to_private_and_writes_review(package, monkeypatch):
-    fake = FakeYouTube()
-    assert run_main(monkeypatch, package, fake, FULL) == 0
-    assert {v["body"]["status"]["privacyStatus"] for v in fake.videos} == {"private"}
-    assert "vid1" in (package / "review.md").read_text(encoding="utf-8")
+def test_each_kind_goes_to_its_own_channel(main, package):
+    add_reel(package)
+    one, two = FakeYouTube(), FakeYouTube(channel=SECOND["id"])
+    assert main({1: one, 2: two}) == 0
+    assert len(one.videos) == 2 and [v["body"]["snippet"]["title"] for v in two.videos] == ["Gold setup?"]
+    assert two.videos[0]["body"]["snippet"]["tags"] == ["Gold", "MythVsFact"] and two.videos[0]["data"] == b"r" * 500
+    assert {v["body"]["status"]["privacyStatus"] for v in one.videos + two.videos} == {"private"}
+    text = (package / "review.md").read_text(encoding="utf-8")
+    assert "Kya Sach Me?, Long video" in text and "Second, Short" in text
 
 
-def test_main_refuses_read_only_signin_and_bad_privacy(package, monkeypatch, capsys):
-    fake = FakeYouTube()
-    assert run_main(monkeypatch, package, fake, {"https://www.googleapis.com/auth/youtube.readonly"}) == 1
-    assert "may not upload" in capsys.readouterr().out
-    assert run_main(monkeypatch, package, fake, FULL, "everyone") == 1
-    assert fake.sessions == []
+def test_shorts_only_channel_gets_no_long_video(main, package):
+    one = FakeYouTube()
+    assert main({1: one}, channels=[{**KSM, "videos": ["short"]}]) == 0
+    assert [v["data"] for v in one.videos] == [b"s" * 1000] and one.thumbs == []
+
+
+def test_swapped_signins_upload_nothing(main, package):
+    add_reel(package)
+    one, two = FakeYouTube(channel=SECOND["id"]), FakeYouTube(channel=KSM["id"])
+    assert main({1: one, 2: two}) == 1
+    assert one.sessions == two.sessions == [] and not (package / "review.md").exists()
+
+
+def test_one_broken_channel_does_not_stop_the_other(main, package):
+    add_reel(package)
+    one, two = FakeYouTube({1: 403}), FakeYouTube(channel=SECOND["id"])
+    assert main({1: one, 2: two}) == 1
+    assert len(two.videos) == 1 and "Second" in (package / "review.md").read_text(encoding="utf-8")
+
+
+def test_channel_not_connected_is_quiet_after_a_run_but_an_error_by_hand(main, package, capsys):
+    assert main({}, tokens=()) == 0
+    assert "::notice::Not uploaded: Kya Sach Me? is not connected yet: add YT_REFRESH_TOKEN_1" in capsys.readouterr().out
+    assert main({}, tokens=(), event="workflow_dispatch") == 1
+
+
+def test_source_nobody_takes_is_not_uploaded(main, package):
+    add_reel(package, "en")
+    one, two = FakeYouTube(), FakeYouTube(channel=SECOND["id"])
+    assert main({1: one, 2: two}) == 0 and two.sessions == []
+
+
+def test_by_hand_is_always_private_and_public_needs_the_file(main, package):
+    one = FakeYouTube()
+    assert main({1: one}, privacy="public", event="workflow_dispatch") == 0
+    assert {v["body"]["status"]["privacyStatus"] for v in one.videos} == {"private"}
+    one = FakeYouTube()
+    assert main({1: one}, privacy="public") == 0
+    assert {v["body"]["status"]["privacyStatus"] for v in one.videos} == {"public"}
+
+
+@pytest.mark.parametrize("channels, privacy", [
+    ([{**KSM, "id": ""}], "private"), ([KSM, {**SECOND, "sources": ["myth"]}], "private"), ([KSM], "everyone"),
+    ([{**KSM, "videos": ["reel"]}], "private"), ([{"name": "x"}], "private")])
+def test_bad_channel_list_uploads_nothing(main, package, channels, privacy):
+    one = FakeYouTube()
+    assert main({1: one, 2: one}, channels=channels, privacy=privacy) == 1 and one.sessions == []
+
+
+def test_read_only_signin_is_refused(main, package, capsys):
+    one = FakeYouTube()
+    assert main({1: one}, scopes={"https://www.googleapis.com/auth/youtube.readonly"}) == 1
+    assert "may not upload" in capsys.readouterr().out and one.sessions == []
+
+
+def test_no_package(main, package):
+    (package / "upload.json").unlink()
+    assert main({}) == 0 and main({}, event="workflow_dispatch") == 1
+
+
+def test_the_real_channel_list_is_valid_and_private():
+    privacy, channels = U.load_channels(U.CHANNELS_FILE)
+    assert privacy == "private" and channels[0]["name"] == "Kya Sach Me?" and len(channels) <= 2  # two tokens wired
 
 
 @pytest.mark.parametrize("code, says", [("invalid_grant", "expired"), ("invalid_client", "wrong"), ("odd", "HTTP 400")])

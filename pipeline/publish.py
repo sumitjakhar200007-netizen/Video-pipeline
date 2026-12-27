@@ -330,7 +330,7 @@ def write_upload_json(script: dict, sources: list[dict], out_dir: Path, has_shor
     for v in videos:
         v.update(language=config.lang(), synthetic=config.image_style() == "cinematic")
     path = out_dir / "upload.json"
-    path.write_text(json.dumps({"videos": videos}, ensure_ascii=False, indent=2), encoding="utf-8")
+    path.write_text(json.dumps({"source": _fmt(), "videos": videos}, ensure_ascii=False, indent=2), encoding="utf-8")
     return path
 
 

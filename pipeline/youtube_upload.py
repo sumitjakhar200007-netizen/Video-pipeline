@@ -1,10 +1,15 @@
-"""Upload a finished video package (long video + Short) to YouTube with the official Data API.
+"""Upload finished videos to our YouTube channels with the official Data API.
 
 Run: python -m pipeline.youtube_upload FOLDER
-FOLDER holds upload.json (written by publish.py only for videos that passed every check), video.mp4, short.mp4 and
-thumbnail.jpg. Needs the secrets YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (see YOUTUBE_SETUP.md).
+Every upload.json under FOLDER is one package: publish.py (long video + Short) and verdict_reel.py (reel) write it
+only for videos that passed every check, next to the video files. Its "source" (myth, whatif, whatif_en, verdict-hi,
+verdict-en) decides the channel: channels.json lists which sources each channel takes, and which videos of them.
+A source no channel takes is not uploaded.
 
-Videos go up as PRIVATE unless UPLOAD_PRIVACY says otherwise, so nothing is visible until Sj makes it public.
+Secrets (see YOUTUBE_SETUP.md): the first channel in channels.json signs in with YT_REFRESH_TOKEN_1, the second with
+YT_REFRESH_TOKEN_2. Both use YT_CLIENT_ID and YT_CLIENT_SECRET.
+
+Videos go up as "privacy" in channels.json says: private, so nothing is visible until Sj makes it public.
 Safe to run twice: a video whose title is already on the channel is skipped.
 This repo is public, so its logs are too: tokens are never printed.
 """
@@ -12,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -25,7 +31,7 @@ UPLOAD_SCOPES = {"https://www.googleapis.com/auth/youtube.upload", "https://www.
                  "https://www.googleapis.com/auth/youtube.force-ssl"}
 READ_SCOPES = {"https://www.googleapis.com/auth/youtube.readonly", "https://www.googleapis.com/auth/youtube",
                "https://www.googleapis.com/auth/youtube.force-ssl"}
-KYA_SACH_ME = "UCMa5H_fFiU4Xz9jUcydYoXA"  # uploads to any other channel are refused
+CHANNELS_FILE = Path(__file__).resolve().parent.parent / "channels.json"
 EDUCATION = "27"
 CHUNK = 16 * 1024 * 1024  # must be a multiple of 256 KB
 MAX_RETRIES = 6           # in a row, without any progress
@@ -35,6 +41,10 @@ PRIVACY = ("private", "unlisted", "public")
 
 class UploadError(Exception):
     pass
+
+
+class NotSetUp(UploadError):
+    """A secret is missing: fine after an automatic run (Sj has not connected that channel), an error by hand."""
 
 
 class ApiError(Exception):
@@ -60,10 +70,10 @@ def get_token(client_id: str, client_secret: str, refresh_token: str) -> tuple[s
         except ValueError:
             code = ""
         if code == "invalid_grant":
-            raise UploadError("YT_REFRESH_TOKEN is expired or revoked. Redo step 3 of YOUTUBE_SETUP.md.")
+            raise UploadError("This channel's refresh token is expired or revoked. Redo step 2 of YOUTUBE_SETUP.md.")
         if code in ("invalid_client", "unauthorized_client"):
             raise UploadError("YT_CLIENT_ID or YT_CLIENT_SECRET is wrong, or the token was made with other credentials "
-                              "(the Playground forgets yours on a page reload). Redo step 3 of YOUTUBE_SETUP.md.")
+                              "(the Playground forgets yours on a page reload). Redo step 2 of YOUTUBE_SETUP.md.")
         raise UploadError(f"Could not sign in to Google: HTTP {r.status_code} {code}")
     token = r.json()["access_token"]
     if os.environ.get("GITHUB_ACTIONS"):
@@ -83,14 +93,28 @@ class Client:
         return r.json()
 
 
-def load_package(folder: Path) -> list[dict]:
-    path = folder / "upload.json"
-    if not path.exists():
-        raise UploadError("No upload.json here: this was a test run, a rejected video, or a run from before automatic "
-                          "upload existed. Nothing was uploaded.")
-    videos = json.loads(path.read_text(encoding="utf-8")).get("videos") or []
-    if not videos:
-        raise UploadError("upload.json lists no videos")
+def load_channels(path: Path) -> tuple[str, list[dict]]:
+    """(privacy, channels) from channels.json, refusing anything that could send a video to the wrong place."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data["privacy"] not in PRIVACY:
+        raise UploadError(f"channels.json: privacy must be one of {', '.join(PRIVACY)}")
+    taken: set[str] = set()
+    for n, ch in enumerate(data["channels"], 1):
+        ch["number"] = n
+        if ch["sources"] and not re.fullmatch(r"UC[\w-]{22}", ch["id"]):
+            raise UploadError(f"channels.json: channel {n} takes videos but has no channel id (UC...)")
+        if taken & set(ch["sources"]) or len(set(ch["sources"])) < len(ch["sources"]):
+            raise UploadError("channels.json: a source is listed twice; each kind of video goes to one channel")
+        if set(ch["videos"]) - {"long", "short"}:
+            raise UploadError(f"channels.json: channel {n}: videos can only be long and short")
+        taken |= set(ch["sources"])
+    return data["privacy"], data["channels"]
+
+
+def load_package(folder: Path, kinds: list[str]) -> list[dict]:
+    """The package's videos of the wanted kinds."""
+    videos = json.loads((folder / "upload.json").read_text(encoding="utf-8"))["videos"]
+    videos = [v for v in videos if v["kind"] in kinds]
     for v in videos:  # check everything before the first upload, so a bad package never goes up half
         file = folder / v["file"]
         if not file.is_file() or not file.stat().st_size:
@@ -115,13 +139,13 @@ def _key(title: str) -> str:
     return " ".join(title.split()).casefold()
 
 
-def channel_uploads(c: Client, expected: str) -> dict[str, str]:
+def channel_uploads(c: Client, channel: dict) -> dict[str, str]:
     """{title: video id} of everything on the channel, private videos included. Stops on the wrong channel."""
     items = c.get(f"{DATA_URL}/channels", {"part": "contentDetails", "mine": "true"}).get("items") or []
     found = items[0]["id"] if items else "none"
-    if found != expected:
-        raise UploadError(f"This Google sign-in is for channel {found}, not Kya Sach Me ({expected}). Nothing was "
-                          "uploaded. Redo step 3 of YOUTUBE_SETUP.md and pick the right channel.")
+    if found != channel["id"]:
+        raise UploadError(f"This Google sign-in is for channel {found}, not {channel['name']} ({channel['id']}). "
+                          "Nothing was uploaded. Redo step 2 of YOUTUBE_SETUP.md and pick the right channel.")
     playlist = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     out, page = {}, None
     while True:
@@ -235,21 +259,21 @@ def review_text(done: list[dict], privacy: str) -> str:
     lines = []
     for d in done:
         name = "Long video" if d["kind"] == "long" else "Short"
-        lines += [f"### {name}: {d['title']}", f"- Watch: https://youtu.be/{d['id']}",
+        lines += [f"### {d['channel']}, {name}: {d['title']}", f"- Watch: https://youtu.be/{d['id']}",
                   f"- Open in Studio: https://studio.youtube.com/video/{d['id']}/edit"]
         lines += [f"- Warning: {w}" for w in d["warnings"]] + [""]
     if privacy == "private":
         lines += ["**Only you can see these.** Watch them signed in as the channel. Good? Open each one in Studio, set "
                   "Visibility to **Public** and save, long video first. Not good? Leave it private or delete it.", ""]
-    if any(d["kind"] == "short" for d in done):
+    if len({d["kind"] for d in done}) == 2:
         lines += ["YouTube only lets you do this by hand: in the Short's settings, set **Related video** to the long "
                   "video."]
     return "\n".join(lines).rstrip() + "\n"
 
 
-def upload_package(c: Client, folder: Path, privacy: str, channel: str, sleep=time.sleep) -> tuple[list[dict], str]:
+def upload_package(c: Client, folder: Path, privacy: str, channel: dict, sleep=time.sleep) -> tuple[list[dict], str]:
     """Upload what is not on the channel yet. Returns (uploaded videos, error or '')."""
-    videos = load_package(folder)
+    videos = load_package(folder, channel["videos"])
     existing = channel_uploads(c, channel)
     done: list[dict] = []
     for v in videos:
@@ -266,9 +290,23 @@ def upload_package(c: Client, folder: Path, privacy: str, channel: str, sleep=ti
         if v.get("thumbnail"):
             warnings.append(set_thumbnail(c, video_id, folder / v["thumbnail"]))
         warnings.append(check_status(c, video_id, privacy))
-        done.append({"kind": v["kind"], "title": v["title"], "id": video_id, "warnings": [w for w in warnings if w]})
+        done.append({"channel": channel["name"], "kind": v["kind"], "title": v["title"], "id": video_id, "warnings": [w for w in warnings if w]})
         print(f"Uploaded the {v['kind']} as {privacy}: https://youtu.be/{video_id}")
     return done, ""
+
+
+def sign_in(channel: dict) -> Client:
+    n = channel["number"]
+    names = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", f"YT_REFRESH_TOKEN_{n}"]
+    values = [os.environ.get(k, "").strip() for k in names]
+    if not all(values):
+        missing = ", ".join(k for k, v in zip(names, values) if not v)
+        raise NotSetUp(f"{channel['name']} is not connected yet: add {missing} (YOUTUBE_SETUP.md)")
+    token, scopes = get_token(*values)
+    if not (scopes & UPLOAD_SCOPES and scopes & READ_SCOPES):
+        raise UploadError(f"The sign-in for {channel['name']} may not upload and read the channel. Redo step 2 of "
+                          "YOUTUBE_SETUP.md with both permissions.")
+    return Client(token)
 
 
 def main(argv: list[str]) -> int:
@@ -276,22 +314,39 @@ def main(argv: list[str]) -> int:
         print("Usage: python -m pipeline.youtube_upload FOLDER")
         return 2
     folder = Path(argv[0])
-    privacy = os.environ.get("UPLOAD_PRIVACY", "").strip().lower() or "private"
+    by_hand = os.environ.get("EVENT", "") != "workflow_run"
     try:
-        if privacy not in PRIVACY:
-            raise UploadError(f"UPLOAD_PRIVACY must be one of {', '.join(PRIVACY)}, not {privacy!r}")
-        creds = [os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]
-        if not all(creds):
-            raise UploadError("Add the secrets YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN (YOUTUBE_SETUP.md)")
-        token, scopes = get_token(*creds)
-        if not (scopes & UPLOAD_SCOPES and scopes & READ_SCOPES):
-            raise UploadError("This sign-in may not upload and read the channel. Redo step 3 of YOUTUBE_SETUP.md with "
-                              "both permissions.")
-        channel = os.environ.get("YT_CHANNEL_ID", "").strip() or KYA_SACH_ME
-        done, error = upload_package(Client(token), folder, privacy, channel)
-    except (UploadError, ApiError, requests.RequestException) as e:
-        print(f"::error::{e}")
+        privacy, channels = load_channels(CHANNELS_FILE)
+    except (UploadError, KeyError, ValueError) as e:
+        print(f"::error::channels.json is not usable: {e}")
         return 1
+    if by_hand:
+        privacy = "private"
+    packages = sorted(p.parent for p in folder.rglob("upload.json"))
+    if not packages:
+        print(f"::{'error' if by_hand else 'notice'}::No finished video here: a test run, a rejected video, a run from "
+              "before automatic upload existed, or files already deleted. Nothing was uploaded.")
+        return 1 if by_hand else 0
+    done, failed, clients = [], False, {}
+    for package in packages:
+        source = ""
+        try:
+            source = json.loads((package / "upload.json").read_text(encoding="utf-8"))["source"]
+            channel = next((ch for ch in channels if source in ch["sources"]), None)
+            if channel is None:
+                raise NotSetUp(f"no channel in channels.json takes {source} videos")
+            if channel["number"] not in clients:
+                clients[channel["number"]] = sign_in(channel)
+            new, error = upload_package(clients[channel["number"]], package, privacy, channel)
+            done += new
+            if error:
+                raise UploadError(error)
+        except NotSetUp as e:
+            print(f"::{'error' if by_hand else 'notice'}::Not uploaded: {e}")
+            failed = failed or by_hand
+        except (UploadError, ApiError, requests.RequestException, KeyError, ValueError) as e:
+            print(f"::error::{source or package.name}: {e if isinstance(e, (UploadError, ApiError)) else type(e).__name__}")
+            failed = True  # the other packages still go up
     if done:
         text = review_text(done, privacy)
         (folder / "review.md").write_text(text, encoding="utf-8")
@@ -299,10 +354,7 @@ def main(argv: list[str]) -> int:
         if summary:
             with open(summary, "a", encoding="utf-8") as fh:
                 fh.write(text)
-    if error:
-        print(f"::error::{error}")
-        return 1
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

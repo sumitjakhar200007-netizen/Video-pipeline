@@ -1,27 +1,24 @@
 name: Upload to YouTube
 
-# Sends a finished video and its Short to YouTube as PRIVATE, then opens an issue with the links so Sj gets an email.
-# Sj makes them public in the YouTube app or Studio.
+# Sends finished videos to our YouTube channels as PRIVATE, then opens an issue with the links so Sj gets an email.
+# Sj makes them public in the YouTube app or Studio. channels.json says which videos go to which channel and how
+# ("privacy": "private"). A channel whose sign-in is not saved yet (YOUTUBE_SETUP.md) is skipped.
 #
-# Automatic after each "Make video" run only when the repository variable YT_UPLOAD is set
-# (Settings > Secrets and variables > Actions > Variables):
-#   private = upload for Sj to check (recommended)
-#   public  = publish straight away, nobody checks
-#   not set = off
-# By hand: Run workflow with the number from the Make video run's address. Always private. Files last 14 days.
-# This repo is public. Anyone can open a pull request whose copy of "Make video" makes any file it likes, so before
+# By hand: Run workflow with the number from the making run's address. Always private. Files last 7 to 14 days.
+#
+# This repo is public. Anyone can open a pull request whose copy of a workflow makes any file it likes, so before
 # downloading, the job checks that the run is ours: this repo, main branch, started by the schedule or by hand.
 #
 # Failed half way? "Re-run jobs" is safe: videos already on the channel are skipped.
 
 on:
   workflow_run:
-    workflows: ["Make video"]
+    workflows: ["Make video", "Make English What If video", "Make verdict reel"]
     types: [completed]
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Number at the end of the Make video run's address (.../actions/runs/NUMBER)"
+        description: "Number at the end of the making run's address (.../actions/runs/NUMBER)"
         required: true
 
 permissions:
@@ -39,8 +36,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.event != 'pull_request_target' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      (vars.YT_UPLOAD == 'private' || vars.YT_UPLOAD == 'public'))
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -52,10 +48,13 @@ jobs:
           [[ "$RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::The run number must be only digits."; exit 1; }
           got=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" \
             --jq '[.path, .head_repository.full_name, .head_branch, .conclusion, .event] | join(" ")')
-          want=".github/workflows/make-video.yml $GITHUB_REPOSITORY main success"
-          if [ "$got" != "$want schedule" ] && [ "$got" != "$want workflow_dispatch" ]; then
-            echo "::error::Not a finished Make video run from this repo's main branch. Nothing was uploaded."; exit 1
-          fi
+          rest="$GITHUB_REPOSITORY main success"
+          for f in make-video make-video-english make-verdict-reel; do
+            for e in schedule workflow_dispatch; do
+              if [ "$got" = ".github/workflows/$f.yml $rest $e" ]; then exit 0; fi
+            done
+          done
+          echo "::error::Not a finished video run from this repo's main branch. Nothing was uploaded."; exit 1
 
       # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
       - name: Get the code
@@ -68,38 +67,28 @@ jobs:
       - name: Install requests
         run: pip install requests==2.34.2
 
-      - name: Get the finished video  # "REJECTED-do-not-upload-..." files never match this name
+      - name: Get the finished videos  # "REJECTED-do-not-upload-..." files never match these names
         uses: actions/download-artifact@v4
         with:
-          pattern: video-*
+          pattern: "{video-*,verdict-reels}"
           path: package
           merge-multiple: true
           run-id: ${{ inputs.run_id || github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
-      - name: Was a video made?
-        id: made
+      - name: Upload
         env:
           EVENT: ${{ github.event_name }}
-        run: |
-          if [ -f package/upload.json ]; then echo "yes=true" >> "$GITHUB_OUTPUT"
-          elif [ "$EVENT" = "workflow_dispatch" ]; then
-            echo "::error::That run has no video to upload (test run, rejected, over 14 days old, or wrong number)."
-            exit 1
-          else echo "::notice::Test run: nothing to upload."; fi
-
-      - name: Upload
-        if: steps.made.outputs.yes == 'true'
-        env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_CHANNEL_ID: ${{ vars.YT_CHANNEL_ID }}
-          UPLOAD_PRIVACY: ${{ github.event_name == 'workflow_run' && vars.YT_UPLOAD || 'private' }}
-        run: python -m pipeline.youtube_upload package
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: |
+          mkdir -p package
+          python -m pipeline.youtube_upload package
 
       - name: Tell Sj
-        if: always() && steps.made.outputs.yes == 'true'
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
