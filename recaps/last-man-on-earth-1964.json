@@ -119,7 +119,7 @@
     1504,
     [
      1448,
-     2
+     0.95
     ]
    ],
    "overlay": "",
@@ -235,10 +235,22 @@
    "who": "N",
    "text": "The city is silent. Cars sit where they stopped. Bodies lie where they fell. And outside one church, there is a sign.",
    "shots": [
-    38,
-    42,
-    882,
-    50
+    [
+     42,
+     3
+    ],
+    [
+     38,
+     0.6
+    ],
+    [
+     50,
+     0.7
+    ],
+    [
+     65,
+     3
+    ]
    ],
    "overlay": "",
    "pause": 0.2,
@@ -253,7 +265,7 @@
      3
     ]
    ],
-   "overlay": "THE END HAS COME",
+   "overlay": "",
    "pause": 0.8,
    "section": ""
   },
@@ -262,8 +274,14 @@
    "text": "A plague did this. It killed people. Then it brought them back. By day, they hide. They can't stand sunlight, or garlic, or their own reflection.",
    "shots": [
     58,
-    62,
-    938,
+    [
+     62,
+     2
+    ],
+    [
+     937.7,
+     0.9
+    ],
     398,
     390
    ],
@@ -288,10 +306,19 @@
    "who": "N",
    "text": "He finds them asleep. He does what he came to do. And he takes the bodies to a burning pit.",
    "shots": [
-    938,
-    954,
+    [
+     937.7,
+     0.9
+    ],
+    [
+     953.6,
+     1.6
+    ],
     706,
-    737
+    [
+     737,
+     2.6
+    ]
    ],
    "overlay": "",
    "pause": 0.4,
@@ -375,8 +402,14 @@
    "who": "N",
    "text": "But home is worse. The whole crowd is waiting there. And every hand wants him.",
    "shots": [
-    1444,
-    1448,
+    [
+     1444,
+     1.6
+    ],
+    [
+     1448,
+     0.95
+    ],
     1476
    ],
    "overlay": "",
@@ -510,10 +543,19 @@
    "who": "N",
    "text": "Kathy is going blind. And there is a new law. Every body must be burned. No funeral. No grave. A truck comes, and takes them to the pit.",
    "shots": [
-    2408,
-    2280,
+    [
+     2406.6,
+     2.8
+    ],
+    [
+     2264,
+     4
+    ],
     2416,
-    2424
+    [
+     2424,
+     2
+    ]
    ],
    "overlay": "",
    "pause": 0.3,
@@ -600,7 +642,7 @@
   },
   {
    "who": "N",
-   "text": "That same night, he is sitting in the empty house. And he hears something. At the front door.",
+   "text": "That same night, he is alone in the empty house. And he hears something. At the front door.",
    "shots": [
     3040,
     3056,
@@ -662,7 +704,7 @@
   },
   {
    "who": "N",
-   "text": "So now you know why he hunts them. And why he never opens that door.",
+   "text": "Now you know why he hunts them. And why he never opens that door.",
    "shots": [
     [
      3121.8,
@@ -827,7 +869,10 @@
    "who": "RUTH",
    "text": "I've had a sensitive stomach all my life.",
    "shots": [
-    3974
+    [
+     3972.6,
+     1.7
+    ]
    ],
    "overlay": "",
    "pause": 0.5,
@@ -952,8 +997,14 @@
    "text": "Three years. Door to door. And some of them were just like Ruth.",
    "shots": [
     930,
-    938,
-    720
+    [
+     941.6,
+     1.6
+    ],
+    [
+     720,
+     2.2
+    ]
    ],
    "overlay": "",
    "pause": 1.0,
@@ -1013,8 +1064,7 @@
    "who": "MORGAN",
    "text": "My blood has saved you, Ruth. You and I can save all the others.",
    "shots": [
-    4570,
-    4579
+    4570
    ],
    "overlay": "",
    "pause": 0.7,
@@ -1024,7 +1074,7 @@
    "who": "D",
    "text": "The cure was inside him the whole time.",
    "shots": [
-    4589
+    4579
    ],
    "overlay": "THE CURE IS HIM",
    "pause": 0.9,
@@ -1174,12 +1224,18 @@
    "text": "Now he understands. He was afraid of the thing that came at night. They were afraid of the thing that came in the day.",
    "shots": [
     [
-     1448,
+     5133,
+     2.5
+    ],
+    [
+     1516,
      2
     ],
     930,
-    720,
-    5140
+    [
+     720,
+     2.2
+    ]
    ],
    "overlay": "",
    "pause": 0.9,
@@ -1279,7 +1335,14 @@
    "who": "D",
    "text": "So who was the real monster? The dead at his door? Or the man at theirs?",
    "shots": [
-    1456,
+    [
+     1690,
+     2.4
+    ],
+    [
+     1448,
+     0.95
+    ],
     930
    ],
    "overlay": "",
