@@ -16,8 +16,8 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
 
 ## What the channel's own numbers say (July 2025 to December 2026)
 
-- People leave in the first minute. On both retention graphs we have, only 30 to 37% are left at 0:30 and 24 to 33%
-  at 0:55; after that the line is flat or rises to the end. So the story holds, the opening loses them: show what the
+- People leave in the first minute. Iceman kept only 37% at 0:30 and Open Water 2 kept 30%; A.R.O.G kept
+  60%, the best opening so far. After that the line is flat or rises to the end. So the story holds, the opening loses them: show what the
   title promises at once, no setup and no introducing the cast, and bring the first big event into the first minute.
 - Some viewers jump to the ending. Raise the ending's question in the first seconds and answer it only at the end.
 - The best video had a title that says the premise in plain words: "Scientists Revive a 40,000-Year-Old Neanderthal".
