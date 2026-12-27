@@ -1,0 +1,42 @@
+name: Make recap art
+
+# Original thumbnail artwork for the movie recaps (recaps/art/), drawn by the free Cloudflare FLUX.2 model. Runs when
+# an art file changes on a claude/ branch, for the files the last commit changed. Nothing is posted anywhere: the
+# pictures land in this run's Artifacts.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["recaps/art/*.json"]
+
+permissions:
+  contents: read
+
+jobs:
+  art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
+      - name: Get the code
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: git clone --depth 2 --branch "$BRANCH" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install requests==2.34.2
+      - name: Draw the pictures
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=d HEAD~1 HEAD -- 'recaps/art/*.json'); do
+            python -m pipeline.recap_art "$f" "out/$(basename "$f" .json)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recap-art
+          path: out/
+          retention-days: 7

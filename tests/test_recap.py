@@ -48,3 +48,15 @@ def test_lift_brightens_only_dark_shots():
     assert lift([dark], 58)[0].getpixel((9, 9))[0] > 40
     assert lift([bright], 58)[0].getpixel((9, 9)) == (90, 90, 90)
     assert lift([dark], 0)[0].getpixel((9, 9)) == (20, 20, 20)
+
+
+def test_art_reads_both_kinds_of_answer():
+    import base64
+    from types import SimpleNamespace
+
+    from pipeline.recap_art import picture
+
+    raw = SimpleNamespace(headers={"content-type": "image/jpeg"}, content=b"jpg")
+    coded = SimpleNamespace(headers={"content-type": "application/json"},
+                            json=lambda: {"result": {"image": base64.b64encode(b"jpg").decode()}})
+    assert picture(raw) == picture(coded) == b"jpg"
