@@ -35,6 +35,7 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
    `N` is the narrator and `D` the narrator's darker voice, for reveals. A shot is a start time, or
    `[start, seconds]` when a cut or a title card follows. Take `voices`, `tempo`, `music` and `watermark` from
    Metropolis; give new characters their own Edge voices, never the narrator's. `look` is in `films.json`.
+   A film with dark night scenes needs `"lift": 58` in `look`: it brightens only the dark shots.
 3. `shots`, and look at every page: no title cards, no pictures that miss the words.
 4. Commit and push on a `claude/` branch. The "Make recap voice" run records the lines; download its artifacts.
    `length` must say ok twice. Cut or tighten lines if it does not.
@@ -43,7 +44,7 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
 7. Thumbnail from real frames, 1280x720: one big face, two or three huge words, a small line about today.
 8. Upload details as a text file: title, backup title, description, chapters, music credit (the licence requires it),
    sources, tags, settings.
-9. `pack` makes three 1080p sizes, because the phone refuses the biggest files.
+9. `pack` makes the one file to deliver: 1080p, best quality, under 150 MB. Do not make other sizes.
 10. Mark the film as made in `films.json`.
 
 `sheet`, `shots`, `listen`, `length`, `music`, `check` and `pack` are commands of `pipeline/recap_tools.py`.
