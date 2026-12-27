@@ -1,0 +1,20 @@
+{
+ "about": "Films for AI.recapclips, next first. us and india say why the film's copyright has expired there. youtube is the 12-month Google Trends average on YouTube search, on one scale (metropolis 1927 = 57), checked 27 Dec 2026.",
+ "films": [
+  {"id": "metropolis-1927", "status": "uploaded 27 Dec 2026"},
+  {"id": "last-man-on-earth-1964", "title": "The Last Man on Earth (1964)", "status": "next", "us": "not renewed", "india": "60 years ended with 2024", "youtube": 0.3,
+   "source": "https://archive.org/download/TheLastManOnEarthHD/The%20Last%20Man%20on%20Earth%20HD.mp4",
+   "look": {"size": [1280, 720], "crop": [0, 90, 1280, 630], "speed": 1.0}},
+  {"id": "brain-that-wouldnt-die-1962", "title": "The Brain That Wouldn't Die (1962)", "status": "waiting", "us": "no copyright notice", "india": "60 years ended with 2022", "youtube": 0.4, "source": "archive.org TheBrainThatWouldntDie_165 (480p)"},
+  {"id": "frankenstein-1931", "title": "Frankenstein (1931)", "status": "not before 1 January 2027", "us": "expires at the end of 2026", "india": "60 years ended with 1991", "source": "find one; the studio may still file claims"},
+  {"id": "dr-jekyll-and-mr-hyde-1931", "title": "Dr. Jekyll and Mr. Hyde (1931)", "status": "not before 1 January 2027", "us": "expires at the end of 2026", "india": "60 years ended with 1991", "source": "find one"},
+  {"id": "teenagers-from-outer-space-1959", "title": "Teenagers from Outer Space (1959)", "status": "waiting", "us": "not renewed", "india": "60 years ended with 2019", "youtube": 0.3, "source": "archive.org TeenagersFromOuterSpace1959 (480p)"},
+  {"id": "nosferatu-1922", "title": "Nosferatu (1922)", "status": "waiting (horror, not sci-fi)", "us": "older than 95 years", "india": "60 years ended with 1982", "youtube": 37.9, "source": "avoid the modern restorations"},
+  {"id": "the-lost-world-1925", "title": "The Lost World (1925)", "status": "waiting", "us": "older than 95 years", "india": "60 years ended with 1985", "youtube": 1.9, "source": "avoid the modern restorations"},
+  {"id": "carnival-of-souls-1962", "title": "Carnival of Souls (1962)", "status": "waiting (horror)", "us": "no copyright notice", "india": "60 years ended with 2022", "youtube": 0.3, "source": "archive.org CarnivalofSouls (480p)"}
+ ],
+ "not_usable": {
+  "Plan 9 from Outer Space (1959)": "a renewal is claimed and the rights are disputed",
+  "Night of the Living Dead (1968)": "free in the US, protected in India until the end of 2028"
+ }
+}

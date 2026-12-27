@@ -24,10 +24,9 @@ W, H = 1920, 1080
 RATE = 48000          # of the sound
 PICTURES = 5          # pictures a second
 FPS = 25              # of the video file; each picture is held for FPS / PICTURES frames
-SPEED = 1.25          # old silent prints run slow
-SRC_W, SRC_H = 640, 480
-CROP = (10, 6, 630, 470)   # the print's black edges
-PIC_W = 1560               # the 4:3 picture, over a blurred copy of itself
+# How a film is read, unless the recap's own "look" says otherwise: the size its frames are read at, the part without
+# the print's black edges, and how fast it plays (old silent prints run slow; sound films need 1.0).
+LOOK = {"size": [640, 480], "crop": [10, 6, 630, 470], "speed": 1.25}
 WATERMARK_ALPHA = 78       # of 255
 FONT = "Inter"
 FONT_FILE = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
@@ -101,16 +100,26 @@ def captions(text: str, words: list, lead: float, end: float, max_words: int = 7
     return [(s, out[k + 1][0] if k + 1 < len(out) else end, t) for k, (s, t) in enumerate(out)]
 
 
-def shot_frames(film: str, shot, pictures: int) -> list[Image.Image]:
+def picture_box(crop) -> tuple[int, int]:
+    """Size of the picture on screen, over a blurred copy of itself: old 4:3 films nearly fill the frame, wide films
+    fill it, and very wide ones lose a little at the sides instead of getting thick bars."""
+    shape = (crop[2] - crop[0]) / (crop[3] - crop[1])
+    if shape < 1.5:
+        return 1560, H
+    return W, min(H, round(W / min(shape, 2.0) / 2) * 2)
+
+
+def shot_frames(film: str, shot, pictures: int, look: dict = LOOK) -> list[Image.Image]:
     start, limit = (shot if isinstance(shot, (list, tuple)) else (shot, None))
-    step = SPEED / PICTURES
+    src_w, src_h = look["size"]
+    step = look["speed"] / PICTURES
     if limit and pictures * step > limit:
         step = limit / pictures
     raw = run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", film, "-t", f"{pictures * step + 0.5:.3f}",
-               "-vf", f"fps={1 / step:.5f}:round=down,scale={SRC_W}:{SRC_H}", "-frames:v", str(pictures),
+               "-vf", f"fps={1 / step:.5f}:round=down,scale={src_w}:{src_h}", "-frames:v", str(pictures),
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]).stdout
-    size = SRC_W * SRC_H * 3
-    frames = [Image.frombytes("RGB", (SRC_W, SRC_H), raw[k:k + size]) for k in range(0, len(raw) - size + 1, size)]
+    size = src_w * src_h * 3
+    frames = [Image.frombytes("RGB", (src_w, src_h), raw[k:k + size]) for k in range(0, len(raw) - size + 1, size)]
     if not frames:
         raise RuntimeError(f"no film frames at {start}")
     return frames + [frames[-1]] * (pictures - len(frames))
@@ -129,18 +138,19 @@ def watermark(text: str, index: int) -> Image.Image:
     return layer
 
 
-def compose(frame: Image.Image, zoom: float, mark: Image.Image) -> Image.Image:
-    pic = frame.crop(CROP)
+def compose(frame: Image.Image, zoom: float, mark: Image.Image, look: dict = LOOK) -> Image.Image:
+    pic = frame.crop(look["crop"])
+    pic_w, pic_h = picture_box(look["crop"])
     back = ImageOps.fit(pic, (W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
     canvas = ImageEnhance.Brightness(back.resize((W, H), Image.BICUBIC)).enhance(0.35)
-    # Fill PIC_W x H from the 4:3 picture, keeping a bit more of the top (heads), and zoom slowly.
+    # Fill the picture box, keeping a bit more of the top (heads), and zoom slowly.
     w, h = pic.size
-    ch = w * H / PIC_W / zoom
-    cw = w / zoom
+    scale = min(w / pic_w, h / pic_h) / zoom
+    cw, ch = pic_w * scale, pic_h * scale
     x, y = (w - cw) / 2, (h - ch) * 0.35
-    big = pic.resize((PIC_W, H), Image.LANCZOS, box=(x, y, x + cw, y + ch))
+    big = pic.resize((pic_w, pic_h), Image.LANCZOS, box=(x, y, x + cw, y + ch))
     big = ImageEnhance.Contrast(big.filter(ImageFilter.UnsharpMask(3, 70, 2))).enhance(1.08)
-    canvas.paste(big, ((W - PIC_W) // 2, 0))
+    canvas.paste(big, ((W - pic_w) // 2, (H - pic_h) // 2))
     canvas.paste(mark, (0, 0), mark)
     return canvas
 
@@ -157,10 +167,10 @@ def render_line(job: dict) -> str:
         cwd=out.parent, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     for k, (shot, count) in enumerate(zip(shots, counts)):
         mark = watermark(job["mark"], job["first_shot"] + k)
-        for j, frame in enumerate(shot_frames(job["film"], shot, count)):
+        for j, frame in enumerate(shot_frames(job["film"], shot, count, job["look"])):
             p = j / max(1, count - 1)
             zoom = 1 + 0.07 * (p if (job["first_shot"] + k) % 2 == 0 else 1 - p)
-            enc.stdin.write(compose(frame, zoom, mark).tobytes())
+            enc.stdin.write(compose(frame, zoom, mark, job["look"]).tobytes())
     enc.stdin.close()
     err = enc.stderr.read().decode()
     if enc.wait():
@@ -214,7 +224,7 @@ def make(source: Path, film: Path, voice: Path, out: Path, music: Path | None = 
         write_ass(r, work / f"l{r['i']:03d}.ass", recap["film_label"])
         jobs.append(dict(out=str(work / f"l{r['i']:03d}.mp4"), ass=f"l{r['i']:03d}.ass", pictures=r["pictures"],
                          shots=r["line"]["shots"], first_shot=r["first_shot"], film=str(film.resolve()),
-                         mark=recap["watermark"]))
+                         mark=recap["watermark"], look={**LOOK, **recap.get("look", {})}))
     with ProcessPoolExecutor() as pool:
         names = list(pool.map(render_line, jobs))
     (work / "list.txt").write_text("".join(f"file '{n}'\n" for n in names), encoding="utf-8")

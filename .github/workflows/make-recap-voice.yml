@@ -1,7 +1,7 @@
 name: Make recap voice
 
 # Voice lines for the movie recaps in recaps/ (free Edge voices, no AI quota, no secrets). Runs when a recap file
-# changes on a claude/ branch. Nothing is posted anywhere: the voice files land in this run's Artifacts.
+# changes on a claude/ branch, and voices only the files the last commit changed. Nothing is posted anywhere: the voice files land in this run's Artifacts.
 
 on:
   push:
@@ -23,14 +23,14 @@ jobs:
       - name: Get the code
         env:
           BRANCH: ${{ github.ref_name }}
-        run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+        run: git clone --depth 2 --branch "$BRANCH" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install edge-tts==7.4.2
       - name: Make the voice lines
         run: |
-          for f in recaps/*.json; do
+          for f in $(git diff --name-only --diff-filter=d HEAD~1 HEAD -- 'recaps/*.json' ':!recaps/films.json'); do
             python -m pipeline.recap_voice "$f" "out/$(basename "$f" .json)" ${{ matrix.shard }} 6
           done
       - uses: actions/upload-artifact@v4
