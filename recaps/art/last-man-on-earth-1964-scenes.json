@@ -1,0 +1,35 @@
+{
+ "style": "Photorealistic still from a big-budget modern science fiction film, natural realistic skin and light, sharp detail, wide 24mm lens, bright enough to read when small, cool teal colours with one red accent. No text, no letters, no logo.",
+ "pictures": [
+  {
+   "name": "breakfast",
+   "seed": 21,
+   "prompt": "Inside a cosy house at dusk, a man in his thirties with short messy black hair, wearing a red jacket sits alone at a dinner table eating soup calmly, seen from the side in the lower left. Behind him a huge living room window takes up most of the picture, and outside it a dense crowd of pale grey undead people in torn ordinary clothes, standing completely still with blank white eyes stares in at him, pressed against the glass."
+  },
+  {
+   "name": "lawn",
+   "seed": 22,
+   "prompt": "High view at blue dusk of a quiet suburban street. Hundreds of pale grey undead people in torn ordinary clothes, standing completely still fill the lawns and the road, all facing one single house. It is the only house with a warm bright light, and a man in his thirties with short messy black hair, wearing a red jacket stands in its open front door, small but clear, in the centre."
+  },
+  {
+   "name": "roof",
+   "seed": 23,
+   "prompt": "Seen from behind, a man in his thirties with short messy black hair, wearing a red jacket stands on the edge of a flat roof in the lower left, large and clear. Below him in pale daylight a wide city avenue with abandoned cars is packed with thousands of pale grey undead people in torn ordinary clothes, standing completely still, all looking up at him."
+  },
+  {
+   "name": "wife",
+   "seed": 24,
+   "prompt": "Seen from behind over the shoulder, a man in his thirties with short messy black hair, wearing a red jacket has just opened his front door at night. On the doorstep, brightly lit by the porch lamp, stands a pale dead woman in a muddy white burial dress with long dark hair and cloudy white eyes, looking at him. Dark foggy garden behind her."
+  },
+  {
+   "name": "street",
+   "seed": 25,
+   "prompt": "Seen from behind, a man in his thirties with short messy black hair, wearing a red jacket walks alone down the middle of a huge empty city avenue in bright pale morning light, pulling a small cart. Abandoned cars covered in dust on both sides, and in every dark window of the buildings a pale face with white eyes watches him."
+  },
+  {
+   "name": "church",
+   "seed": 26,
+   "prompt": "Seen from behind, a man in his thirties with short messy black hair, wearing a red jacket stands in the middle aisle of a large church. On both sides every pew is full of pale grey undead people in torn ordinary clothes, standing completely still, and all of them have turned their heads to stare at him with white eyes. Cold teal light falls through tall windows."
+  }
+ ]
+}
