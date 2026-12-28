@@ -246,7 +246,8 @@ def run() -> int:
         scenes = script["scenes"]
         seed = random.randint(1, 1_000_000)
         max_fallbacks = None if config.OFFLINE_TEST else int(config.MAX_FALLBACK_IMAGE_SHARE * len(scenes))
-        images, fallbacks = generate_images(scenes, out / "images", seed, max_fallbacks)
+        images, fallbacks = generate_images(scenes, out / "images", seed, max_fallbacks,
+                                            cloudflare_only=bool(script.get("written")))
         report["fallback_images"] = f"{fallbacks}/{len(scenes)}"
         audios = synthesize(scenes, out / "audio")
         video = assemble(images, audios, scenes, out / "work", out / "video.mp4")

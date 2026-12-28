@@ -2027,3 +2027,25 @@ def test_flux2_sends_the_whole_scene_and_keeps_the_frame(monkeypatch):
     assert img.size == (1280, 720) and "flux-2-klein" in seen["url"]
     assert "word54" in seen["files"]["prompt"][1] and seen["files"]["seed"] == (None, "7")
     assert images.fit_frame(img).size == (config.WIDTH, config.HEIGHT)
+
+
+def test_daily_limit_is_asked_once_and_stops_a_written_video(tmp_path, monkeypatch):
+    from PIL import Image
+
+    calls = []
+
+    class R:
+        status_code, headers, text = 429, {}, "you have used up your daily free allocation of 10,000 neurons"
+
+    monkeypatch.setattr(config, "CF_ACCOUNT_ID", "a")
+    monkeypatch.setattr(config, "CF_API_TOKEN", "t")
+    monkeypatch.setattr(config, "IMAGE_DELAY_SECONDS", 0)
+    monkeypatch.setattr(config, "IMAGE_PROVIDERS", ["flux2", "cloudflare", "pollinations"])
+    monkeypatch.setattr(images.requests, "post", lambda *a, **k: calls.append(1) or R())
+    monkeypatch.setitem(images.PROVIDERS, "pollinations", lambda p, s: Image.new("RGB", (1280, 720), "red"))
+    scenes = [{"image_prompt": "x"}] * 3
+    with pytest.raises(images.TooManyImageFailures, match="5:30 AM"):
+        images.generate_images(scenes, tmp_path / "w", 1, cloudflare_only=True)
+    assert len(calls) == 1
+    paths, fallbacks = images.generate_images(scenes, tmp_path / "ai", 1)
+    assert fallbacks == 0 and len(calls) <= 3  # Cloudflare is not asked again for later scenes
