@@ -2005,3 +2005,25 @@ def test_mix_filter_music_volume_can_be_set():
     f = video.mix_filter([], True, {}, False, music_volume=0.12)
     assert "[1:a]volume=0.12," in f
     assert f"[1:a]volume={video.MUSIC_VOLUME}," in video.mix_filter([], True, {}, False)
+
+
+def test_flux2_sends_the_whole_scene_and_keeps_the_frame(monkeypatch):
+    import io
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.effect_noise((1280, 720), 60).convert("RGB").save(buf, "JPEG")
+    seen = {}
+
+    class R:
+        status_code, headers, content = 200, {"content-type": "image/jpeg"}, buf.getvalue()
+
+    monkeypatch.setattr(config, "CF_ACCOUNT_ID", "a")
+    monkeypatch.setattr(config, "CF_API_TOKEN", "t")
+    monkeypatch.setenv("IMAGE_STYLE", "cinematic")
+    monkeypatch.setattr(images.requests, "post", lambda url, **k: seen.update(url=url, **k) or R())
+    scene = " ".join(f"word{i}" for i in range(55))
+    img = images._flux2(scene, 7)
+    assert img.size == (1280, 720) and "flux-2-klein" in seen["url"]
+    assert "word54" in seen["files"]["prompt"][1] and seen["files"]["seed"] == (None, "7")
+    assert images.fit_frame(img).size == (config.WIDTH, config.HEIGHT)

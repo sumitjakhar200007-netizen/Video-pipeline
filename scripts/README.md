@@ -15,7 +15,7 @@ Check every file before a merge: `python -m pytest -q tests/test_written.py`
 | `topic` | Same text as in `topics.txt` when it comes from there, so the topic is not made twice |
 | `title`, `thumbnail_text`, `title_versions` | Never give the verdict away. Up to 3 versions, the one to upload first at the top |
 | `description`, `tags`, `chapters`, `short_title` | Upload text. The verdict, chapters, sources and comment question are added by the pipeline |
-| `scenes` | `subtitle` (Roman letters), `narration_tts` (the same words, Hindi in Devanagari and English in Latin letters), `on_screen_text` (up to 4 words, or empty), `image_prompt` (English, up to 38 words) and `section` (chapter number from 0) |
+| `scenes` | `subtitle` (Roman letters), `narration_tts` (the same words, Hindi in Devanagari and English in Latin letters), `on_screen_text` (up to 4 words, or empty), `image_prompt` (English, up to 60 words; say what an unusual object looks like. Scene 1 is also the thumbnail and the Short's first picture: subject on the right, readable when small) and `section` (chapter number from 0) |
 | `short_hook`, `short_hook_tts`, `short` | The Short: its first line, then 3 to 5 beats, each naming the `scene` whose picture it shows |
 
 Rules (Sj, 23 Dec 2026: no bland scripts): most sentences are 4 to 10 words, none over 14. Fact first, then the

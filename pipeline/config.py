@@ -106,7 +106,7 @@ def image_style() -> str:
     return style
 
 
-IMAGE_PROVIDERS = [p.strip() for p in env("IMAGE_PROVIDERS", "cloudflare,pollinations").split(",") if p.strip()]
+IMAGE_PROVIDERS = [p.strip() for p in env("IMAGE_PROVIDERS", "flux2,cloudflare,pollinations").split(",") if p.strip()]
 POLLINATIONS_API_KEY = env("POLLINATIONS_API_KEY")
 POLLINATIONS_MODEL = env("POLLINATIONS_MODEL", "flux")
 CF_ACCOUNT_ID = env("CF_ACCOUNT_ID")
