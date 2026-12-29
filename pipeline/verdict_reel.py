@@ -723,11 +723,23 @@ def write_srt(v: dict, durs: list[float], path: Path) -> None:
     path.write_text("\n".join(rows), encoding="utf-8")
 
 
-def upload_details(v: dict, seconds: float) -> str:
+def full_caption(v: dict) -> str:
     tags = " ".join(v.get("hashtags", []))
+    return (f"{v['caption']}\n\n{lang_of(v)['caption_ask']}\n\nVoice: AI. {EDUCATION_LINE} We test claims; we don't "
+            f"sell courses, tips or calls.\n\n{tags}")
+
+
+def upload_json(v: dict) -> str:
+    """The same fields as upload_details.txt, for pipeline/youtube_upload.py."""
+    lang = v.get("lang", "hi")
+    video = {"kind": "short", "file": "reel.mp4", "title": v["title"], "description": full_caption(v),
+             "tags": [t.lstrip("#") for t in v.get("hashtags", [])], "language": lang, "synthetic": True}
+    return json.dumps({"source": f"verdict-{lang}", "videos": [video]}, ensure_ascii=False, indent=2)
+
+
+def upload_details(v: dict, seconds: float) -> str:
     lang = lang_of(v)
-    caption = (f"{v['caption']}\n\n{lang['caption_ask']}\n\nVoice: AI. {EDUCATION_LINE} We test claims; we don't "
-               f"sell courses, tips or calls.\n\n{tags}")
+    caption = full_caption(v)
     return (
         f"{lang['series']}: {v['id']} ({seconds:.0f} s). WATCH IT BEFORE POSTING.\n\n"
         f"TITLE (YouTube Shorts, also the first line on Instagram and Facebook):\n{v['title']}\n\n"
@@ -802,6 +814,8 @@ def make_reel(path: Path, out_root: Path) -> dict:
     if not config.OFFLINE_TEST and not MIN_SECONDS <= seconds <= MAX_SECONDS:
         raise VerdictError(f"{v['id']}: reel is {seconds:.1f} s; it must be {MIN_SECONDS:.0f} to "
                            f"{MAX_SECONDS:.0f} s. Shorten or lengthen the beats.")
+    if not config.OFFLINE_TEST:  # last, so a reel that failed a check can never be uploaded automatically
+        (out / "upload.json").write_text(upload_json(v), encoding="utf-8")
     return run
 
 
