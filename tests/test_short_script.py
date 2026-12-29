@@ -222,7 +222,7 @@ def test_english_beats(monkeypatch):
 
 def test_make_short_uses_beat_pictures(monkeypatch, tmp_path):
     rendered = []
-    monkeypatch.setattr(shorts, "_render", lambda i, img, aud, dur, sc, work: rendered.append((img.name, sc["subtitle"]))
+    monkeypatch.setattr(shorts, "_render", lambda i, img, aud, dur, sc, work, **k: rendered.append((img.name, sc["subtitle"]))
                         or tmp_path / f"c{i}.mp4")
     monkeypatch.setattr(shorts, "_run", lambda *a, **k: None)
     images = [tmp_path / f"img{i}.png" for i in range(8)]

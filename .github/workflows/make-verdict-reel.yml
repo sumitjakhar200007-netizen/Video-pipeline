@@ -16,6 +16,7 @@ on:
       - "pipeline/host.py"
       - "pipeline/music.py"
       - "pipeline/video.py"
+      - "pipeline/watermark.py"
       - "pipeline/tts.py"
       - ".github/workflows/make-verdict-reel.yml"
   workflow_dispatch:

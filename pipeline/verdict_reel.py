@@ -25,7 +25,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from . import config
+from . import config, watermark
 from .host import draw_host
 from .tts import synthesize
 from .music import make_track
@@ -674,8 +674,8 @@ def beat_events(v: dict, beat: dict, start: float, first: bool) -> list[tuple[st
 
 
 def render_beat(v: dict, i: int, beat: dict, audio: Path, audio_dur: float, work: Path,
-                reel_start: float = 0.0, reel_total: float = 0.0) -> tuple[Path, float]:
-    """One beat, animated frame by frame and piped into ffmpeg, with its voice and captions."""
+                reel_start: float = 0.0, reel_total: float = 0.0, mark: Path | None = None) -> tuple[Path, float]:
+    """One beat, animated frame by frame and piped into ffmpeg, with its voice, captions and the watermark."""
     import subprocess
 
     dur = audio_dur + TAIL_PAD
@@ -684,9 +684,12 @@ def render_beat(v: dict, i: int, beat: dict, audio: Path, audio_dur: float, work
     ass = work / f"b{i}.ass"
     write_ass(beat["subtitle"], audio_dur, ass)
     out = work / f"b{i}.mp4"
+    pic = "[0:v]"
+    if mark:  # a new spot on every beat
+        pic = "[0:v]null" + watermark.overlay([watermark.REEL_SPOTS[i % len(watermark.REEL_SPOTS)]])
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", str(audio.resolve()),
-           "-filter_complex", f"[0:v]ass={ass.name},format=yuv420p[v];[1:a]aresample=48000,apad[a]",
+           "-i", "-", "-i", str(audio.resolve()), *(["-i", str(mark.resolve())] if mark else []),
+           "-filter_complex", f"{pic}ass={ass.name},format=yuv420p[v];[1:a]aresample=48000,apad[a]",
            "-map", "[v]", "-map", "[a]", "-t", f"{frames / FPS:.3f}",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-r", str(FPS), "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out.name]
@@ -772,10 +775,11 @@ def make_reel(path: Path, out_root: Path) -> dict:
                         lang=v.get("lang", "hi"))
     planned = [math.ceil((adur + TAIL_PAD) * FPS) / FPS for _, adur in audios]
     total = sum(planned)
+    mark = watermark.make(work, watermark.VERTICAL_HEIGHT)
     clips, durs, events = [], [], []
     start = 0.0
     for i, (beat, (audio, adur)) in enumerate(zip(beats, audios)):
-        clip, dur = render_beat(v, i, beat, audio, adur, work, start, total)
+        clip, dur = render_beat(v, i, beat, audio, adur, work, start, total, mark)
         clips.append(clip)
         durs.append(dur)
         events += beat_events(v, beat, start, i == 0)

@@ -9,7 +9,7 @@ import logging
 import math
 from pathlib import Path
 
-from . import config
+from . import config, watermark
 from .video import TAIL_PAD, _run, write_ass
 
 log = logging.getLogger(__name__)
@@ -82,7 +82,9 @@ def vertical_ass(text: str, duration: float, path: Path, overlay: str, overlay_u
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
-def _render(index: int, image: Path, audio: Path, audio_dur: float, scene: dict, work: Path) -> Path:
+def _render(index: int, image: Path, audio: Path, audio_dur: float, scene: dict, work: Path, *,
+            mark: Path | None = None, position: int = 0) -> Path:
+    """mark: the watermark picture; position: the clip's place in the Short, which picks the watermark's spot."""
     dur = audio_dur + TAIL_PAD
     frames = math.ceil(dur * config.FPS)
     ass = work / f"short_{index:03d}.ass"
@@ -90,17 +92,20 @@ def _render(index: int, image: Path, audio: Path, audio_dur: float, scene: dict,
     out = work / f"short_{index:03d}.mp4"
     n = max(frames - 1, 1)
     fg_h = round(SHORT_W * 9 / 16 / 2) * 2
+    spot = watermark.SHORT_SPOTS[position % len(watermark.SHORT_SPOTS)]
+    then = watermark.overlay([spot]) if mark else ","
     vf = (
         f"[0:v]split[src_bg][src_fg];"
         f"[src_bg]scale={SHORT_W}:{SHORT_H}:force_original_aspect_ratio=increase,crop={SHORT_W}:{SHORT_H},"
         f"boxblur=24:2,eq=brightness=-0.12,loop=-1:1:0,setpts=N/({config.FPS}*TB)[bg];"
         f"[src_fg]scale=2160:-2:flags=lanczos,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':"
         f"y='ih/2-(ih/zoom/2)':d={frames}:s={SHORT_W}x{fg_h}:fps={config.FPS}[fg];"
-        f"[bg][fg]overlay=(W-w)/2:(H-h)/2-120:shortest=1,ass={ass.name},format=yuv420p[v];"
+        f"[bg][fg]overlay=(W-w)/2:(H-h)/2-120:shortest=1{then}ass={ass.name},format=yuv420p[v];"
         f"[1:a]aresample=48000,apad[a]"
     )
     _run([
         "ffmpeg", "-y", "-v", "error", "-i", str(image.resolve()), "-i", str(audio.resolve()),
+        *(["-i", str(mark.resolve())] if mark else []),
         "-filter_complex", vf, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(config.FPS),
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out.name,
@@ -116,9 +121,11 @@ def make_short(images: list[Path], audios: list[tuple[Path, float]], scenes: lis
     so the Short opens with the verdict and the most surprising fact (over the verdict scene's picture)
     before the story; the scene budget shrinks to keep it under the limit."""
     work.mkdir(parents=True, exist_ok=True)
+    mark = watermark.make(work, watermark.VERTICAL_HEIGHT)
     if beats:
         clips = [_render(5000 + n, images[b["scene"]], b["audio"], b["duration"],
-                         {"subtitle": b["subtitle"], "on_screen_text": b.get("on_screen_text", "")}, work)
+                         {"subtitle": b["subtitle"], "on_screen_text": b.get("on_screen_text", "")}, work,
+                         mark=mark, position=n)
                  for n, b in enumerate(beats)]
         return _join(clips, work, final, f"its own script ({len(beats)} beats)")
     hook_len = hook["duration"] + TAIL_PAD if hook else 0.0
@@ -129,8 +136,10 @@ def make_short(images: list[Path], audios: list[tuple[Path, float]], scenes: lis
     if hook:
         last = picks[-1]
         clips.append(_render(9999, images[last], hook["audio"], hook["duration"],
-                             {"subtitle": hook["subtitle"], "on_screen_text": hook.get("overlay", "")}, work))
-    clips += [_render(i, images[i], audios[i][0], audios[i][1], scenes[i], work) for i in picks]
+                             {"subtitle": hook["subtitle"], "on_screen_text": hook.get("overlay", "")}, work,
+                             mark=mark, position=0))
+    clips += [_render(i, images[i], audios[i][0], audios[i][1], scenes[i], work, mark=mark, position=n)
+              for n, i in enumerate(picks, start=len(clips))]
     return _join(clips, work, final, f"{'hook + ' if hook else ''}scenes {picks}")
 
 

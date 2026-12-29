@@ -8,7 +8,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from . import config
+from . import config, watermark
 
 log = logging.getLogger(__name__)
 # Breathing room after each scene; longer gaps made the narration sound disconnected. The English cut is
@@ -128,14 +128,16 @@ def _punch_in(index: int) -> str:
     return f"crop=iw/1.35:ih/1.35:{x}:(ih-oh)/2,scale=3840:2160:flags=lanczos"
 
 
-def video_filter(index: int, frames: int, ass_name: str, shots: int = 1) -> str:
+def video_filter(index: int, frames: int, ass_name: str, shots: int = 1, mark: bool = False) -> str:
     """ffmpeg filter for one scene. shots=2 shows the picture wide, then cuts to a close-up of part of it, so the
-    picture changes twice as often without needing another image; shots=3 adds a close-up of another part."""
+    picture changes twice as often without needing another image; shots=3 adds a close-up of another part.
+    mark: input 2 is the channel's watermark; it moves to a new spot at every cut."""
     size = f"s={config.WIDTH}x{config.HEIGHT}:fps={config.FPS}"
     tail = f"ass={ass_name},format=yuv420p[v];[1:a]aresample=48000,apad[a]"
     shots = max(1, min(MAX_SHOTS, shots, frames))
     if shots < 2:
-        return f"[0:v]scale=3840:2160:flags=lanczos,zoompan={_motion(index, frames)}:d={frames}:{size},{tail}"
+        then = watermark.overlay(watermark.scene_spots(index, 1)) if mark else ","
+        return f"[0:v]scale=3840:2160:flags=lanczos,zoompan={_motion(index, frames)}:d={frames}:{size}{then}{tail}"
     # The wide shot gets a little more time than each close-up.
     shares = [0.55, 0.45] if shots == 2 else [0.4, 0.3, 0.3]
     lengths = [max(1, round(frames * x)) for x in shares[:-1]]
@@ -146,7 +148,8 @@ def video_filter(index: int, frames: int, ass_name: str, shots: int = 1) -> str:
         crop = "" if k == 0 else _punch_in(index + k - 1) + ","
         parts.append(f"[i{k}]{crop}zoompan={_motion(index + k, n)}:d={n}:{size},setsar=1[s{k}]")
     joined = "".join(f"[s{k}]" for k in range(shots))
-    return ";".join(parts) + f";{joined}concat=n={shots}:v=1:a=0,{tail}"
+    then = watermark.overlay(watermark.scene_spots(index, shots), lengths) if mark else ","
+    return ";".join(parts) + f";{joined}concat=n={shots}:v=1:a=0{then}{tail}"
 
 
 def shots_for(duration: float, start: float) -> int:
@@ -161,15 +164,16 @@ def shots_for(duration: float, start: float) -> int:
 
 
 def render_scene(index: int, image: Path, audio: Path, audio_dur: float, subtitle: str, work: Path,
-                 overlay: str = "", start: float = OPENING_SECONDS) -> Path:
+                 overlay: str = "", start: float = OPENING_SECONDS, mark: Path | None = None) -> Path:
     dur = audio_dur + TAIL_PAD
     frames = math.ceil(dur * config.FPS)
     ass = work / f"scene_{index:03d}.ass"
     write_ass(subtitle, audio_dur, ass, overlay=overlay, overlay_until=dur)
     out = work / f"scene_{index:03d}.mp4"
-    vf = video_filter(index, frames, ass.name, shots_for(dur, start))
+    vf = video_filter(index, frames, ass.name, shots_for(dur, start), mark=mark is not None)
     _run([
         "ffmpeg", "-y", "-v", "error", "-i", str(image.resolve()), "-i", str(audio.resolve()),
+        *(["-i", str(mark.resolve())] if mark else []),
         "-filter_complex", vf, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-r", str(config.FPS),
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", out.name,
@@ -179,11 +183,13 @@ def render_scene(index: int, image: Path, audio: Path, audio_dur: float, subtitl
 
 def assemble(images: list[Path], audios: list[tuple[Path, float]], scenes: list[dict], work: Path, final: Path) -> Path:
     work.mkdir(parents=True, exist_ok=True)
+    mark = watermark.make(work)
     clips = []
     starts: list[float] = []
     t = 0.0
     for i, (img, (aud, dur), scene) in enumerate(zip(images, audios, scenes, strict=True)):
-        clip = render_scene(i, img, aud, dur, scene["subtitle"], work, scene.get("on_screen_text") or "", start=t)
+        clip = render_scene(i, img, aud, dur, scene["subtitle"], work, scene.get("on_screen_text") or "", start=t,
+                            mark=mark)
         clips.append(clip)
         starts.append(t)
         scene["start"] = round(t, 2)  # where the scene starts and ends in video.mp4 (chapters in the description)
