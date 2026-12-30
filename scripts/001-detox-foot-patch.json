@@ -4,9 +4,9 @@
  "checked_on": "2026-12-27",
  "topic": "Detox foot pads pull toxins out of your body through your feet",
  "title": "Detox Foot Patch Subah Kaala Kyun Ho Jaata Hai?",
- "thumbnail_text": "YEH ZEHER HAI?",
+ "thumbnail_text": "YEH GANDAGI HAI?",
  "verdict": "MYTH",
- "description": "Raat ko pair pe patch, subah woh kaala. Seller kehta hai yeh body ka zeher hai. Humne lab tests, ek 53 logon ki study aur America ka court order dekha.\n\nPatch bhaap aur saaf paani se bhi kaala ho jaata hai. Lab mein pehne hue aur naye patch lagbhag same nikle. Body ki safai liver aur kidney karte hain.",
+ "description": "Raat ko pair pe patch, subah woh kaala. Seller kehta hai yeh body ki gandagi hai. Humne lab tests, ek 53 logon ki study aur America ka court order dekha.\n\nPatch bhaap aur saaf paani se bhi kaala ho jaata hai. Lab mein pehne hue aur naye patch lagbhag same nikle. Body ki safai liver aur kidney karte hain.",
  "tags": [
   "detox foot patch",
   "foot patch",
@@ -32,8 +32,8 @@
   "Detox foot patches are sold online in India today (Flipkart listings)."
  ],
  "short_title": "Foot Patch Raat Mein Kaala Kaise Hota Hai?",
- "short_hook": "Raat ko safed patch, subah kaala. Yeh tumhara zeher hai?",
- "short_hook_tts": "रात को सफ़ेद patch, सुबह काला। ये तुम्हारा ज़हर है?",
+ "short_hook": "Raat ko safed patch, subah kaala. Yeh tumhare andar ki gandagi hai?",
+ "short_hook_tts": "रात को सफ़ेद patch, सुबह काला। ये तुम्हारे अंदर की गंदगी है?",
  "chapters": [
   "Safed Patch, Kaali Subah",
   "Company Ke Daave",
@@ -74,15 +74,15 @@
  "title_versions": [
   {
    "title": "डिटॉक्स फुट पैच सुबह काला क्यों हो जाता है?",
-   "thumbnail_text": "ये ज़हर है?"
+   "thumbnail_text": "ये गंदगी है?"
   },
   {
-   "title": "पैर के पैच से ज़हर निकलता है? लैब टेस्ट देखो",
+   "title": "पैर के पैच से गंदगी निकलती है? लैब टेस्ट देखो",
    "thumbnail_text": "रात भर में काला!"
   },
   {
    "title": "Detox Foot Patch Subah Kaala Kyun Ho Jaata Hai?",
-   "thumbnail_text": "YEH ZEHER HAI?"
+   "thumbnail_text": "YEH GANDAGI HAI?"
   }
  ],
  "short": [
@@ -111,8 +111,8 @@
    "scene": 23
   },
   {
-   "subtitle": "Verdict: MYTH. Kaala rang nami ka hai, zeher ka nahi. Tumhare ghar mein kisne mangwaya?",
-   "narration_tts": "Verdict: MYTH। काला रंग नमी का है, ज़हर का नहीं। तुम्हारे घर में किसने मँगवाया?",
+   "subtitle": "Verdict: MYTH. Kaala rang nami ka hai, gandagi ka nahi. Tumhare ghar mein kisne mangwaya?",
+   "narration_tts": "Verdict: MYTH। काला रंग नमी का है, गंदगी का नहीं। तुम्हारे घर में किसने मँगवाया?",
    "on_screen_text": "MYTH!",
    "scene": 31
   }
@@ -126,15 +126,15 @@
    "section": 0
   },
   {
-   "subtitle": "Seller bolta hai, dekho, yeh tumhare body ka zeher hai.",
-   "narration_tts": "Seller बोलता है, देखो, ये तुम्हारे body का ज़हर है।",
-   "on_screen_text": "ZEHER?",
+   "subtitle": "Seller bolta hai, dekho, yeh tumhare body ke toxins hain.",
+   "narration_tts": "Seller बोलता है, देखो, ये तुम्हारे body के toxins हैं।",
+   "on_screen_text": "TOXINS?",
    "image_prompt": "Bunty stands on the right half of the picture, shocked wide eyes and open mouth, looking at a used square cotton foot patch soaked with sticky dark brown-black stain that he holds up beside his face, large and clear, bright morning bedroom behind him",
    "section": 0
   },
   {
-   "subtitle": "Zeher! Pair ke raste! Aur tum aaram se so rahe the.",
-   "narration_tts": "ज़हर! पैर के रास्ते! और तुम आराम से सो रहे थे।",
+   "subtitle": "Toxins! Pair ke raste! Aur tum aaram se so rahe the.",
+   "narration_tts": "Toxins! पैर के रास्ते! और तुम आराम से सो रहे थे।",
    "on_screen_text": "",
    "image_prompt": "A young Indian man fast asleep under a blanket in a bedroom at night, both bare soles toward the camera in front, each sole has a square white adhesive foot patch (like a large white cotton plaster) stuck on it, soft blue moonlight",
    "section": 0
@@ -182,8 +182,8 @@
    "section": 1
   },
   {
-   "subtitle": "Zeher ka toh pata nahi. Wallet zaroor detox ho gaya.",
-   "narration_tts": "ज़हर का तो पता नहीं। Wallet ज़रूर detox हो गया।",
+   "subtitle": "Toxins ka toh pata nahi. Wallet zaroor detox ho gaya.",
+   "narration_tts": "Toxins का तो पता नहीं। Wallet ज़रूर detox हो गया।",
    "on_screen_text": "WALLET DETOX",
    "image_prompt": "Bunty turns an empty brown leather wallet upside down and shakes it, comic sad face, looking at the camera, warm bright kitchen",
    "section": 1
@@ -231,8 +231,8 @@
    "section": 2
   },
   {
-   "subtitle": "Kaala ho gaya! Na pair, na neend, na zeher. Sirf bhaap.",
-   "narration_tts": "काला हो गया! ना पैर, ना नींद, ना ज़हर। सिर्फ भाप।",
+   "subtitle": "Kaala ho gaya! Na pair, na neend, na toxins. Sirf bhaap.",
+   "narration_tts": "काला हो गया! ना पैर, ना नींद, ना toxins। सिर्फ भाप।",
    "on_screen_text": "SIRF BHAAP",
    "image_prompt": "Bunty in a bright kitchen leans back in surprise, holding kitchen tongs with a square cotton patch that has turned completely dark brown-black, thick steam rising from a steel pot in front of him",
    "section": 2
@@ -245,8 +245,8 @@
    "section": 2
   },
   {
-   "subtitle": "Yaani saaf paani bhi zehreela nikla? Wah, kya logic hai.",
-   "narration_tts": "यानी साफ पानी भी ज़हरीला निकला? वाह, क्या logic है।",
+   "subtitle": "Yaani saaf paani mein bhi toxins nikle? Wah, kya logic hai.",
+   "narration_tts": "यानी साफ पानी में भी toxins निकले? वाह, क्या logic है।",
    "on_screen_text": "",
    "image_prompt": "Bunty looks with deep suspicion at a glass of clear drinking water on a dining table, one eyebrow raised, chin on the table, bright daylight",
    "section": 2
@@ -287,8 +287,8 @@
    "section": 3
   },
   {
-   "subtitle": "Zeher kheenchne aaya tha. Apna lead bhi sambhal nahi paaya.",
-   "narration_tts": "ज़हर खींचने आया था। अपना lead भी संभाल नहीं पाया।",
+   "subtitle": "Toxins kheenchne aaya tha. Apna lead bhi sambhal nahi paaya.",
+   "narration_tts": "Toxins खींचने आया था। अपना lead भी संभाल नहीं पाया।",
    "on_screen_text": "",
    "image_prompt": "Bunty laughs on a sofa while holding a used square cotton foot patch soaked with sticky dark brown-black stain by one corner between two fingers, far from his nose, bright living room",
    "section": 3
@@ -336,8 +336,8 @@
    "section": 3
   },
   {
-   "subtitle": "Verdict: MYTH. Kaala rang nami ka hai, tumhare zeher ka nahi.",
-   "narration_tts": "Verdict: MYTH। काला रंग नमी का है, तुम्हारे ज़हर का नहीं।",
+   "subtitle": "Verdict: MYTH. Kaala rang nami ka hai, tumhare toxins ka nahi.",
+   "narration_tts": "Verdict: MYTH। काला रंग नमी का है, तुम्हारे toxins का नहीं।",
    "on_screen_text": "MYTH!",
    "image_prompt": "Bunty with a confident grin drops a used square cotton foot patch soaked with sticky dark brown-black stain into a dustbin, looking at the camera, bright living room",
    "section": 4
