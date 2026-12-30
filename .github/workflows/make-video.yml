@@ -144,6 +144,19 @@ jobs:
           # Download within 3 days. Old files are deleted to stay inside the free storage limit.
           retention-days: 3
 
+      # The clean pictures and voice clips of a hand-written video, so one bad picture can be fixed without redrawing all.
+      - name: Save pictures and voice clips
+        if: always() && github.event_name == 'workflow_dispatch' && steps.make.outputs.made != 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: parts-${{ github.run_number }}
+          path: |
+            output/images/
+            output/audio/*.wav
+            output/audio_short/*.wav
+          if-no-files-found: ignore
+          retention-days: 3
+
       - name: Remember topics (made and failed)
         if: always() && steps.make.outcome != 'skipped' && !inputs.voice_samples
         run: |

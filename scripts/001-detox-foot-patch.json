@@ -1,5 +1,7 @@
 {
  "id": "detox-foot-patch",
+ "picture_seed": 4101,
+ "thumbnail_scenes": [2, 4, 2],
  "format": "myth",
  "checked_on": "2026-12-27",
  "topic": "Detox foot pads pull toxins out of your body through your feet",
@@ -122,14 +124,14 @@
    "subtitle": "Pair pe patch lagao. Subah woh kaala ho jaata hai.",
    "narration_tts": "पैर पे patch लगाओ। सुबह वो काला हो जाता है।",
    "on_screen_text": "RAAT KO LAGAO",
-   "image_prompt": "Extreme close-up of the bare sole of an adult's foot on a white bedsheet in bright morning light, a hand peeling off a used square cotton foot patch soaked with sticky dark brown-black stain",
+   "image_prompt": "Two bare feet of an adult resting on a white bedsheet in bright morning light, seen from the soles, five toes on each foot. On the right foot a square cotton foot patch is stuck to the sole, soaked with a sticky dark brown-black stain. A hand peels off one corner of it",
    "section": 0
   },
   {
    "subtitle": "Seller bolta hai, dekho, yeh tumhare body ke toxins hain.",
    "narration_tts": "Seller बोलता है, देखो, ये तुम्हारे body के toxins हैं।",
    "on_screen_text": "TOXINS?",
-   "image_prompt": "Bunty stands on the right half of the picture, shocked wide eyes and open mouth, looking at a used square cotton foot patch soaked with sticky dark brown-black stain that he holds up beside his face, large and clear, bright morning bedroom behind him",
+   "image_prompt": "Bunty on the right half of the picture with shocked wide eyes and open mouth. At the far right edge he holds up a used square cotton foot patch soaked with sticky dark brown-black stain, large and clear. The whole left half of the picture is only a plain blurred bedroom wall in bright morning light",
    "section": 0
   },
   {
@@ -199,7 +201,7 @@
    "subtitle": "Subah 2 use kiye hue patch lab gaye. Saath mein 1 bilkul naya.",
    "narration_tts": "सुबह 2 use किए हुए patch lab गए। साथ में 1 बिल्कुल नया।",
    "on_screen_text": "2 PURANE, 1 NAYA",
-   "image_prompt": "Steel laboratory tray seen from above under bright light with exactly three square cotton foot patches in a row: the first two are stained dark brown-black, the last one is clean white. A gloved hand points at the white one",
+   "image_prompt": "A steel laboratory tray seen from above under bright light. On the left side of the tray lie two dirty square cotton pads, both soaked completely dark brown-black. On the right side lies one clean pure white square cotton pad. Three pads in total: dark, dark, white",
    "section": 2
   },
   {
@@ -234,7 +236,7 @@
    "subtitle": "Kaala ho gaya! Na pair, na neend, na toxins. Sirf bhaap.",
    "narration_tts": "काला हो गया! ना पैर, ना नींद, ना toxins। सिर्फ भाप।",
    "on_screen_text": "SIRF BHAAP",
-   "image_prompt": "Bunty in a bright kitchen leans back in surprise, holding kitchen tongs with a square cotton patch that has turned completely dark brown-black, thick steam rising from a steel pot in front of him",
+   "image_prompt": "Bunty in a bright kitchen leans back in surprise, both hands on one pair of kitchen tongs that grip a single square cotton patch turned completely dark brown-black, thick steam rising from a steel pot in front of him",
    "section": 2
   },
   {
@@ -255,7 +257,7 @@
    "subtitle": "Patch nami se rang badalta hai. Aur soye hue pair mein paseena aata hi hai.",
    "narration_tts": "Patch नमी से रंग बदलता है। और सोए हुए पैर में पसीना आता ही है।",
    "on_screen_text": "PASEENA",
-   "image_prompt": "Macro shot of the bare sole of a foot with shiny clear sweat droplets on the skin, warm soft light, white bedsheet behind",
+   "image_prompt": "The soles of two bare feet side by side sticking out from under a blanket on a bed at night, five toes on each foot, the skin shiny with many clear sweat droplets, warm soft lamp light",
    "section": 2
   },
   {
@@ -276,7 +278,7 @@
    "subtitle": "Zyadatar metals mein koi khaas farak nahi. Antimony naam ka ek metal badha tha.",
    "narration_tts": "ज़्यादातर metals में कोई खास फ़रक नहीं। Antimony नाम का एक metal बढ़ा था।",
    "on_screen_text": "KOI FARAK NAHI",
-   "image_prompt": "A woman scientist compares two trays of small dark brown square cotton pads beside a laboratory instrument, focused face, bright modern laboratory",
+   "image_prompt": "A woman scientist holds up a thin square of white cotton cloth with a brown stain in metal tweezers and studies it closely, a row of similar stained cotton squares in clear plastic bags on the table, a laboratory instrument behind, bright modern laboratory",
    "section": 3
   },
   {
@@ -318,7 +320,7 @@
    "subtitle": "14.5 million dollar ka judgment. Utni hi inki total sale thi.",
    "narration_tts": "14.5 million dollar का judgment। उतनी ही इनकी total sale थी।",
    "on_screen_text": "14.5 MILLION",
-   "image_prompt": "A worried businessman in a suit stands in a warehouse full of plain cardboard boxes beside a big pile of dollar bills, bright overhead light",
+   "image_prompt": "Medium shot of a worried businessman in a suit sitting behind a desk piled with bundles of dollar bills, his whole face visible in the middle of the picture, a warehouse of plain cardboard boxes behind him, bright overhead light",
    "section": 3
   },
   {
@@ -346,7 +348,7 @@
    "subtitle": "Ghar mein pada hai? Naye patch pe paani daalo. Shayad wahi rang dikhega.",
    "narration_tts": "घर में पड़ा है? नए patch पे पानी डालो। शायद वही रंग दिखेगा।",
    "on_screen_text": "KHUD TEST KARO",
-   "image_prompt": "An Indian teenage girl and her mother at a bright kitchen table let water drip from a spoon on a square white cotton patch on a plate, a brown stain spreading in it, curious faces",
+   "image_prompt": "An Indian mother pours clear water from a small glass onto a square white cotton patch lying flat on a plate on a kitchen table, a brown stain spreading in the wet patch. Her teenage daughter sits beside her and watches with curiosity, hands on the table, bright daylight",
    "section": 4
   },
   {

@@ -244,7 +244,9 @@ def run() -> int:
         (out / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=2), encoding="utf-8")
 
         scenes = script["scenes"]
-        seed = random.randint(1, 1_000_000)
+        seed = script.get("picture_seed") or random.randint(1, 1_000_000)
+        log.info("Picture seed: %s", seed)
+        report["picture_seed"] = seed
         max_fallbacks = None if config.OFFLINE_TEST else int(config.MAX_FALLBACK_IMAGE_SHARE * len(scenes))
         images, fallbacks = generate_images(scenes, out / "images", seed, max_fallbacks,
                                             cloudflare_only=bool(script.get("written")))
@@ -270,6 +272,8 @@ def run() -> int:
         # script helps; version 2 tries another picture.
         n = len(images)
         pictures = [min(1, n - 1), min(max(n // 3, 2), n - 1), min(1, n - 1)]
+        if script.get("thumbnail_scenes"):  # a written script names the scenes itself (scene 1 is 1)
+            pictures = [min(max(int(k), 1), n) - 1 for k in script["thumbnail_scenes"]]
         if config.lang() == "en":  # the English series' thumbnails always show the main character
             pictures = [_with_hero(scenes, k) for k in pictures]
         for k, v in enumerate(versions):
