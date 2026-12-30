@@ -125,7 +125,7 @@
     ],
     [
      1008,
-     3
+     3.3
     ]
    ],
    "overlay": "",
@@ -137,8 +137,12 @@
    "text": "This man was. Fifty years after lightning killed him.",
    "shots": [
     [
-     1049,
-     3
+     1048.6,
+     2
+    ],
+    [
+     1060,
+     2.8
     ]
    ],
    "overlay": "",
@@ -425,7 +429,7 @@
   },
   {
    "who": "N",
-   "text": "He is hungry. He hasn't eaten in fifty years. So they buy him clam chowder, roast beef, beets, asparagus, pie, and coffee.",
+   "text": "He is hungry. He hasn't eaten in fifty years. So they buy him soup, roast beef, asparagus, pie, and coffee.",
    "shots": [
     [
      1345,
@@ -522,12 +526,12 @@
    "text": "It is funny. Until you find out what this world does to the people who live in it.",
    "shots": [
     [
-     1525.5,
-     1.5
+     212,
+     1.6
     ],
     [
-     212,
-     3
+     216,
+     3.5
     ]
    ],
    "overlay": "",
@@ -1215,19 +1219,6 @@
    "section": ""
   },
   {
-   "who": "J-21",
-   "text": "There's no need of my going back at all.",
-   "shots": [
-    [
-     5446,
-     3.5
-    ]
-   ],
-   "overlay": "",
-   "pause": 0.6,
-   "section": ""
-  },
-  {
    "who": "N",
    "text": "And then, a piece of the floor starts to move.",
    "shots": [
@@ -1247,6 +1238,10 @@
     [
      5469.6,
      2
+    ],
+    [
+     5472,
+     2.5
     ]
    ],
    "overlay": "",
@@ -1508,19 +1503,6 @@
    "section": ""
   },
   {
-   "who": "N",
-   "text": "The old inventor begs for more time.",
-   "shots": [
-    [
-     6146,
-     4
-    ]
-   ],
-   "overlay": "",
-   "pause": 0.3,
-   "section": ""
-  },
-  {
    "who": "JUDGE",
    "text": "It is out of my hands.",
    "shots": [
@@ -1730,8 +1712,8 @@
      2.5
     ],
     [
-     6384,
-     0.9
+     6459,
+     3
     ],
     [
      6463,
@@ -1762,19 +1744,6 @@
     [
      6477.5,
      4
-    ]
-   ],
-   "overlay": "",
-   "pause": 0.4,
-   "section": ""
-  },
-  {
-   "who": "SINGLE O",
-   "text": "You got me right.",
-   "shots": [
-    [
-     6481.6,
-     2
     ]
    ],
    "overlay": "",
@@ -1855,8 +1824,12 @@
    "text": "He lost fifty years. But one person still remembered his name.",
    "shots": [
     [
-     6512.8,
-     1.7
+     6507,
+     2.8
+    ],
+    [
+     6512.6,
+     1.9
     ]
    ],
    "overlay": "",
@@ -1865,7 +1838,7 @@
   },
   {
    "who": "N",
-   "text": "This film was made in 1930. It imagined video calls. We got them. It imagined babies made without a pregnancy. We are not there. But the first baby conceived in a lab was born in 1978.",
+   "text": "This film was made in 1930. It imagined video calls. We got them. It imagined babies from a machine. We are not there. But the first baby conceived in a lab was born in 1978.",
    "shots": [
     [
      866,
@@ -1878,6 +1851,10 @@
     [
      1510,
      1.1
+    ],
+    [
+     1505,
+     3
     ],
     [
      1042,
@@ -1918,12 +1895,12 @@
      1.8
     ],
     [
-     1035,
-     1
+     1014.3,
+     4
     ],
     [
-     1063,
-     0.9
+     1032.6,
+     2
     ]
    ],
    "overlay": "",
@@ -1939,12 +1916,12 @@
      3.5
     ],
     [
-     1024.2,
-     0.9
+     1059,
+     0.8
     ],
     [
-     1026,
-     1.9
+     1018,
+     3.5
     ]
    ],
    "overlay": "",
