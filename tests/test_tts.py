@@ -28,7 +28,7 @@ def fake(monkeypatch):
     monkeypatch.setattr(config, "TTS_VOICE", "main-voice")
     monkeypatch.setattr(config, "TTS_FALLBACK_VOICE", None)
     monkeypatch.setattr(tts, "_speak", speak)
-    monkeypatch.setattr(tts, "_trim", lambda raw, path: raw)
+    monkeypatch.setattr(tts, "_trim", lambda raw, path, tight=False: raw)
     monkeypatch.setattr(tts, "media_duration", lambda p: 2.0)
     monkeypatch.setattr(tts.time, "sleep", lambda s: state["sleeps"].append(s))
     return state
@@ -95,9 +95,45 @@ def test_voice_rate_and_fallback_can_be_given_per_call(monkeypatch, tmp_path):
 
     monkeypatch.setattr(config, "OFFLINE_TEST", False)
     monkeypatch.setattr(tts, "_speak", speak)
-    monkeypatch.setattr(tts, "_trim", lambda raw, path: raw)
+    monkeypatch.setattr(tts, "_trim", lambda raw, path, tight=False: raw)
     monkeypatch.setattr(tts, "media_duration", lambda p: 2.0)
     monkeypatch.setattr(tts, "RETRY_WAITS", ())
     out = tts.synthesize(_scenes(2), tmp_path, voice="en-main", rate="+5%", fallback="en-backup", lang="en")
     assert len(out) == 2
     assert calls == [("en-main", "+5%"), ("en-backup", "+5%"), ("en-backup", "+5%")]
+
+
+def _tone_clip(path, parts):
+    """parts: (seconds, volume); volume 0 is silence."""
+    import subprocess
+    inputs, labels = [], ""
+    for i, (sec, vol) in enumerate(parts):
+        src = f"sine=frequency=220:sample_rate=24000:duration={sec},volume={vol}" if vol else f"anullsrc=r=24000:cl=mono,atrim=duration={sec}"
+        inputs += ["-f", "lavfi", "-i", src]
+        labels += f"[{i}:a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex",
+                    f"{labels}concat=n={len(parts)}:v=0:a=1", str(path)], check=True)
+    return path
+
+
+def _volume(path, start, length):
+    import re, subprocess
+    out = subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(start), "-t", str(length), "-i", str(path), "-af",
+                          "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.search(r"mean_volume: (-?[\d.]+)", out).group(1))
+
+
+def test_tight_trim_shortens_stops_and_lifts_quiet_lines(tmp_path):
+    # two sentences with the voice's 0.9 s stop between them, the second one 8 dB quieter
+    raw = _tone_clip(tmp_path / "raw.wav", [(2, 1.0), (0.9, 0), (2, 0.4)])
+    plain = tts._trim(raw, tmp_path / "plain.wav")
+    tight = tts._trim(raw, tmp_path / "tight.wav", tight=True)
+    assert 4.8 < tts.media_duration(plain) < 5.0
+    assert 4.3 < tts.media_duration(tight) < 4.6  # only the stop got shorter, no speech was cut
+    assert _volume(plain, 0.5, 1) - _volume(plain, 3.4, 1) > 7
+    assert _volume(tight, 0.5, 1) - _volume(tight, 3.0, 1) < 4
+
+
+def test_tight_trim_keeps_short_breaths(tmp_path):
+    raw = _tone_clip(tmp_path / "raw.wav", [(1, 1.0), (0.15, 0), (1, 1.0)])
+    assert abs(tts.media_duration(tts._trim(raw, tmp_path / "t.wav", tight=True)) - 2.15) < 0.06

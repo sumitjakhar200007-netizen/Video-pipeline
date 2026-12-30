@@ -79,6 +79,9 @@ jobs:
           VIDEO_FORMAT: ${{ inputs.format || (github.event.schedule == '30 12 2-30/2 * *' && 'whatif' || 'myth') }}
           WHATIF_CHANNEL_NAME: ${{ vars.WHATIF_CHANNEL_NAME }}
           TOPIC: ${{ inputs.topic }}
+          # The daily runs only make scripts from scripts/; none waiting = no video that day. "Run workflow" by hand
+          # still lets the free AI write when no script is waiting or a new topic is typed.
+          WRITTEN_ONLY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           # Optional settings live in repository variables (Settings > Secrets and variables > Actions > Variables).
           CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
@@ -121,7 +124,7 @@ jobs:
           cat $OUT/timing_*.json || true
 
       - name: Save video for download
-        if: always()
+        if: always() && steps.make.outputs.made != 'false'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.make.outcome == 'success' && 'video' || 'REJECTED-do-not-upload' }}-${{ inputs.format || (github.event.schedule == '30 12 2-30/2 * *' && 'whatif' || 'myth') }}-${{ github.run_number }}
@@ -139,6 +142,19 @@ jobs:
             output/voice_samples/
           if-no-files-found: ignore
           # Download within 3 days. Old files are deleted to stay inside the free storage limit.
+          retention-days: 3
+
+      # The clean pictures and voice clips of a hand-written video, so one bad picture can be fixed without redrawing all.
+      - name: Save pictures and voice clips
+        if: always() && github.event_name == 'workflow_dispatch' && steps.make.outputs.made != 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: parts-${{ github.run_number }}
+          path: |
+            output/images/
+            output/audio/*.wav
+            output/audio_short/*.wav
+          if-no-files-found: ignore
           retention-days: 3
 
       - name: Remember topics (made and failed)

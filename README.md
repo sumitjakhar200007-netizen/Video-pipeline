@@ -6,6 +6,9 @@ Makes a long Hinglish YouTube video with AI stick figure visuals every day, usin
 
 It runs on **GitHub Actions** every day at 6:00 PM IST. Nothing has to run on your phone or computer.
 
+**Since 27 Dec 2026 the daily runs only make scripts from [scripts/](scripts/README.md)**, written and fact-checked by hand. A day with no
+new script there makes no video. The free AI writer described here still works when you start a run by hand.
+
 Setup steps are in [SETUP.md](SETUP.md).
 
 ## Hook and title check (free, no extra AI request)
@@ -55,7 +58,7 @@ Adapted from a hook script builder prompt by Razvan Paraschiv (cut from 60 to 40
 | `LLM_PROVIDERS` | gemini,groq,cerebras,cloudflare,openrouter | Order of AI services to try (only those with a key are used; gemini, groq and cerebras are optional). A model that takes over `LLM_SLOW_SECONDS` (180) to answer is tried after the others for the rest of the run, and one that needs over `LLM_REQUEST_SECONDS` (300) is dropped for the run |
 | `CF_TEXT_NEURON_BUDGET` | 6500 | Cloudflare neurons a run may spend on text (rest of the free 10,000 is kept for images) |
 | `WHATIF_CHANNEL_NAME` | Kya Hota Agar | Channel name used in the "what if" series scripts |
-| `IMAGE_PROVIDERS` | cloudflare,pollinations | Order of image services to try (Cloudflare is skipped when its secrets are not set; free Pollinations without a key is limited to 1 image per 45 s) |
+| `IMAGE_PROVIDERS` | flux2,cloudflare,pollinations | Order of image services to try (`flux2` is Cloudflare's FLUX.2, 16:9; `cloudflare` is the older square FLUX.1; both are skipped when its secrets are not set; free Pollinations without a key is limited to 1 image per 45 s) |
 | `THUMB_VERDICT` | off | `on` puts the verdict badge (MYTH / SACH / SHAYAD...) back on Hindi thumbnails. Off because the badge answers the title's question before anyone clicks |
 | `SHORT_MAX_SECONDS` | 40 | Longest Short. Was 58; viewers left the 56-second air purifier Short after 9 seconds on average |
 

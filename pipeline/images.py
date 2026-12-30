@@ -83,6 +83,10 @@ class ImageFailed(RuntimeError):
     pass
 
 
+class DailyLimit(ImageFailed):
+    """Cloudflare's free allowance is gone until 00:00 UTC; asking again only wastes minutes."""
+
+
 def _validate(data: bytes) -> Image.Image:
     if len(data) < 5_000:
         raise ImageFailed(f"image too small ({len(data)} bytes)")
@@ -170,15 +174,61 @@ def _cloudflare(prompt: str, seed: int) -> Image.Image:
                     raise ImageFailed(f"no image in response: {str(payload)[:150]}")
                 return _validate(base64.b64decode(b64))
             errors.append(f"HTTP {r.status_code}: {r.text[:150]}")
+            if "daily free allocation" in r.text:
+                raise DailyLimit("cloudflare: the free daily allowance is used up")
             if r.status_code in (400, 401, 403):
                 break
+        except DailyLimit:
+            raise
         except (requests.RequestException, ImageFailed, ValueError) as exc:
             errors.append(str(exc)[:150])
         time.sleep(8 * (attempt + 1))
     raise ImageFailed("cloudflare: " + "; ".join(errors[-3:]))
 
 
-PROVIDERS = {"pollinations": _pollinations, "cloudflare": _cloudflare}
+# FLUX.2 follows the scene far better than FLUX.1 schnell and draws real 16:9 pictures (schnell only makes squares, so
+# the sides had to be blurred). It reads long prompts, so the scene is not cut and comes first.
+FLUX2_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+FLUX2_SIZE = (1280, 720)
+FLUX2_CINEMATIC = ("Photorealistic still from a modern film, sharp detail, natural skin, clear bright light on the "
+                   "subject so it reads well on a phone, rich colour. No text, no letters, no logo, no watermark.")
+
+
+def flux2_prompt(scene_prompt: str) -> str:
+    if config.image_style() != "cinematic":
+        return compose(scene_prompt)
+    return f"{scene_prompt.strip().rstrip('.')}. {FLUX2_CINEMATIC}"
+
+
+def _flux2(prompt: str, seed: int) -> Image.Image:
+    url = f"https://api.cloudflare.com/client/v4/accounts/{config.CF_ACCOUNT_ID}/ai/run/{FLUX2_MODEL}"
+    form = {"prompt": flux2_prompt(prompt), "width": FLUX2_SIZE[0], "height": FLUX2_SIZE[1], "seed": seed}
+    errors = []
+    for attempt in range(3):
+        try:
+            r = requests.post(url, headers={"Authorization": f"Bearer {config.CF_API_TOKEN}"},
+                              files={k: (None, str(v)) for k, v in form.items()}, timeout=120)
+            if r.status_code == 200:
+                if r.headers.get("content-type", "").startswith("image/"):
+                    return _validate(r.content)
+                b64 = (r.json().get("result") or {}).get("image")
+                if not b64:
+                    raise ImageFailed("no image in response")
+                return _validate(base64.b64decode(b64))
+            errors.append(f"HTTP {r.status_code}: {r.text[:150]}")
+            if "daily free allocation" in r.text:
+                raise DailyLimit("cloudflare: the free daily allowance is used up")
+            if r.status_code in (400, 401, 403):
+                break
+        except DailyLimit:
+            raise
+        except (requests.RequestException, ImageFailed, ValueError) as exc:
+            errors.append(str(exc)[:150])
+        time.sleep(8 * (attempt + 1))
+    raise ImageFailed("flux2: " + "; ".join(errors[-3:]))
+
+
+PROVIDERS = {"pollinations": _pollinations, "cloudflare": _cloudflare, "flux2": _flux2}
 
 
 def fit_frame(img: Image.Image, width: int = config.WIDTH, height: int = config.HEIGHT) -> Image.Image:
@@ -242,13 +292,17 @@ class TooManyImageFailures(RuntimeError):
     pass
 
 
-def generate_images(scenes: list[dict], out_dir: Path, seed: int, max_fallbacks: int | None = None) -> tuple[list[Path], int]:
-    """Returns (image paths, number of scenes that used the drawn fallback).
+def generate_images(scenes: list[dict], out_dir: Path, seed: int, max_fallbacks: int | None = None,
+                    cloudflare_only: bool = False) -> tuple[list[Path], int]:
+    """Returns (image paths, number of scenes that used the drawn fallback). `cloudflare_only` is for the hand-written
+    videos: Pollinations puts its logo on the picture, so those wait for the next day's free allowance instead.
     Stops early once more scenes failed than the quality gate allows, to save Actions minutes."""
     out_dir.mkdir(parents=True, exist_ok=True)
     paths, fallbacks = [], 0
     providers = [p for p in config.IMAGE_PROVIDERS if p in PROVIDERS
-                 and (p != "cloudflare" or (config.CF_ACCOUNT_ID and config.CF_API_TOKEN))]
+                 and (p not in ("cloudflare", "flux2") or (config.CF_ACCOUNT_ID and config.CF_API_TOKEN))]
+    if cloudflare_only:
+        providers = [p for p in providers if p != "pollinations"]
     log.info("Image services: %s", providers or "none (drawn images only)")
     for i, scene in enumerate(scenes):
         path = out_dir / f"scene_{i:03d}.png"
@@ -257,11 +311,17 @@ def generate_images(scenes: list[dict], out_dir: Path, seed: int, max_fallbacks:
             continue
         img = None
         if not config.OFFLINE_TEST:
-            for name in providers:
+            for name in list(providers):
                 try:
                     img = PROVIDERS[name](_prompt_for(scene["image_prompt"]), seed + i)
                     log.info("Scene %d image from %s", i, name)
                     break
+                except DailyLimit as exc:
+                    log.warning("Scene %d: %s", i, exc)
+                    if cloudflare_only:
+                        raise TooManyImageFailures("Cloudflare's free pictures for today are used up. The script "
+                                                   "stays waiting; run again after 5:30 AM IST.") from exc
+                    providers = [p for p in providers if p not in ("cloudflare", "flux2")]
                 except ImageFailed as exc:
                     log.warning("Scene %d: %s", i, exc)
             time.sleep(config.IMAGE_DELAY_SECONDS)
