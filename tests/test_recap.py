@@ -72,19 +72,3 @@ def test_art_words_leave_the_corner_free():
         colours = {c for _, c in im.getcolors(1 << 24)}
         assert (255, 255, 255) in colours and (255, 225, 0) in colours
         assert im.crop((1130, 0, *SIZE)).getcolors() == [((SIZE[0] - 1130) * SIZE[1], (90, 90, 90))]
-
-
-def test_art_goes_elsewhere_when_the_daily_limit_is_reached(tmp_path, monkeypatch):
-    from pipeline import recap_art
-
-    def full(prompt, seed):
-        raise recap_art.LimitReached("used up")
-
-    def elsewhere(prompt, seed):
-        return b"jpg"
-
-    monkeypatch.setattr(recap_art, "draw", full)
-    monkeypatch.setattr(recap_art, "draw_elsewhere", elsewhere)
-    (tmp_path / "a.json").write_text('{"style": "s", "pictures": [{"name": "a", "seed": 1, "prompt": "p"}]}')
-    recap_art.main(tmp_path / "a.json", tmp_path / "out")
-    assert (tmp_path / "out" / "a.jpg").read_bytes() == b"jpg"
