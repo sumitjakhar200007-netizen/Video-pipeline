@@ -1,0 +1,30 @@
+{
+ "style": "Epic cinematic movie poster digital painting, very sharp, rich saturated colour, strong contrast between warm orange light and deep blue night. No text, no letters, no logo.",
+ "pictures": [
+  {
+   "name": "face",
+   "seed": 11,
+   "prompt": "Extreme close-up of the terrified face of a man in his thirties with short messy black hair and a short beard, wearing a red jacket, on the right half of the picture, eyes wide open, looking at the viewer, warm orange firelight on his face. Behind him on the left, many pale vampire faces with glowing white eyes press against a dark window at night."
+  },
+  {
+   "name": "torch",
+   "seed": 12,
+   "prompt": "a man in his thirties with short messy black hair and a short beard, wearing a red jacket, seen from the waist up on the right side, holding a burning torch up high, afraid but brave, looking at the viewer. Behind him in the dark blue night a huge crowd of pale undead people with glowing eyes fills a ruined city street."
+  },
+  {
+   "name": "door",
+   "seed": 13,
+   "prompt": "Seen from inside a dark house: a man in his thirties with short messy black hair and a short beard, wearing a red jacket on the right pushes his back hard against a wooden front door to keep it shut, face to the viewer, terrified. Pale grey hands break through the door around him, cold blue light shines through the cracks."
+  },
+  {
+   "name": "wife",
+   "seed": 14,
+   "prompt": "Two big faces side by side. On the left a pale undead woman with long dark wet hair and glowing white eyes in cold blue moonlight, staring at the viewer. On the right a man in his thirties with short messy black hair and a short beard, wearing a red jacket, in warm orange light, shocked, looking at her."
+  },
+  {
+   "name": "doorway",
+   "seed": 15,
+   "prompt": "Wide shot at night from behind a crowd of hundreds of pale undead people, dark silhouettes with a blue rim light, all facing one small house. In its bright glowing orange doorway stands one man in a red jacket, large and clear in the centre right."
+  }
+ ]
+}

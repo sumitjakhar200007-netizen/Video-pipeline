@@ -37,3 +37,38 @@ class Recap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_lift_brightens_only_dark_shots():
+    from PIL import Image
+
+    from pipeline.recap_video import lift
+
+    dark, bright = Image.new("RGB", (64, 36), (20, 20, 20)), Image.new("RGB", (64, 36), (90, 90, 90))
+    assert lift([dark], 58)[0].getpixel((9, 9))[0] > 40
+    assert lift([bright], 58)[0].getpixel((9, 9)) == (90, 90, 90)
+    assert lift([dark], 0)[0].getpixel((9, 9)) == (20, 20, 20)
+
+
+def test_art_reads_both_kinds_of_answer():
+    import base64
+    from types import SimpleNamespace
+
+    from pipeline.recap_art import picture
+
+    raw = SimpleNamespace(headers={"content-type": "image/jpeg"}, content=b"jpg")
+    coded = SimpleNamespace(headers={"content-type": "application/json"},
+                            json=lambda: {"result": {"image": base64.b64encode(b"jpg").decode()}})
+    assert picture(raw) == picture(coded) == b"jpg"
+
+
+def test_art_words_leave_the_corner_free():
+    from PIL import Image
+
+    from pipeline.recap_art import SIZE, words
+
+    for rows in (["LAST MAN", "|ALIVE"], ["DEAD WIFE |RETURNS"]):
+        im = words(Image.new("RGB", SIZE, (90, 90, 90)), rows)
+        colours = {c for _, c in im.getcolors(1 << 24)}
+        assert (255, 255, 255) in colours and (255, 225, 0) in colours
+        assert im.crop((1130, 0, *SIZE)).getcolors() == [((SIZE[0] - 1130) * SIZE[1], (90, 90, 90))]
