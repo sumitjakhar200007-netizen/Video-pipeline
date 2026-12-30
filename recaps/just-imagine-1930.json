@@ -408,7 +408,7 @@
   },
   {
    "who": "N",
-   "text": "They show him the city. Two hundred and fifty floors high. Almost nobody drives. Everybody flies.",
+   "text": "They show him the city. The towers are two hundred and fifty stories tall. Almost nobody drives. Everybody flies.",
    "shots": [
     [
      164.2,
@@ -1007,8 +1007,12 @@
    "text": "You boys is all I got.",
    "shots": [
     [
-     4131.5,
-     3.4
+     4129.3,
+     1.6
+    ],
+    [
+     4139,
+     3
     ]
    ],
    "overlay": "",
@@ -1041,8 +1045,8 @@
    "text": "Which means somebody made it.",
    "shots": [
     [
-     4366,
-     4
+     4359.5,
+     3.5
     ]
    ],
    "overlay": "",
@@ -1144,7 +1148,7 @@
   },
   {
    "who": "N",
-   "text": "But she isn't smiling. And when Single O goes to greet his friend the giant, the giant knocks him down.",
+   "text": "But this is not the same smile. And when Single O goes to greet his friend the giant, the giant knocks him down.",
    "shots": [
     [
      5098,
@@ -1842,7 +1846,11 @@
    "shots": [
     [
      866,
-     4
+     3
+    ],
+    [
+     873,
+     3
     ],
     [
      909,
