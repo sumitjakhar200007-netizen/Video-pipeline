@@ -46,6 +46,12 @@ VARIANTS = [  # (file name, scenes, flow punctuation on?, gap between scenes)
 ]
 
 
+# How to write a word so the voice says it right ("Run workflow" with voice_samples on and the topic "spelling").
+# Sj heard "ज़हर" as "zhr" on 28 Dec. One file: the number is spoken first, then the same line with each spelling.
+SPELLINGS = [("ज़हर", "ज़हरीला"), ("ज़ेहर", "ज़ेहरीला"), ("जहर", "जहरीला"), ("ज़हेर", "ज़हेरीला"), ("ज़ैहर", "ज़ैहरीला")]
+SPELLING_LINE = "ये तुम्हारे body का {0} है। {0}! पैर के रास्ते! यानी साफ पानी भी {1} निकला?"
+
+
 async def _say(text: str, voice: str, rate: str, pitch: str, path: Path) -> None:
     import edge_tts
 
@@ -81,10 +87,27 @@ def _variant(name: str, scenes: list[str], flow: bool, gap: float, out: Path) ->
         p.unlink()
 
 
+def spelling_test(out: Path) -> None:
+    from .tts import _trim
+
+    parts = []
+    for i, words in enumerate(SPELLINGS, 1):
+        for kind, text in (("n", f"Number {i}।"), ("s", SPELLING_LINE.format(*words))):
+            raw = out / f"_{i}{kind}.mp3"
+            asyncio.run(_say(text, config.TTS_VOICE, config.TTS_RATE, "+0Hz", raw))
+            parts.append(_trim(raw, out / f"_{i}{kind}.wav"))
+    _join(parts, 0.5, out / "spelling_test.mp3")
+    for p in out.glob("_*"):
+        p.unlink()
+
+
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     out = config.OUTPUT_DIR / "voice_samples"
     out.mkdir(parents=True, exist_ok=True)
+    if (config.TOPIC_OVERRIDE or "").lower() == "spelling":
+        spelling_test(out)
+        return 0
     text = normalize_tts(NEW)
     made = 0
     for name, scenes, flow, gap in VARIANTS:
