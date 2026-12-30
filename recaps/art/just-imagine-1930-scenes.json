@@ -2,24 +2,19 @@
  "style": "Photorealistic still from a big-budget modern science fiction film, natural realistic skin and light, sharp detail, wide 24mm lens, bright enough to read when small, cool teal colours with one bright red accent. No text, no letters, no logo.",
  "pictures": [
   {
-   "name": "wakes",
-   "seed": 31,
-   "prompt": "Inside a bright futuristic hospital laboratory, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red sweater vest and baggy knee-length golf trousers, sits up inside an open glass capsule full of white cold mist, looking down at his own hands in shock. He holds an old wooden golf club. Around the capsule a ring of doctors in plain white coats leans in and stares at him. Tall windows behind show a gigantic futuristic city with flying cars."
+   "name": "wakes2",
+   "seed": 41,
+   "prompt": "Inside a bright futuristic hospital laboratory, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red argyle sweater vest, sits upright in an open horizontal glass capsule full of cold white mist, large in the centre of the picture, eyes wide open in shock. His right hand holds an old wooden golf club upright. Six doctors in plain white coats stand back in a half circle behind the capsule and stare at him in amazement. Tall windows show a gigantic futuristic city with flying cars."
   },
   {
-   "name": "city",
-   "seed": 32,
-   "prompt": "Seen from behind, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red sweater vest and baggy knee-length golf trousers, stands alone on a high balcony in the lower left, large and clear, an old wooden golf club hanging from his hand. In front of him in bright daylight a gigantic futuristic city of white towers with hundreds of storeys, sky bridges and many flying cars fills the whole picture."
+   "name": "wakes3",
+   "seed": 42,
+   "prompt": "a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red argyle sweater vest, burnt and smoking at the shoulders, climbs out of a tall open glass capsule full of cold white mist, large in the centre of the picture, looking around in shock. A crowd of amazed doctors in plain white coats steps back from him on both sides. Bright futuristic laboratory, tall windows with a gigantic futuristic city and flying cars."
   },
   {
-   "name": "green",
-   "seed": 33,
-   "prompt": "Seen from behind, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red sweater vest and baggy knee-length golf trousers, stands on one small round patch of green golf grass with a small flag, an old wooden golf club in his hand, smoke rising from his shoulders. The patch of grass is in the middle of a busy street of a gigantic futuristic city of white towers with flying cars, and people in silver clothes stop and stare at him."
-  },
-  {
-   "name": "son",
-   "seed": 34,
-   "prompt": "In a wide bright futuristic hall, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red sweater vest and baggy knee-length golf trousers, stands on the left face to face with a very old man with a long white beard in a grey suit, who reaches out one shaking hand towards him with tears in his eyes. Behind them huge windows show a gigantic futuristic city with flying cars."
+   "name": "green2",
+   "seed": 43,
+   "prompt": "Seen from behind, a man in his thirties with messy red hair, wearing a cream 1930 golf outfit with a bright red argyle sweater vest and baggy knee-length trousers, stands on one small round patch of real golf grass, an old wooden golf club in his hand, thin smoke rising from his shoulders. The grass is in the middle of a busy street of a gigantic futuristic city of white towers with flying cars. On both sides a crowd of ordinary men and women in plain white modern clothes has stopped and stares at him with open mouths."
   }
  ]
 }
