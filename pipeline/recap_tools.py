@@ -137,6 +137,23 @@ def compare(said: list, heard: list) -> tuple[list, list]:
     return errors, other
 
 
+NUMBERS = dict(zip("one two three four five six seven eight nine ten twenty thirty forty fifty sixty seventy eighty "
+                   "ninety".split(), [*range(1, 11), *range(20, 100, 10)]))
+
+
+def number(text: str) -> int | None:
+    """'two hundred and fifty' -> 250; None when it is not a written-out number."""
+    total = 0
+    for w in text.split():
+        if w == "hundred" and total:
+            total *= 100
+        elif w in NUMBERS:
+            total += NUMBERS[w]
+        elif w != "and":
+            return None
+    return total or None
+
+
 def check(recap: str, voice: str, out: str) -> bool:
     from faster_whisper import WhisperModel
 
@@ -172,11 +189,13 @@ def check(recap: str, voice: str, out: str) -> bool:
         e = sorted(x for t, x in errors if lo <= t < lo + 90)
         say(bool(e) and abs(e[len(e) // 2]) < 0.15, f"from {lo} s the voice is {e[len(e) // 2] if e else 9:+.2f} s off")
     for t, a, b in other:
+        if b.isdigit() and number(a) == int(b):
+            continue  # the same number, heard as digits
         if len(a.split()) > 3 or not b:
             say(False, f"at {t:.0f} s: written '{a}', heard '{b}'")
         else:
             print("     ", f"{t:.0f} s: {a} / {b}")
-    return ok
+    return bool(ok)  # numpy's own False is not `is False`, so a failed check used to end like a good one
 
 
 LIMIT_MB = 150  # Sj, 27 Dec 2026: one file per recap, under this size
