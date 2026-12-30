@@ -7,11 +7,6 @@
    "prompt": "In a pitch dark round operating theatre, a man in his forties in a singed old black evening suit with a loose white bow tie, thin face, dark messy hair sits up on a steel table in the lower left, large in the picture, gasping, eyes wide open, lit hard from one side. Above him towers a huge 1930s laboratory machine: a thick diagonal column rising to the upper right, wrapped in a row of large blazing white-blue neon rings, held by a black steel ladder frame, with clusters of round glass bulbs, tall glass tubes, copper coils and sparks around it. Behind, in deep shadow, surgeons in long old-fashioned white cotton gowns step back in fear."
   },
   {
-   "name": "below",
-   "seed": 42,
-   "prompt": "Low angle. a man in his forties in a singed old black evening suit with a loose white bow tie, thin face, dark messy hair lies on an operating table in the foreground, his face upside down towards the viewer, eyes just snapped open. Directly above him hangs a huge 1930s laboratory machine: a thick diagonal column rising to the upper right, wrapped in a row of large blazing white-blue neon rings, held by a black steel ladder frame, with clusters of round glass bulbs, tall glass tubes, copper coils and sparks around it. Thin lightning jumps from the lowest ring to his chest. One doctor in a white gown watches from the black background."
-  },
-  {
    "name": "stand",
    "seed": 43,
    "prompt": "Seen from behind, a man in his forties in a singed old black evening suit with a loose white bow tie, thin face, dark messy hair stands small in the lower left third, looking up at a huge 1930s laboratory machine: a thick diagonal column rising to the upper right, wrapped in a row of large blazing white-blue neon rings, held by a black steel ladder frame, with clusters of round glass bulbs, tall glass tubes, copper coils and sparks around it, which fills most of the picture. In the dark balcony above, rows of surgeons in long old-fashioned white cotton gowns look down at him, barely lit."
@@ -25,11 +20,6 @@
    "name": "face",
    "seed": 45,
    "prompt": "Big close-up on the left half: the face of a man in his forties in a singed old black evening suit with a loose white bow tie, thin face, dark messy hair, shocked, wet with sweat, half in black shadow, bright neon rings reflected in his eyes. On the right, out of the darkness, a huge 1930s laboratory machine: a thick diagonal column rising to the upper right, wrapped in a row of large blazing white-blue neon rings, held by a black steel ladder frame, with clusters of round glass bulbs, tall glass tubes, copper coils and sparks around it."
-  },
-  {
-   "name": "chair",
-   "seed": 46,
-   "prompt": "Wide symmetrical view of a dark operating theatre. In the centre a man in his forties in a singed old black evening suit with a loose white bow tie, thin face, dark messy hair is strapped upright in an iron chair, head up, eyes open, white light blazing around him. Behind him a huge 1930s laboratory machine: a thick diagonal column rising to the upper right, wrapped in a row of large blazing white-blue neon rings, held by a black steel ladder frame, with clusters of round glass bulbs, tall glass tubes, copper coils and sparks around it. On both sides the black silhouettes of surgeons in long old-fashioned white cotton gowns."
   }
  ]
 }

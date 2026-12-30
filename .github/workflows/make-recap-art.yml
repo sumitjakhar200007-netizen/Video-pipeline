@@ -15,7 +15,7 @@ permissions:
 jobs:
   art:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
       - name: Get the code

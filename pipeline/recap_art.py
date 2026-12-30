@@ -15,7 +15,9 @@ import json
 import os
 import sys
 import time
+from io import BytesIO
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -23,6 +25,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 SIZE = (1280, 720)
 MAX_PICTURES = 8
+FREE_GAP_SECONDS = 50  # keyless Pollinations allows one picture every 45 s
 WORD_FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 WHITE, YELLOW = (255, 255, 255), (255, 225, 0)
 
@@ -33,6 +36,26 @@ def picture(response: requests.Response) -> bytes:
     return base64.b64decode(response.json()["result"]["image"])
 
 
+class LimitReached(RuntimeError):
+    """The free daily Cloudflare allowance is used up; it comes back at 00:00 UTC."""
+
+
+def draw_elsewhere(prompt: str, seed: int) -> bytes:
+    """The same fallback the daily videos use: free, slower, a weaker model."""
+    url = "https://image.pollinations.ai/prompt/" + quote(prompt, safe="")
+    params = {"width": 1344, "height": 768, "seed": seed, "nologo": "true", "private": "true", "model": "flux"}
+    said = ""
+    for _ in range(3):
+        time.sleep(FREE_GAP_SECONDS)
+        r = requests.get(url, params=params, timeout=120)
+        if r.status_code == 200:
+            out = BytesIO()
+            Image.open(BytesIO(r.content)).convert("RGB").resize(SIZE).save(out, "JPEG", quality=94)
+            return out.getvalue()
+        said = f"HTTP {r.status_code}: {r.text[:200]}"
+    raise RuntimeError(said)
+
+
 def draw(prompt: str, seed: int) -> bytes:
     url = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/ai/run/{MODEL}"
     form = {"prompt": prompt, "width": SIZE[0], "height": SIZE[1], "seed": seed}
@@ -41,6 +64,8 @@ def draw(prompt: str, seed: int) -> bytes:
                           files={k: (None, str(v)) for k, v in form.items()}, timeout=120)
         if r.status_code == 200:
             return picture(r)
+        if "daily free allocation" in r.text:
+            raise LimitReached(r.text[:200])
         if wait is None or r.status_code in (400, 401, 403):
             raise RuntimeError(f"HTTP {r.status_code}: {r.text[:300]}")
         time.sleep(wait)
@@ -72,9 +97,16 @@ def main(source: Path, out: Path) -> None:
     if len(art["pictures"]) > MAX_PICTURES:
         raise ValueError(f"at most {MAX_PICTURES} pictures a run")
     out.mkdir(parents=True, exist_ok=True)
+    source_of = draw
     for p in art["pictures"]:
-        (out / f"{p['name']}.jpg").write_bytes(draw(f"{p['prompt']} {art['style']}", p["seed"]))
-        print(p["name"], "ok", flush=True)
+        prompt = f"{p['prompt']} {art['style']}"
+        try:
+            data = source_of(prompt, p["seed"])
+        except LimitReached:
+            source_of = draw_elsewhere
+            data = source_of(prompt, p["seed"])
+        (out / f"{p['name']}.jpg").write_bytes(data)
+        print(p["name"], source_of.__name__, flush=True)
 
 
 if __name__ == "__main__":
