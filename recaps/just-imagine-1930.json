@@ -1,0 +1,1985 @@
+{
+ "id": "just-imagine-1930",
+ "film_label": "JUST IMAGINE (1930)  dir. David Butler",
+ "watermark": "AI.recapclips",
+ "look": {
+  "size": [
+   1280,
+   720
+  ],
+  "crop": [
+   168,
+   4,
+   1112,
+   716
+  ],
+  "speed": 1.0,
+  "lift": 58
+ },
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ],
+  "SINGLE O": [
+   "en-US-RogerNeural",
+   "-2%",
+   "+4Hz"
+  ],
+  "J-21": [
+   "en-US-EricNeural",
+   "+0%",
+   "-2Hz"
+  ],
+  "RT-42": [
+   "en-US-BrianNeural",
+   "+4%",
+   "+0Hz"
+  ],
+  "DOCTOR": [
+   "en-GB-ThomasNeural",
+   "-6%",
+   "-6Hz"
+  ],
+  "Z-4": [
+   "en-GB-RyanNeural",
+   "-8%",
+   "-10Hz"
+  ],
+  "MT-3": [
+   "en-US-GuyNeural",
+   "+0%",
+   "-4Hz"
+  ],
+  "JUDGE": [
+   "en-US-SteffanNeural",
+   "-6%",
+   "-8Hz"
+  ],
+  "THE STRANGER": [
+   "en-US-GuyNeural",
+   "-12%",
+   "-14Hz"
+  ],
+  "D-6": [
+   "en-US-JennyNeural",
+   "+4%",
+   "+6Hz"
+  ],
+  "OLD MAN": [
+   "en-GB-ThomasNeural",
+   "-14%",
+   "+6Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The marriage law",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The rocket",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Mars",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The tunnels",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The ending",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "who": "N",
+   "text": "Right now, hundreds of people are frozen, waiting to be woken up.",
+   "shots": [
+    [
+     1024.2,
+     0.9
+    ],
+    [
+     1008,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "This man was. Fifty years after lightning killed him.",
+   "shots": [
+    [
+     1049,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "The place is New York. The year is 1980. And in this room, a doctor is about to break the oldest rule there is.",
+   "shots": [
+    [
+     176.5,
+     2.5
+    ],
+    [
+     1014.3,
+     4
+    ],
+    [
+     1042,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "Back from the dead"
+  },
+  {
+   "who": "N",
+   "text": "The body belongs to a man who went out to play golf in 1930. The lightning hit him in the middle of his swing.",
+   "shots": [
+    [
+     976,
+     4
+    ],
+    [
+     1018,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The doctors lean in. Nobody says a word.",
+   "shots": [
+    [
+     1029.3,
+     1.9
+    ],
+    [
+     1033,
+     1.3
+    ],
+    [
+     1038,
+     0.9
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then the power comes on.",
+   "shots": [
+    [
+     1022.2,
+     1.2
+    ],
+    [
+     1059,
+     0.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "DOCTOR",
+   "text": "How do you feel?",
+   "shots": [
+    [
+     1065.2,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Where am I? What happened?",
+   "shots": [
+    [
+     1070,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "DOCTOR",
+   "text": "You were struck by lightning in 1930. This is 1980.",
+   "shots": [
+    [
+     1093.5,
+     5.5
+    ]
+   ],
+   "overlay": "50 YEARS LATER",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Fifty years. His home. His wife. His little boy.",
+   "shots": [
+    [
+     1100,
+     3
+    ],
+    [
+     1145,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "DOCTOR",
+   "text": "To me, you were just an experiment.",
+   "shots": [
+    [
+     1143,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Well, you brought me to life. What's going to happen to me now?",
+   "shots": [
+    [
+     1147,
+     4.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "DOCTOR",
+   "text": "If you're unhappy, I can kill you again.",
+   "shots": [
+    [
+     1152,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And that's it. They are finished with him.",
+   "shots": [
+    [
+     1164.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So here is the question. Everyone he loved is gone. Except one person. And he won't find out who, until the very end.",
+   "shots": [
+    [
+     1190,
+     2.5
+    ],
+    [
+     1216,
+     4
+    ],
+    [
+     1232,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Two strangers feel sorry for him, and take him home. Their names are J-21, and RT-42. Those are their real names.",
+   "shots": [
+    [
+     1172,
+     4
+    ],
+    [
+     1198,
+     3
+    ],
+    [
+     1240,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The year 1980"
+  },
+  {
+   "who": "N",
+   "text": "In this world, everybody is a number. The good ones are taken. So he picks a new one.",
+   "shots": [
+    [
+     1243,
+     3
+    ],
+    [
+     1248,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Shake hands with old Single O.",
+   "shots": [
+    [
+     1256,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They show him the city. Two hundred and fifty floors high. Almost nobody drives. Everybody flies.",
+   "shots": [
+    [
+     164.2,
+     3
+    ],
+    [
+     188,
+     3
+    ],
+    [
+     204,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He is hungry. He hasn't eaten in fifty years. So they buy him clam chowder, roast beef, beets, asparagus, pie, and coffee.",
+   "shots": [
+    [
+     1345,
+     4
+    ],
+    [
+     1350,
+     3
+    ],
+    [
+     1373,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "All of it is one pill.",
+   "shots": [
+    [
+     1387,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "The roast beef was a little bit tough.",
+   "shots": [
+    [
+     1396.5,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The beer is a pill too. Then he sees a young couple who want a baby. A boy. They go to a machine.",
+   "shots": [
+    [
+     1463,
+     3
+    ],
+    [
+     1495,
+     2.5
+    ],
+    [
+     1501,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And a baby comes out.",
+   "shots": [
+    [
+     1508.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Give me the good old days!",
+   "shots": [
+    [
+     1524.3,
+     2.7
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It is funny. Until you find out what this world does to the people who live in it.",
+   "shots": [
+    [
+     1525.5,
+     1.5
+    ],
+    [
+     212,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "J-21 is in love with a girl called LN-18. They meet up here, between two planes, because it is the only place left to talk.",
+   "shots": [
+    [
+     229,
+     4
+    ],
+    [
+     236,
+     2.3
+    ],
+    [
+     241,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The marriage law"
+  },
+  {
+   "who": "N",
+   "text": "In 1980, you don't choose who you marry. A court does. And another man wants her too. MT-3. He owns a newspaper.",
+   "shots": [
+    [
+     265,
+     2.5
+    ],
+    [
+     270,
+     4
+    ],
+    [
+     2212.5,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "JUDGE",
+   "text": "Tribunal has decided in favor of MT-3.",
+   "shots": [
+    [
+     282,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "J-21 can appeal. He has four months to become a more important man than MT-3. And he is only a pilot.",
+   "shots": [
+    [
+     292,
+     4
+    ],
+    [
+     296,
+     3
+    ],
+    [
+     559,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "J-21",
+   "text": "Everything that can be done in aviation's already been done.",
+   "shots": [
+    [
+     570.5,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He sneaks in to see her anyway. And MT-3 catches them.",
+   "shots": [
+    [
+     1950,
+     3
+    ],
+    [
+     2200,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So that night, J-21 goes out alone. He stands on a bridge, in the dark, for a long time.",
+   "shots": [
+    [
+     2362,
+     4
+    ],
+    [
+     2396,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Somebody is watching him.",
+   "shots": [
+    [
+     2375.5,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "THE STRANGER",
+   "text": "I can give you your heart's desire.",
+   "shots": [
+    [
+     2447,
+     3.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The stranger takes him to an old man in a dark room. An inventor, called Z-4. And he has built something.",
+   "shots": [
+    [
+     2492,
+     3
+    ],
+    [
+     2508,
+     4
+    ],
+    [
+     2538,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "Z-4",
+   "text": "I have built a plane that will make the trip to Mars and return. It needs a brave man.",
+   "shots": [
+    [
+     2588,
+     9
+    ]
+   ],
+   "overlay": "MARS",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Nobody on Earth has ever done it. If J-21 comes back, no court can say he is a nobody.",
+   "shots": [
+    [
+     2618,
+     3
+    ],
+    [
+     2628,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "J-21",
+   "text": "Great. I could be back in time. I'll do it.",
+   "shots": [
+    [
+     2651,
+     4.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "Z-4",
+   "text": "Let me warn you that you may never get back.",
+   "shots": [
+    [
+     2675,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Three months and twenty-five days of flying. Five days on Mars. If he is one day late, she has to marry MT-3.",
+   "shots": [
+    [
+     2684,
+     4
+    ],
+    [
+     2698,
+     3
+    ],
+    [
+     2714,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "RT-42 says he is going too. They have been friends since they were kids. And on the last night, J-21 says goodbye to LN-18.",
+   "shots": [
+    [
+     2795,
+     4
+    ],
+    [
+     2814,
+     3
+    ],
+    [
+     3437,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The rocket"
+  },
+  {
+   "who": "N",
+   "text": "He gives her a letter. She must not open it until after four in the morning.",
+   "shots": [
+    [
+     3488,
+     4
+    ],
+    [
+     3509,
+     1.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She watches the clock. And she opens it early.",
+   "shots": [
+    [
+     3797,
+     2.5
+    ],
+    [
+     3808,
+     2.5
+    ],
+    [
+     3812.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He is leaving for Mars. Tonight.",
+   "shots": [
+    [
+     3840,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "At the rocket, MT-3 has come to shake his hand.",
+   "shots": [
+    [
+     3964,
+     2.5
+    ],
+    [
+     3904,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MT-3",
+   "text": "I think you're going to make it. And I'm pulling for it.",
+   "shots": [
+    [
+     3906,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then J-21 walks away. And somebody asks MT-3 if he really means it.",
+   "shots": [
+    [
+     3917,
+     2
+    ],
+    [
+     3922.6,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MT-3",
+   "text": "Of course not. He'll break his fool neck, I hope.",
+   "shots": [
+    [
+     3925,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "LN-18 flies there as fast as she can. She lands. She falls. She runs.",
+   "shots": [
+    [
+     3956,
+     1.3
+    ],
+    [
+     3980.5,
+     3
+    ],
+    [
+     4006,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And she is seconds too late.",
+   "shots": [
+    [
+     4012,
+     2.5
+    ],
+    [
+     4017,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "J-21 and RT-42 are in space. And there is a noise behind them.",
+   "shots": [
+    [
+     4037,
+     2
+    ],
+    [
+     4046,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "They are not alone.",
+   "shots": [
+    [
+     4064.5,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Single O has been hiding on board. So a man who died in 1930 is now on his way to another planet.",
+   "shots": [
+    [
+     4070,
+     3
+    ],
+    [
+     4078,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "You boys is all I got.",
+   "shots": [
+    [
+     4131.5,
+     3.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Months later, they come down. There is air. There are trees. And there is a path.",
+   "shots": [
+    [
+     4239,
+     1.6
+    ],
+    [
+     4266,
+     4
+    ],
+    [
+     4356,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Mars"
+  },
+  {
+   "who": "N",
+   "text": "Which means somebody made it.",
+   "shots": [
+    [
+     4366,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It leads to a palace. And to a queen. She can't speak their language. But she is kind to them.",
+   "shots": [
+    [
+     4442,
+     3
+    ],
+    [
+     4453,
+     3
+    ],
+    [
+     4499,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And she keeps trying to warn them about something. She holds up two fingers. They don't understand.",
+   "shots": [
+    [
+     4549,
+     3.5
+    ],
+    [
+     4562,
+     2.5
+    ],
+    [
+     4576,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She gives them a feast, and a show. And in the middle of it, something comes out of the dark.",
+   "shots": [
+    [
+     4926,
+     3
+    ],
+    [
+     4957,
+     3
+    ],
+    [
+     4998,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They are dragged away.",
+   "shots": [
+    [
+     5037,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "When it stops, they are in front of the queen again. Same face. Same crown.",
+   "shots": [
+    [
+     5061,
+     3
+    ],
+    [
+     5071.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But she isn't smiling. And when Single O goes to greet his friend the giant, the giant knocks him down.",
+   "shots": [
+    [
+     5098,
+     2.5
+    ],
+    [
+     5115,
+     4
+    ],
+    [
+     5120,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "RT-42",
+   "text": "Everybody on Mars has a twin. One of them good, one of them bad.",
+   "shots": [
+    [
+     5194,
+     6
+    ]
+   ],
+   "overlay": "EVERYBODY HAS A TWIN",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Two fingers. That was the warning. And now the bad ones have them.",
+   "shots": [
+    [
+     4562,
+     2.5
+    ],
+    [
+     5205,
+     3
+    ],
+    [
+     5212,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One day goes by. Then two. Then four. They have two hours left to leave, or the trip was for nothing.",
+   "shots": [
+    [
+     5388,
+     2.5
+    ],
+    [
+     5416,
+     2.5
+    ],
+    [
+     5438,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "J-21",
+   "text": "There's no need of my going back at all.",
+   "shots": [
+    [
+     5446,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then, a piece of the floor starts to move.",
+   "shots": [
+    [
+     5465.6,
+     2.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": "The tunnels"
+  },
+  {
+   "who": "D",
+   "text": "It is the giant. The good one.",
+   "shots": [
+    [
+     5469.6,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He leads them down into the tunnels. But his brother is down there too. And in the dark, you can't tell which one you just met.",
+   "shots": [
+    [
+     5478,
+     4
+    ],
+    [
+     5514,
+     1.1
+    ],
+    [
+     5556,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then comes the gas. J-21 falls. RT-42 falls.",
+   "shots": [
+    [
+     5497,
+     3
+    ],
+    [
+     5589,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The last man standing is the one who died in 1930.",
+   "shots": [
+    [
+     5584,
+     3
+    ],
+    [
+     5603,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "I get you up. And if I can't get you up, I lay down with you.",
+   "shots": [
+    [
+     5630.5,
+     7
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He is small. He is scared. And he takes one friend under each arm, and drags them all the way to the rocket.",
+   "shots": [
+    [
+     5650,
+     3
+    ],
+    [
+     5676,
+     3
+    ],
+    [
+     5701,
+     2.2
+    ],
+    [
+     5709,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The bad twin is right behind him.",
+   "shots": [
+    [
+     5718,
+     2.5
+    ],
+    [
+     5728,
+     2.6
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Single O gets thrown to the ground. He gets up. He gets thrown again. He gets up again.",
+   "shots": [
+    [
+     5744,
+     3
+    ],
+    [
+     5752,
+     3
+    ],
+    [
+     5763,
+     1.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And somehow, he wins.",
+   "shots": [
+    [
+     5784,
+     2.5
+    ],
+    [
+     5788,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The rest of them come running. The hatch shuts.",
+   "shots": [
+    [
+     5780,
+     0.9
+    ],
+    [
+     5794,
+     1.6
+    ],
+    [
+     5801.8,
+     0.8
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And they are off Mars.",
+   "shots": [
+    [
+     5816,
+     1.6
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then J-21 thinks of something terrible. They have no proof. They didn't bring anything back. Who is going to believe them?",
+   "shots": [
+    [
+     5840,
+     3
+    ],
+    [
+     5866,
+     3
+    ],
+    [
+     5873,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "I brought something with me.",
+   "shots": [
+    [
+     5880,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "On Earth, the four months are over. The telescopes see nothing. And the judge calls the case.",
+   "shots": [
+    [
+     5916,
+     3.5
+    ],
+    [
+     5930,
+     3
+    ],
+    [
+     6097,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The ending"
+  },
+  {
+   "who": "N",
+   "text": "He calls J-21. He calls him again. Nobody comes.",
+   "shots": [
+    [
+     6106,
+     3
+    ],
+    [
+     6119,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The old inventor begs for more time.",
+   "shots": [
+    [
+     6146,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "JUDGE",
+   "text": "It is out of my hands.",
+   "shots": [
+    [
+     6139,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And at that moment, there is a rocket over New York.",
+   "shots": [
+    [
+     6163.5,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The judge starts to give her to MT-3. So RT-42's girlfriend does the only thing she can think of. She lies. Very loudly.",
+   "shots": [
+    [
+     6176,
+     3
+    ],
+    [
+     6184.5,
+     3
+    ],
+    [
+     6190,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D-6",
+   "text": "This man is the father of my child!",
+   "shots": [
+    [
+     6200.5,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Nobody believes it. It doesn't matter. She only has to keep talking until that door opens.",
+   "shots": [
+    [
+     6229,
+     2
+    ],
+    [
+     6240,
+     3
+    ],
+    [
+     6266,
+     2.2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And it opens.",
+   "shots": [
+    [
+     6271,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "J-21 made it. But MT-3 isn't finished.",
+   "shots": [
+    [
+     6329,
+     3
+    ],
+    [
+     6333,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "MT-3",
+   "text": "How do we know he's been to Mars? I demand proof!",
+   "shots": [
+    [
+     6335.5,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So they open the door one more time.",
+   "shots": [
+    [
+     6350.5,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "That is what Single O brought back. The bad twin.",
+   "shots": [
+    [
+     6358,
+     2.5
+    ],
+    [
+     6364,
+     3
+    ]
+   ],
+   "overlay": "PROOF",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But how could such a small man beat a giant? So he shows them. One touch on the ear.",
+   "shots": [
+    [
+     6403,
+     3
+    ],
+    [
+     6412,
+     3
+    ],
+    [
+     6428.4,
+     1.2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And down he goes.",
+   "shots": [
+    [
+     6430.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "JUDGE",
+   "text": "I hereby grant you, J-21, license of marriage to LN-18.",
+   "shots": [
+    [
+     6452,
+     5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "J-21 has his girl. RT-42 has his. Everybody in that room is holding somebody. Except one man.",
+   "shots": [
+    [
+     6448,
+     2.5
+    ],
+    [
+     6384,
+     0.9
+    ],
+    [
+     6463,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then an old man walks up to him, and asks him a very strange question.",
+   "shots": [
+    [
+     6473,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "OLD MAN",
+   "text": "Did you live at 122 Schermerhorn Street, Brooklyn?",
+   "shots": [
+    [
+     6477.5,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "You got me right.",
+   "shots": [
+    [
+     6481.6,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "OLD MAN",
+   "text": "Did you have a wife, Hilda? And a son, Axel?",
+   "shots": [
+    [
+     6483.6,
+     3.6
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Yes, I did.",
+   "shots": [
+    [
+     6488,
+     2
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "OLD MAN",
+   "text": "Well, I'm your little son, Axel.",
+   "shots": [
+    [
+     6490.5,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The little boy he left behind in 1930. He is an old man now. Older than his own father.",
+   "shots": [
+    [
+     6494,
+     3
+    ],
+    [
+     6499,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "SINGLE O",
+   "text": "Climb up on my knee, sonny boy.",
+   "shots": [
+    [
+     6504,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He lost fifty years. But one person still remembered his name.",
+   "shots": [
+    [
+     6512.8,
+     1.7
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This film was made in 1930. It imagined video calls. We got them. It imagined babies made without a pregnancy. We are not there. But the first baby conceived in a lab was born in 1978.",
+   "shots": [
+    [
+     866,
+     4
+    ],
+    [
+     909,
+     3
+    ],
+    [
+     1510,
+     1.1
+    ],
+    [
+     1042,
+     3.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "Today"
+  },
+  {
+   "who": "N",
+   "text": "It put people on Mars by 1980. We still haven't gone.",
+   "shots": [
+    [
+     4274,
+     3.5
+    ],
+    [
+     4266,
+     2.5
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the dead? In Arizona, hundreds of frozen bodies and heads are waiting in metal tanks. The company's own president says he doesn't know if it will ever work.",
+   "shots": [
+    [
+     1005,
+     3
+    ],
+    [
+     1022,
+     1.8
+    ],
+    [
+     1035,
+     1
+    ],
+    [
+     1063,
+     1.3
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One last thing. The electric machines that woke up Single O were used again a year later. To wake up Frankenstein's monster.",
+   "shots": [
+    [
+     1008,
+     3.5
+    ],
+    [
+     1024.2,
+     0.9
+    ],
+    [
+     1026,
+     2.4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So would you do it? Sleep for fifty years, and wake up where nobody knows your name?",
+   "shots": [
+    [
+     1053,
+     3
+    ],
+    [
+     1220,
+     4
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Tell me in the comments.",
+   "shots": [
+    [
+     1159,
+     3
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}
