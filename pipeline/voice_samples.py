@@ -55,7 +55,14 @@ SPELLING_LINE = "ये तुम्हारे body का {0} है। {0}! 
 async def _say(text: str, voice: str, rate: str, pitch: str, path: Path) -> None:
     import edge_tts
 
-    await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
+    for wait in (5, 20, 60, 120, 0):  # the free voice service refuses a call now and then
+        try:
+            return await edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(path))
+        except Exception as exc:  # noqa: BLE001
+            if not wait:
+                raise
+            print(f"voice service: {exc}; trying again in {wait}s")
+            await asyncio.sleep(wait)
 
 
 def _join(parts: list[Path], pause: float, out: Path) -> None:
@@ -95,7 +102,7 @@ def spelling_test(out: Path) -> None:
         for kind, text in (("n", f"Number {i}।"), ("s", SPELLING_LINE.format(*words))):
             raw = out / f"_{i}{kind}.mp3"
             asyncio.run(_say(text, config.TTS_VOICE, config.TTS_RATE, "+0Hz", raw))
-            parts.append(_trim(raw, out / f"_{i}{kind}.wav"))
+            parts.append(_trim(raw, out / f"_{i}{kind}.wav", tight=True))
     _join(parts, 0.5, out / "spelling_test.mp3")
     for p in out.glob("_*"):
         p.unlink()

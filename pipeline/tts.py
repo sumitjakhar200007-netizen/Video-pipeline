@@ -1,10 +1,13 @@
 """Hinglish voiceover with free Microsoft Edge neural voices."""
 from __future__ import annotations
 
+import array
 import asyncio
 import logging
+import math
 import subprocess
 import time
+import wave
 from pathlib import Path
 
 from . import config
@@ -44,14 +47,61 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,
         "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse")
 
 
-def _trim(raw: Path, path: Path) -> Path:
-    """Cut the voice's own lead-in and trailing silence so every scene joins with the same short pause."""
+# Inside a scene the Hindi voice stops about 0.9 s after most sentences, longer than the pause between two scenes, so a
+# punch line lands late. TIGHT leaves about 0.4 s.
+TIGHT = "silenceremove=stop_periods=-1:stop_duration=0.2:stop_silence=0.2:stop_threshold=-50dB"
+# The voice says some lines much more quietly than the rest ("Na pair, na neend" was 7 dB down on 28 Dec). Each sentence
+# gets one steady gain that takes it most of the way to LEVEL_DB, so the stress inside a sentence stays as spoken.
+LEVEL_DB, LEVEL_SHARE, LEVEL_MAX_DB = -18.0, 0.8, 8.0
+
+
+def _level(path: Path) -> None:
+    """Even out the loudness from sentence to sentence, in place. The length does not change."""
+    with wave.open(str(path)) as w:
+        params, pcm = w.getparams(), array.array("h", w.readframes(w.getnframes()))
+    step = params.framerate // 50  # 20 ms
+    power = [sum(v * v for v in pcm[i:i + step]) / step for i in range(0, len(pcm), step)]
+    quiet = (32768 * 10 ** (-45 / 20)) ** 2
+    spans, start, gap = [], None, 0  # spoken stretches, split where the voice stops for 0.24 s or more
+    for i, p in enumerate(power + [0.0] * 12):
+        if p > quiet:
+            start, gap = (i if start is None else start), 0
+        elif start is not None:
+            gap += 1
+            if gap >= 12:
+                spans.append((start, i - gap + 1))
+                start = None
+    if not spans:
+        return
+    gains = []
+    for a, b in spans:
+        db = 10 * math.log10(sum(power[a:b]) / (b - a) / 32768 ** 2)
+        gain = 10 ** (max(-LEVEL_MAX_DB, min(LEVEL_MAX_DB, (LEVEL_DB - db) * LEVEL_SHARE)) / 20)
+        peak = max(abs(v) for v in pcm[a * step:b * step]) or 1
+        gains.append(min(gain, 0.95 * 32767 / peak))
+    # change from one gain to the next in the middle of the silence between two sentences
+    edges = [0] + [(spans[i][1] + spans[i + 1][0]) // 2 * step for i in range(len(spans) - 1)] + [len(pcm)]
+    for gain, a, b in zip(gains, edges, edges[1:]):
+        for i in range(a, b):
+            pcm[i] = max(-32768, min(32767, round(pcm[i] * gain)))
+    with wave.open(str(path), "wb") as w:
+        w.setparams(params)
+        w.writeframes(pcm.tobytes())
+
+
+def _trim(raw: Path, path: Path, tight: bool = False) -> Path:
+    """Cut the voice's own lead-in and trailing silence so every scene joins with the same short pause. `tight` also
+    shortens the stops between sentences and evens out the loudness. The clip's length is measured after this, so
+    pictures and captions follow it."""
     try:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", TRIM, "-ar", "24000", "-ac", "1",
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af",
+                        f"{TRIM},{TIGHT}" if tight else TRIM, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le",
                         str(path)], check=True)
         if media_duration(path) >= 0.5:
+            if tight:
+                _level(path)
             return path
-    except (subprocess.CalledProcessError, ValueError) as exc:
+    except (subprocess.CalledProcessError, ValueError, wave.Error) as exc:
         log.warning("Silence trim failed for %s: %s", raw.name, exc)
     return raw
 
@@ -109,7 +159,7 @@ def synthesize(scenes: list[dict], out_dir: Path, voice: str | None = None, rate
                     break
             if not done:
                 raise TTSFailed(f"Voiceover failed for scene {i}: {last}")
-            path = _trim(path, out_dir / f"scene_{i:03d}.wav")
+            path = _trim(path, out_dir / f"scene_{i:03d}.wav", tight=(lang or config.lang()) != "en")
         dur = media_duration(path)
         if dur < 0.5:
             raise TTSFailed(f"Voiceover for scene {i} is too short ({dur:.2f}s)")
