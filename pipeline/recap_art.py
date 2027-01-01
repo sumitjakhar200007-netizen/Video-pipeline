@@ -23,6 +23,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
 SIZE = (1280, 720)
 MAX_PICTURES = 8
+MAX_STORY = 80            # a "story" file holds every picture of a true-story video: most of a day's allowance
 WORD_FONT = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 WHITE, YELLOW = (255, 255, 255), (255, 225, 0)
 
@@ -69,8 +70,9 @@ def words(im: Image.Image, rows: list[str]) -> Image.Image:
 
 def main(source: Path, out: Path) -> None:
     art = json.loads(source.read_text(encoding="utf-8"))
-    if len(art["pictures"]) > MAX_PICTURES:
-        raise ValueError(f"at most {MAX_PICTURES} pictures a run")
+    most = MAX_STORY if art.get("story") else MAX_PICTURES
+    if len(art["pictures"]) > most:
+        raise ValueError(f"at most {most} pictures a run")
     out.mkdir(parents=True, exist_ok=True)
     for p in art["pictures"]:
         (out / f"{p['name']}.jpg").write_bytes(draw(f"{p['prompt']} {art['style']}", p["seed"]))

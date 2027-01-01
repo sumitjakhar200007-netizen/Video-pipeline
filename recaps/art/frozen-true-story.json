@@ -1,0 +1,386 @@
+{
+ "story": true,
+ "style": "",
+ "pictures": [
+  {
+   "name": "bed",
+   "seed": 7,
+   "prompt": "High angle in a small 1980 hospital room: a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, lying rigid and straight as a board on a metal hospital bed, jacket, jeans and hair covered in thick white frost and snow, her face turned away and hidden by frosted hair, cold vapour rising from her. A doctor in a white coat and a nurse stand back in shock. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hand",
+   "seed": 7,
+   "prompt": "Extreme close-up of a frost-covered pale hand lying on a white hospital sheet, ice crystals on the skin, the fingers just starting to move, warm orange light from a heating lamp, cold blue background. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "farm",
+   "seed": 7,
+   "prompt": "Wide dawn view of a lonely white wooden farmhouse in deep snow, bare trees, pale pink and blue sky, one yellow window lit, smoke from the chimney, a dark shape lying in the snow in the front yard. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "rancher",
+   "seed": 7,
+   "prompt": "Seen from behind, a bearded cattle rancher in a brown canvas coat and cowboy hat opens his front door and looks out at a snowy yard at dawn, his breath visible, a dark shape lying in the snow a few metres away. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "shape",
+   "seed": 7,
+   "prompt": "Low angle at snow level: a human shape lying face down in the snow, almost covered by drifted snow, only part of a dark blue jacket visible, farmhouse porch steps behind, cold blue dawn. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "boots",
+   "seed": 7,
+   "prompt": "Close-up at snow level: two brown leather cowboy boots and blue jeans sticking out of deep snow, frost on the leather, blue dawn light, blurred farmhouse porch behind. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "kneel",
+   "seed": 7,
+   "prompt": "A bearded cattle rancher in a brown canvas coat and cowboy hat kneels in the snow in shock beside a motionless person in a dark blue puffy jacket lying in the snow, her face hidden by snow and hair, cold dawn light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "eye",
+   "seed": 7,
+   "prompt": "Extreme macro close-up of one wide open human eye, eyelashes and eyebrow coated with thick white frost and ice crystals, pale grey-blue skin, glassy stare, cold blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "drag",
+   "seed": 7,
+   "prompt": "A rancher in a brown canvas coat pulls a completely stiff, frost-covered young woman in a dark blue puffy jacket by the collar across snow onto a wooden farmhouse porch, her body straight and rigid like a plank, face hidden by her hair, dawn. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bubbles",
+   "seed": 7,
+   "prompt": "Extreme macro close-up of the nose and frosted lips of an unconscious person with pale skin covered in ice crystals, a few tiny clear bubbles at the nostril, faint breath vapour, cold blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "town",
+   "seed": 7,
+   "prompt": "A small snowy American town main street at midnight in 1980, parked 1970s cars, warm light from the windows of a small dance hall, snow on the ground, dark winter sky full of stars. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "drive",
+   "seed": 7,
+   "prompt": "View from the back seat inside a 1970s American sedan at night, a young woman with long light brown hair driving, seen from behind, headlights on a narrow snowy gravel road between dark pine trees. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "road",
+   "seed": 7,
+   "prompt": "Aerial night view of a single 1970s American sedan with headlights on, driving along a narrow icy gravel road through an endless snowy pine forest, bright moonlight. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "slide",
+   "seed": 7,
+   "prompt": "A large 1970s American sedan sliding sideways on an icy gravel road at night, snow spraying from the back wheels, headlights cutting through the dark, pine forest. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ditch",
+   "seed": 7,
+   "prompt": "A large 1970s American sedan stuck nose-down in a snowy ditch at night, headlights still on, a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair standing beside it with her back to the camera, looking down the empty icy road. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lookroad",
+   "seed": 7,
+   "prompt": "a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, seen from behind, standing in the middle of an empty snowy country road at night, moonlight, dark forest on both sides, the road disappearing into darkness. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bootsroad",
+   "seed": 7,
+   "prompt": "Close-up at ground level of brown leather cowboy boots walking on a frozen gravel road covered with ice and snow, blue jeans, moonlight, breath of snow dust, night. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "walk",
+   "seed": 7,
+   "prompt": "Wide shot: a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, seen from behind and very small, walking alone down a long straight snowy road between tall dark pine trees, huge starry sky, moonlight, deep cold. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hill",
+   "seed": 7,
+   "prompt": "a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, seen from behind, reaching the top of a snowy hill on a country road at night, in front of her only more empty snowy hills and dark forest, no lights anywhere, moonlight. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hill2",
+   "seed": 7,
+   "prompt": "Side view silhouette of a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, bent forward against blowing snow, walking up another steep snowy road at night, face hidden by hair and jacket collar, bright moon behind her. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sway",
+   "seed": 7,
+   "prompt": "Seen from behind, a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair stumbling and losing balance on a snowy road at night, arms out, blurred double vision effect, footprints that weave from side to side behind her, moonlight. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lights",
+   "seed": 7,
+   "prompt": "a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, seen from behind among dark pine trunks, looking at a small farmhouse with one warm yellow window far away across a snowy field at night, hope, moonlight. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dark",
+   "seed": 7,
+   "prompt": "First-person blurred view through dark pine trees at night of a distant farmhouse with one glowing yellow window, the edges of the picture fading to black, frost creeping in from the edges. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "crawl",
+   "seed": 7,
+   "prompt": "a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair, seen from behind, crawling on hands and knees through deep snow toward a farmhouse porch at night, a long drag trail in the snow behind her, moonlight, yellow window light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "collapse",
+   "seed": 7,
+   "prompt": "High overhead view: a young woman in a dark blue puffy 1980 snowmobile jacket, blue jeans and brown leather cowboy boots, long light brown hair lying face down and motionless in the snow close to the wooden porch steps of a farmhouse at night, crawl trail behind her, face not visible. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "window",
+   "seed": 7,
+   "prompt": "View from inside a dark cosy farmhouse living room in 1980 at night, a frosted window, outside in the moonlit snow a dark motionless shape lying on the ground, nobody inside notices, glowing wood stove. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "night",
+   "seed": 7,
+   "prompt": "Wide night view of a farmhouse yard under brilliant stars and moon, a small human shape in the snow near the porch slowly being covered by snow, intense blue cold. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "thermo",
+   "seed": 7,
+   "prompt": "Close-up of an old round outdoor thermometer with a red needle, covered in frost, nailed to a wooden farmhouse wall, night, blue moonlight, snow. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "truck",
+   "seed": 7,
+   "prompt": "Two people in heavy winter coats seen from behind, trying to lift a completely stiff frost-covered person in a dark blue puffy jacket into the cab of an old 1970s pickup truck in a snowy farmyard at dawn, the body rigid like a plank and not fitting. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "car",
+   "seed": 7,
+   "prompt": "View through the open back door of a 1970s sedan: a stiff, frost-covered person in a dark blue puffy jacket and cowboy boots lying diagonally and rigid across the back seat, face hidden, snow outside, dawn light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hospital",
+   "seed": 7,
+   "prompt": "A small one-storey brick country hospital in deep snow at dawn in 1980, a 1970s sedan stopped at the entrance with its doors open, tyre tracks in the snow, orange sunrise. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "carry",
+   "seed": 7,
+   "prompt": "Two men in winter coats carry a completely stiff, frost-covered person in a dark blue puffy jacket and cowboy boots through hospital doors, one holding the shoulders, the other the feet, the body straight like a wooden plank, face turned away, nurses in 1980 white uniforms shocked. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "doctor",
+   "seed": 7,
+   "prompt": "A middle-aged country doctor with glasses and a white coat, 1980, bends over a hospital bed and shines a small penlight, serious shocked face, cold vapour in the air, the frost-covered patient only partly visible and out of focus in front. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "needle",
+   "seed": 7,
+   "prompt": "Extreme close-up of a broken bent metal hypodermic needle held in the gloved fingers of a doctor, blurred behind it a pale frost-covered arm on a white hospital sheet, hard white medical light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "glassth",
+   "seed": 7,
+   "prompt": "Extreme close-up of a doctor's hand holding an old glass mercury thermometer, blurred hospital bed behind, hard white light, 1980. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "wrist",
+   "seed": 7,
+   "prompt": "Close-up of a doctor's warm hand feeling for a pulse on a pale grey wrist covered with frost, hospital sheet, cold blue light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "quiet",
+   "seed": 7,
+   "prompt": "Wide shot of a silent 1980 small-town hospital room, a doctor and two nurses in white uniforms standing frozen and listening around a metal bed where a frost-covered person in a dark blue jacket lies motionless, face hidden, blue morning light from the window. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lean",
+   "seed": 7,
+   "prompt": "A 1980 nurse in a white uniform leans down with her ear close to an unconscious frost-covered patient whose face is hidden by wet frosted hair, the nurse's eyes wide with surprise, soft light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "steth",
+   "seed": 7,
+   "prompt": "Close-up of a stethoscope pressed by a doctor's hand on a frost-covered dark blue jacket, tiny ice crystals, tense, hospital light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pads",
+   "seed": 7,
+   "prompt": "A person lying in a 1980 hospital bed completely wrapped in thick beige electric heating pads and blankets with electric cords, face not visible, orange warm light, steam rising, a nurse adjusting a pad. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "wait",
+   "seed": 7,
+   "prompt": "A tired country doctor in a white coat, seen from behind, stands at the foot of a hospital bed with a patient wrapped in heating pads, a round wall clock without readable numbers, morning sunlight through the window, 1980. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "church",
+   "seed": 7,
+   "prompt": "Inside a small wooden country church in winter 1980, a group of people in warm coats seen from behind, heads bowed in prayer, candles, snow outside the windows. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "phone",
+   "seed": 7,
+   "prompt": "Close-up of a 1980 woman's hand dialling a beige rotary telephone on an office desk in a hospital, soft window light, snow outside. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "family",
+   "seed": 7,
+   "prompt": "A worried middle-aged couple in winter coats in a 1980 hospital corridor, seen from the side, holding each other while a doctor in a white coat talks to them, cold fluorescent light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "toes",
+   "seed": 7,
+   "prompt": "Close-up of a person's hand under white hospital blankets and orange heating pads, the fingers curling and gripping the sheet, frost melting into water drops, warm light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "awake",
+   "seed": 7,
+   "prompt": "A young woman with long wet light brown hair sits up in a 1980 hospital bed wrapped in blankets, seen from behind, while a doctor and a nurse in front of her stare in joyful disbelief, bright midday sun through the window. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "carday",
+   "seed": 7,
+   "prompt": "A large 1970s American sedan stuck in a snowy ditch beside a country road in bright morning sunshine, a middle-aged father in a winter coat standing beside it scratching his head, seen from behind. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "home",
+   "seed": 7,
+   "prompt": "A young woman in a winter coat with long light brown hair, seen from behind, walks out of the doors of a small brick hospital into bright snow and sunshine, arm in arm with her parents, 1981. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "studio",
+   "seed": 7,
+   "prompt": "A 1981 New York television studio: a young woman with long hair seen from behind in a chair facing a TV host in a suit, big studio cameras, bright lights. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ice",
+   "seed": 7,
+   "prompt": "Extreme macro photograph of sharp needle-like ice crystals growing and spreading through dark red liquid, glowing blue edges, dramatic. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cells",
+   "seed": 7,
+   "prompt": "Scientific 3D render under a microscope: round translucent pink human cells being pierced and crushed by long sharp blue ice crystals, dramatic light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "core",
+   "seed": 7,
+   "prompt": "Medical thermal illustration: a human body shape lying on its side in dark snow, blue and purple cold arms, legs and skin, and a small glowing orange warm core in the chest and head, black background. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "heart",
+   "seed": 7,
+   "prompt": "Dramatic 3D render of a realistic human heart glowing warm orange inside a chest made of blue ice, dark background. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "brain",
+   "seed": 7,
+   "prompt": "A translucent human head in profile made of blue ice with a softly glowing warm brain inside, dark background, cinematic. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ski",
+   "seed": 7,
+   "prompt": "A woman in a red ski jacket, seen from behind, skiing fast down a steep snowy mountain in Norway with two friends, blue evening light, a dark frozen stream with a waterfall below, wide shot. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "skis",
+   "seed": 7,
+   "prompt": "Two skis and ski boots sticking up out of a hole in the thick ice of a frozen mountain stream, two people in ski jackets lie on the ice and hold on to the skis desperately, snow, Norway. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "under",
+   "seed": 7,
+   "prompt": "Underwater view below thick ice in a dark freezing mountain stream: a woman in a red ski jacket, face turned away, pressed against the ice ceiling in a small silver air pocket, rays of pale blue light through the ice. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dig",
+   "seed": 7,
+   "prompt": "Mountain rescue workers in orange jackets break through thick ice on a frozen mountain stream with a pointed shovel, ice chips flying, a red jacket visible below in the water, dusk, Norway. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "heli",
+   "seed": 7,
+   "prompt": "A large yellow and white rescue helicopter flying between snowy Norwegian mountains over a fjord at dusk, searchlight on, snow swirling. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "theatre",
+   "seed": 7,
+   "prompt": "A modern hospital operating room full of doctors and nurses in green scrubs around an operating table covered with green sheets, bright round surgical lamps, intense teamwork, patient not visible. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pump",
+   "seed": 7,
+   "prompt": "Close-up of a heart-lung bypass machine with clear plastic tubes full of dark red blood running through rollers, blue and warm light, operating room. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "monitor",
+   "seed": 7,
+   "prompt": "Close-up of a hospital heart monitor in a dark room showing one single bright green heartbeat spike after a long flat line, no numbers, green glow. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "corridor",
+   "seed": 7,
+   "prompt": "A woman doctor in a white coat seen from behind walking down a bright hospital corridor, snowy Norwegian mountains through the window. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "frogice",
+   "seed": 7,
+   "prompt": "Extreme close-up of a small brown wood frog with a dark mask frozen solid among icy dead leaves on a forest floor, covered with ice crystals, white eyes, blue winter light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "froghand",
+   "seed": 7,
+   "prompt": "A frozen wood frog, stiff and covered with frost, lying on the palm of a gloved human hand, snowy forest background, macro photograph. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "froglive",
+   "seed": 7,
+   "prompt": "A small brown wood frog with a dark mask in mid jump over wet leaves beside a melting forest pond in spring sunshine, water drops, macro photograph. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "siberia",
+   "seed": 7,
+   "prompt": "A giant cliff of dark frozen ground and blue ice above a wide river in Siberia, a tiny scientist in an orange coat standing at the bottom, grey sky, epic scale. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sample",
+   "seed": 7,
+   "prompt": "Close-up of a scientist's gloved hands holding a block of dark frozen soil with ice in a laboratory, cold vapour, blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "worm",
+   "seed": 7,
+   "prompt": "Microscope photograph of one tiny translucent roundworm, smooth and slender, curving in an S shape on a dark blue background, glowing edges. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "neander",
+   "seed": 7,
+   "prompt": "A Neanderthal family in animal furs stand on a snowy ice age plain at sunset, woolly mammoths walking in the distance, epic wide shot. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dishes",
+   "seed": 7,
+   "prompt": "Close-up of round glass petri dishes in a dark laboratory glowing under a microscope light, a scientist in a white coat seen from behind. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tanks",
+   "seed": 7,
+   "prompt": "A long dark hall of tall shiny steel cryonic storage tanks with white vapour flowing over the floor, blue light, one small person walking between them, seen from behind. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "kidney",
+   "seed": 7,
+   "prompt": "Close-up of a small organ inside a clear glass-like frozen block held with steel tongs above a container of liquid nitrogen, white vapour, laboratory, blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lab",
+   "seed": 7,
+   "prompt": "A scientist in a lab coat and protective visor lifts a small clear container out of a steaming liquid nitrogen tank in a modern university laboratory, seen from the side. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "porchnow",
+   "seed": 7,
+   "prompt": "A woman in a warm winter coat, seen from behind, stands on a quiet snowy country road at sunset and looks at a farmhouse far away, peaceful, golden light. Photorealistic still from a modern big-budget thriller film, rural Minnesota winter 1980, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "future",
+   "seed": 7,
+   "prompt": "A single person lying asleep inside a frosted glass capsule in a dark futuristic hall, face not clear behind the frost, soft blue light, and one warm orange light switching on. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  }
+ ]
+}
