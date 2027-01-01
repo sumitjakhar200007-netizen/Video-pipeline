@@ -67,6 +67,15 @@ OFFLINE_TEST=true python -m pipeline.main
 ```
 Renders a short sample with drawn stick figures and silent audio into `output/`.
 
+## True-story videos for AI.recapclips ("Make true story")
+
+Actions > Make true story > Run workflow makes one finished 8 to 10 minute video from a pasted script, a topic or a ready story in
+`recaps/`: fact check, pictures, voice, music, captions, thumbnails and upload details, with free services only. The files land in
+a draft release that only the owner can see. Steps for the phone and the prompt for a free chat: [STORY_GUIDE.md](STORY_GUIDE.md).
+
+Code: `story_make.py` (the three stages), `story_text.py` (script format, upload details), `story_check.py` (what refuses a script),
+`story_write.py` (topic to script), `story_pictures.py` (drawing and looking). Tests: `python tests/test_story.py`.
+
 ## Second series: "Kya Hota Agar" (alternate history)
 Runs on even dates at 6:00 PM IST; the myth-busting video runs on odd dates, so each gets the full free quota. Topics come from `topics_whatif.txt`
 (then AI suggestions); its history is kept separately in `data/history_whatif.json`. Real history is fact-checked;
