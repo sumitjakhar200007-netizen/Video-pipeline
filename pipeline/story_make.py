@@ -98,7 +98,7 @@ def read_ready(work: Path, name: str) -> None:
     words = root / "details" / f"{name}.txt"
     story = dict(title="", title2="", thumbnail="", style="", description="", tags=[], sources=[])
     if words.exists():
-        story |= {k: v for k, v in story_text.labels(words.read_text(encoding="utf-8")).items() if k in story}
+        story |= {k: v for k, v in story_text.labels(words.read_text(encoding="utf-8")).items() if k in story or k == "source_lines"}
     story["lines"] = recap["lines"]
     story_write.add_details(story)
     save(work, dict(story=story, art=art, notes=[], preview=config.env_bool("PREVIEW", False), recap=recap))
@@ -106,6 +106,8 @@ def read_ready(work: Path, name: str) -> None:
 
 
 def read_words(work: Path) -> None:
+    if config.env("REDRAW"):
+        raise Stop("NOTHING DONE: to draw pictures again, also fill in the number of the video.")
     if config.env("READY"):
         return read_ready(work, config.env("READY"))
     raw = "\n".join(x for x in (config.env("SCRIPT"), config.env("SCRIPT_2")) if x)
@@ -131,6 +133,7 @@ def read_words(work: Path) -> None:
                        "opened the sources yourself and the script is right, run it again with \"I checked the facts myself\" on."
                        "\n\n" + story_check.report(stop))
         story["sources"] = opened or list(pages)[:10]
+        story.pop("source_lines", None)       # only links that could be opened go into the description
     elif topic:
         story, problems = story_write.make(topic)
     else:

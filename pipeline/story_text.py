@@ -54,6 +54,8 @@ def labels(raw: str) -> dict:
         text = clean(body)
         if label in ("SOURCES", "SOURCE"):
             story["sources"] += [u.rstrip(".,;)>]*\"'") for u in re.findall(r"https?://[^\s<>\"']+", body)]
+            if "\n" in body.strip():      # "name: link" rows are kept for the description
+                story["source_lines"] = [x.strip(" -*") for x in body.strip().split("\n") if "http" in x]
         elif label == "TAGS":
             story["tags"] += _tags(body)
         elif not text:
@@ -61,7 +63,8 @@ def labels(raw: str) -> dict:
         elif label == "TITLE 2":
             story["title2"] = text.strip('"')
         elif label == "DESCRIPTION":       # the only text whose line breaks matter
-            story["description"] = re.sub(r"\n{3,}", "\n\n", "\n".join(clean(x) for x in body.strip().split("\n")))
+            story["description"] = re.sub(r"\n{3,}", "\n\n", "\n".join(
+                clean(re.sub(r"^#+\s", "", x).replace("#", "\x01")).replace("\x01", "#") for x in body.strip().split("\n")))
         elif label in ("TITLE", "THUMBNAIL", "STYLE"):
             story[label.lower()] = text.strip('"')
         elif label == "CHAPTER":
@@ -249,14 +252,18 @@ def details(story: dict, timeline: dict, music: list[str], notes: list[str]) -> 
     rows += ["===== DESCRIPTION: copy from here =====", story["description"], ""]
     if parts and not re.search(r"^0:00\b", story["description"], re.M):
         rows += ["CHAPTERS", *(f"{stamp(t)} {name}" for t, name in parts), ""]
-    rows += ["ABOUT THIS VIDEO", "The story is true. The pictures are illustrations made with AI, not photos of the real "
-             "people or places. The narration is a computer voice.", "", "SOURCES", *story["sources"], ""]
+    if "ABOUT THIS VIDEO" not in story["description"]:
+        rows += ["ABOUT THIS VIDEO", "The story is true. The pictures are illustrations made with AI, not photos of the real "
+             "people or places. The narration is a computer voice.", ""]
+    rows += ["SOURCES", *(story.get("source_lines") or story["sources"]), ""]
     if music and "Kevin MacLeod" not in story["description"]:
         rows += ["MUSIC", *(f'"{t}" Kevin MacLeod (incompetech.com)' for t in music),
                  "Licensed under Creative Commons: By Attribution 4.0 License",
                  "http://creativecommons.org/licenses/by/4.0/",
                  "The tracks were shortened and mixed under the narration.", ""]
-    rows += ["#TrueStory #Documentary", "===== DESCRIPTION: stop copying here =====", "",
+    if not re.search(r"(?m)^#\w+", story["description"]):
+        rows += ["#TrueStory #Documentary"]
+    rows += ["===== DESCRIPTION: stop copying here =====", "",
              "TAGS are in TAGS.txt. They go in the separate Tags box, never in the description.", "", "SETTINGS",
              "Category: Education.", "Made for kids: No.",
              "AI use (altered or synthetic content): YES. The pictures look real and show real events, so YouTube "

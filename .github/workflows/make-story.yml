@@ -92,7 +92,8 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
           CF_TEXT_NEURON_BUDGET: "1000"     # the pictures need the rest of the 10,000
-        run: python -m pipeline.story_make words work
+          LLM_EFFORT: medium
+        run: if [ -f stories/eval.py ]; then python stories/eval.py; else python -m pipeline.story_make words work; fi
       - name: Pictures
         if: env.CHECK_ONLY == ''
         env:
