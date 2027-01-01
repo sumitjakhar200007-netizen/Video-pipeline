@@ -127,7 +127,7 @@ def read_words(work: Path) -> None:
         problems += story_check.facts(story, pages, story_write.ask)
         for p in problems:
             log.info("Problem (%s) line %s: %s | %s", p["kind"], p["line"], p["issue"], p["text"][:100])
-        ok, stop = story_check.verdict(problems, anyway)
+        ok, stop = story_check.verdict(problems, len(story["lines"]), anyway)
         if not ok:
             raise Stop("NO VIDEO: the fact check stopped this script. Copy everything below into the chat that wrote it. If you "
                        "opened the sources yourself and the script is right, run it again with \"I checked the facts myself\" on."

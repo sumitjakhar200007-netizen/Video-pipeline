@@ -111,8 +111,8 @@ def test_judge_trusts_no_empty_words():
 
 def test_verdict():
     soft, wrong, shape = C.problem(1, "x", "unsupported"), C.problem(2, "y", "wrong"), C.problem(3, "z")
-    assert C.verdict([soft, soft])[0] and not C.verdict([soft] * 3)[0] and not C.verdict([wrong])[0]
-    assert C.verdict([wrong, soft], override=True)[0] and not C.verdict([shape], override=True)[0]
+    assert C.verdict([soft] * 6, 95)[0] and not C.verdict([soft] * 7, 95)[0] and not C.verdict([wrong], 95)[0]
+    assert C.verdict([wrong, soft], 95, override=True)[0] and not C.verdict([shape], 95, override=True)[0]
 
 
 def test_recap_file_is_complete():
