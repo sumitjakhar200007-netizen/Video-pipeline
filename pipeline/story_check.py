@@ -276,17 +276,18 @@ Give every line exactly one status:
 Do not be kind: a wrong fact in a published video is worse than a missing line."""
 
 
-def judge(story: dict, pool: list[dict], ask) -> list[dict]:
-    """`ask(prompt, system)` returns parsed JSON."""
+def judge(story: dict, pool: list[dict], ask, passed: set[str] | None = None) -> list[dict]:
+    """`ask(prompt, system)` returns parsed JSON. `passed` holds the texts that an earlier round accepted."""
     rare = Counter(w for c in pool for w in c["bag"])
     lines, out = story["lines"], []
-    for start in range(0, len(lines), LINES_PER_ASK):
-        part, ids = range(start, min(len(lines), start + LINES_PER_ASK)), []
+    todo = [i for i, x in enumerate(lines) if x["text"] not in (passed or ())]
+    for start in range(0, len(todo), LINES_PER_ASK):
+        part, ids = todo[start:start + LINES_PER_ASK], []
         for i in part:
             before = " ".join(x["text"] for x in lines[max(0, i - 2): i])
             ids += [k for k in rank(lines[i]["text"], before, pool, rare) if k not in ids]
         passages = "\n".join(f"P{n + 1}: {pool[k]['text'][:CHUNK + 80]}" for n, k in enumerate(ids))
-        told = " ".join(x["text"] for x in lines[max(0, start - 4): start])
+        told = " ".join(x["text"] for x in lines[max(0, part[0] - 4): part[0]])
         prompt = (f"STORY: {story['title']}\nJUST BEFORE THESE LINES: {told or '(this is the start)'}\n\nPASSAGES\n{passages}"
                   "\n\nLINES\n" + "\n".join(f"{i + 1}: {lines[i]['text']}"
                                            + (f" [on screen: {lines[i]['overlay']}]" if lines[i]["overlay"] else "") for i in part)
@@ -382,7 +383,7 @@ def whole(story: dict, ask) -> list[dict]:
     return out
 
 
-def facts(story: dict, pages: dict[str, str], ask, editor: bool = False) -> list[dict]:
+def facts(story: dict, pages: dict[str, str], ask, editor: bool = False, passed: set[str] | None = None) -> list[dict]:
     """`editor` also asks for repeats and contradictions in the whole text. On two good scripts all of those findings
     were wrong, so they only help to rewrite a script that the free AI itself wrote."""
     if len(pages) < MIN_PAGES:
@@ -395,8 +396,11 @@ def facts(story: dict, pages: dict[str, str], ask, editor: bool = False) -> list
     found = [p for p in looked if p["kind"] != "doubt"]
     known = {p["line"] for p in looked if p["line"] is not None}
     doubts = ([p for p in looked if p["kind"] == "doubt" and p["line"] not in {q["line"] for q in found}]
-              + [p for p in judge(story, pool, ask) if p["line"] not in known])
+              + [p for p in judge(story, pool, ask, passed) if p["line"] not in known])
     held = second_look(story, doubts, pool, ask)
+    if passed is not None:        # the free AIs have small daily limits: a line is only judged again when it changed
+        open_lines = {p["line"] for p in found + held}
+        passed |= {x["text"] for i, x in enumerate(story["lines"]) if i not in open_lines}
     log.info("The fact checker doubted %d lines, %d of them after a second look", len(doubts), len(held))
     return found + held + ([p for p in whole(story, ask) if p["line"] not in known] if editor else [])
 

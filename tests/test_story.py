@@ -189,6 +189,25 @@ def test_pictures_stop_and_go_on(monkey=None):
             P.draw = real
 
 
+def test_written_lines_are_joined():
+    rows = [dict(who="N", text="The engine stops."), dict(who="N", text="Nobody speaks.", pictures=["a"]), dict(who="D", text="Then it falls.")]
+    got = W._lines(rows, "One")
+    assert [(x["who"], x["text"], x["section"]) for x in got] == [("N", "The engine stops. Nobody speaks.", "One"), ("D", "Then it falls.", "")]
+
+
+def test_lines_that_passed_are_not_asked_again():
+    asked = []
+
+    def ask(prompt, system=None):
+        asked.append(prompt)
+        return {"lines": [{"line": i, "status": "story"} for i in range(1, 4)]}
+
+    s = {"title": "t", "lines": [dict(text=f"Line {i}", overlay="") for i in range(3)]}
+    passed = {"Line 0", "Line 2"}
+    C.judge(s, C.chunks(PAGES), ask, passed)
+    assert len(asked) == 1 and "2: Line 1" in asked[0] and "1: Line 0" not in asked[0]
+
+
 def test_cut_lines_keep_picture_and_chapter():
     s = {"lines": [dict(text="a", pictures=["1"], section="Intro"), dict(text="", pictures=["2"], section="Two"),
                    dict(text="b", pictures=[], section="")]}

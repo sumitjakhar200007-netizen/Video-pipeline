@@ -78,7 +78,11 @@ def research(topic: str) -> tuple[dict[str, str], list[str]]:
     if len(about) < 4:
         raise NotGoodEnough(f"Only {len(about)} readable pages about \"{topic}\" were found. That is too little for an honest 8 minute "
                             "video. Write the topic more exactly (name, place, year), or choose a better known story.")
-    return pages, sorted(about, key=lambda u: -len(pages[u]))
+    def worth(url: str) -> float:      # a page about the event names it all the time; a list of accidents only once
+        text = pages[url].lower()
+        return sum(text.count(w) for w in key) / (len(text) + 3000) * min(len(text), 12000)
+
+    return pages, sorted(about, key=worth, reverse=True)
 
 
 def collect(topic: str, pages: dict[str, str], about: list[str]) -> list[dict]:
@@ -152,9 +156,18 @@ def _lines(rows, section: str) -> list[dict]:
         for k, part in enumerate(_split(text)):
             out.append(dict(who="D" if r.get("who") == "D" else "N", text=part, pictures=pics[:2] if k == 0 else [],
                             overlay=screen[:28] if k == 0 and len(screen.split()) <= 5 else "", section=""))
-    if out:
-        out[0]["section"] = section
-    return out
+    joined: list[dict] = []
+    for x in out:          # one sentence a line makes the cutting nervous and the checks expensive
+        last = joined[-1] if joined else None
+        if (last and last["who"] == x["who"] == "N" and not x["overlay"] and len(last["pictures"] + x["pictures"]) <= 2
+                and _count([last, x]) <= 22):
+            last["text"] += " " + x["text"]
+            last["pictures"] = last["pictures"] + x["pictures"]
+        else:
+            joined.append(x)
+    if joined:
+        joined[0]["section"] = section
+    return joined
 
 
 def _count(lines: list[dict]) -> int:
@@ -260,9 +273,12 @@ def make(topic: str) -> tuple[dict, list[dict]]:
     facts = collect(topic, pages, about)
     log.info("%d proven facts", len(facts))
     story = write(topic, facts)
+    passed: set[str] = set()
     for round_no in range(ROUNDS + 1):
+        log.info("The script now:\n%s", "\n".join(f"{x['who']} {'[' + x['section'] + '] ' if x['section'] else ''}{x['text']}"
+                                                  for x in story["lines"]))
         # The cheap checks first: an AI check of a text that is about to change is a wasted request.
-        problems = check.shape(story, shortest=SHORTEST) + check.facts(story, pages, ask, editor=True)
+        problems = check.shape(story, shortest=SHORTEST) + check.facts(story, pages, ask, editor=True, passed=passed)
         ok, stop = check.verdict(problems, len(story["lines"]))
         log.info("Check %d: %d words, %d problems, %d of them stop the video", round_no + 1, words(story), len(problems), len(stop))
         # Small doubts are repaired too while there is time; only then they are left for Sj to look at.
