@@ -1,0 +1,1436 @@
+{
+ "id": "sleeping-girl-true-story",
+ "kind": "story",
+ "film_label": "TRUE STORY. The pictures are AI illustrations.",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The girl who would not wake up",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The toothache",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Nobody can wake her",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The housekeeper",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The bed is empty",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The man who asked questions",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Was it all a lie?",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "It happened again",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "Who ate the candy?",
+   "at": 0
+  }
+ ],
+ "snow": [],
+ "lines": [
+  {
+   "who": "N",
+   "text": "In 1876, a girl goes to bed with a toothache. She is fourteen.",
+   "shots": [
+    [
+     "girl",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.15,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "When she gets up again, she is forty-six.",
+   "shots": [
+    [
+     "woman",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "For thirty-two years, she lies in the same bed. Her family says that she is asleep.",
+   "shots": [
+    [
+     "bed",
+     "in"
+    ]
+   ],
+   "overlay": "32 YEARS",
+   "pause": 0.3,
+   "section": "The girl who would not wake up"
+  },
+  {
+   "who": "N",
+   "text": "Doctors push needles into her skin. They send electricity through her body. She does not react.",
+   "shots": [
+    [
+     "pin",
+     "in"
+    ],
+    [
+     "shock",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She lives on two glasses of milk a day. That is what her mother tells everybody.",
+   "shots": [
+    [
+     "milk",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then her mother dies. A housekeeper moves in. And she notices something strange.",
+   "shots": [
+    [
+     "grave",
+     "in"
+    ],
+    [
+     "keeper",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She leaves the room. She comes back. And things have moved.",
+   "shots": [
+    [
+     "moved",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And the candy is gone.",
+   "shots": [
+    [
+     "candy",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So is this girl really asleep? And if she is not, who would do that for thirty-two years? And why?",
+   "shots": [
+    [
+     "hand",
+     "in"
+    ],
+    [
+     "bed",
+     "close",
+     "45",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This is a small island off the coast of Sweden. About twenty people live here.",
+   "shots": [
+    [
+     "island",
+     "in"
+    ]
+   ],
+   "overlay": "OKNÖ, SWEDEN",
+   "pause": 0.3,
+   "section": "The toothache"
+  },
+  {
+   "who": "N",
+   "text": "Her name is Karolina Olsson. Her father is a poor fisherman. She has five brothers, and they all live in a cottage with one room.",
+   "shots": [
+    [
+     "cottage",
+     "in"
+    ],
+    [
+     "family",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her mother keeps her at home. She teaches her to read and write, and she needs her help in the house. So Karolina is fourteen before she ever goes to school.",
+   "shots": [
+    [
+     "read",
+     "in"
+    ],
+    [
+     "family",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The walk is six kilometres. Each way. In winter, and often in the dark.",
+   "shots": [
+    [
+     "walk",
+     "in"
+    ]
+   ],
+   "overlay": "6 KM  /  4 MILES",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She goes for about a month.",
+   "shots": [
+    [
+     "school",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, one day, she walks home over the ice with her brothers. She says that her tooth hurts. She does not feel well.",
+   "shots": [
+    [
+     "ice",
+     "left"
+    ],
+    [
+     "cheek",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "You will often hear that she fell, and hit her head. Maybe she did. But when Swedish doctors went through the old papers, they found only the toothache.",
+   "shots": [
+    [
+     "slip",
+     "in"
+    ],
+    [
+     "papers",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her family is afraid. They think that somebody has put a spell on her. Her mother sends her to bed.",
+   "shots": [
+    [
+     "spell",
+     "in"
+    ],
+    [
+     "tuck",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And she does not get up.",
+   "shots": [
+    [
+     "tuck",
+     "close",
+     "55",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her mother cannot wake her. The family has no money for a doctor. So the neighbours pay for one.",
+   "shots": [
+    [
+     "shake",
+     "in"
+    ],
+    [
+     "doctor",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Nobody can wake her"
+  },
+  {
+   "who": "N",
+   "text": "He cannot wake her either. He keeps coming back for a year. Then he writes to a medical journal, and asks other doctors for help.",
+   "shots": [
+    [
+     "doctor",
+     "close",
+     "55",
+     "50"
+    ],
+    [
+     "letter",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They come to the island. They look at her. And they leave.",
+   "shots": [
+    [
+     "doctors",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the years go by. Her brothers grow up, in that same room. Two of them said later that they never once saw her leave the bed.",
+   "shots": [
+    [
+     "brothers",
+     "in"
+    ],
+    [
+     "bed",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 1892, they take her to a hospital on the mainland. She is thirty years old now.",
+   "shots": [
+    [
+     "cart",
+     "left"
+    ],
+    [
+     "hospital",
+     "in"
+    ]
+   ],
+   "overlay": "1892",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The only doctor there is a surgeon. He tries the modern cure of that time. Electricity.",
+   "shots": [
+    [
+     "shock",
+     "close",
+     "35",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Nothing.",
+   "shots": [
+    [
+     "still",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They prick her skin. Nothing. After a month they give up, and they write down a disease that she almost certainly never had.",
+   "shots": [
+    [
+     "pin",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "nurse",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then they send her home. Somebody is said to have told the family: here you have your spectacle back.",
+   "shots": [
+    [
+     "return",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So she goes back to her bed. For almost sixteen more years.",
+   "shots": [
+    [
+     "bed",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And think about what she is missing. In the weeks after she goes to bed, somebody gets a patent for the telephone. Then comes the light bulb. The car. The first airplane.",
+   "shots": [
+    [
+     "phone",
+     "in"
+    ],
+    [
+     "bulb",
+     "in"
+    ],
+    [
+     "auto",
+     "left"
+    ],
+    [
+     "plane",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "She sleeps through all of it.",
+   "shots": [
+    [
+     "window",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Or does she?",
+   "shots": [
+    [
+     "still",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 1905, her mother dies. She has cared for her daughter for almost thirty years. Alone.",
+   "shots": [
+    [
+     "grave",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "milk",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "1905",
+   "pause": 0.4,
+   "section": "The housekeeper"
+  },
+  {
+   "who": "N",
+   "text": "And Karolina, who does not hear, and who does not feel, starts to cry.",
+   "shots": [
+    [
+     "cry",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She cries for days. But she does not get up.",
+   "shots": [
+    [
+     "cry",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her father is about eighty. He cannot do this for long. So the family hires a housekeeper. And this woman keeps her eyes open.",
+   "shots": [
+    [
+     "father",
+     "in"
+    ],
+    [
+     "keeper",
+     "close",
+     "40",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She never hears Karolina speak. She never sees her eat. When there is bread next to the bed, nobody touches it.",
+   "shots": [
+    [
+     "keeper",
+     "out"
+    ],
+    [
+     "bread",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But her hair is always clean. Her nails are neat. And there is never a stain in the bed.",
+   "shots": [
+    [
+     "nails",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Some people say that her nails just stopped growing. There is an easier answer.",
+   "shots": [
+    [
+     "nails",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Somebody was cutting them.",
+   "shots": [
+    [
+     "comb",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then the housekeeper goes outside to work. And when she comes back in, something in the room is not where it was.",
+   "shots": [
+    [
+     "outside",
+     "in"
+    ],
+    [
+     "moved",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And when there are caramels in the house, they disappear.",
+   "shots": [
+    [
+     "candy",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 1907, her oldest brother drowns. And Karolina cries again. So she hears. She understands. She knows exactly who is gone.",
+   "shots": [
+    [
+     "sea",
+     "in"
+    ],
+    [
+     "cry",
+     "out"
+    ]
+   ],
+   "overlay": "1907",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "That is not sleep.",
+   "shots": [
+    [
+     "still",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But there is one more thing. Since her mother died, she is getting thinner. And thinner.",
+   "shots": [
+    [
+     "thin",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "April third, 1908. The housekeeper opens the door.",
+   "shots": [
+    [
+     "door",
+     "in"
+    ]
+   ],
+   "overlay": "3 APRIL 1908",
+   "pause": 0.4,
+   "section": "The bed is empty"
+  },
+  {
+   "who": "N",
+   "text": "The bed is empty.",
+   "shots": [
+    [
+     "empty",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Karolina is on the floor, on her hands and knees, crying.",
+   "shots": [
+    [
+     "floor",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The housekeeper orders her to get back into bed. And then, after thirty-two years, Karolina asks a question.",
+   "shots": [
+    [
+     "door",
+     "close",
+     "50",
+     "40"
+    ],
+    [
+     "ask",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Where is my mother?",
+   "shots": [
+    [
+     "ask",
+     "close",
+     "40",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then her brothers come home. She looks at these grown men, and she says: no. Those are not my brothers. My brothers are small.",
+   "shots": [
+    [
+     "men",
+     "in"
+    ],
+    [
+     "boys",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She is pale. The light hurts her eyes. She looks like somebody who has been starving. But she is hungry, and she eats.",
+   "shots": [
+    [
+     "floor",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "eat",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Three days later, her old teacher comes to visit. Karolina can still read. Without a mistake.",
+   "shots": [
+    [
+     "book",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But she cannot find Stockholm on a map. She knows almost nothing about her own country. One month of school. That is all that she ever had.",
+   "shots": [
+    [
+     "map",
+     "in"
+    ],
+    [
+     "school",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And now everybody wants to see her. On Sundays, people come with horses and carts. A newspaper sends a photographer.",
+   "shots": [
+    [
+     "crowd",
+     "in"
+    ],
+    [
+     "camera",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That photo is still all over the internet. People write under it: this is the girl, while she was asleep.",
+   "shots": [
+    [
+     "camera",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Look closely. Her eyes are open. It was taken after she woke up.",
+   "shots": [
+    [
+     "woman",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Two years later, a psychiatrist comes to the island. He wants to know what really happened in that room.",
+   "shots": [
+    [
+     "train",
+     "in"
+    ]
+   ],
+   "overlay": "OCTOBER 1910",
+   "pause": 0.4,
+   "section": "The man who asked questions"
+  },
+  {
+   "who": "N",
+   "text": "He meets a friendly woman who is busy with her housework. She is almost forty-nine. To him, she looks closer to thirty-five.",
+   "shots": [
+    [
+     "talk",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He asks her about the years in bed. She says that she remembers nothing. And she does not like the question.",
+   "shots": [
+    [
+     "talk",
+     "close",
+     "65",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So he asks the family. The brothers say: we never saw her get up. But her father tells him something else.",
+   "shots": [
+    [
+     "brothers",
+     "close",
+     "40",
+     "50"
+    ],
+    [
+     "old",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He had seen her crawl across the floor. A few times. And he had heard her speak.",
+   "shots": [
+    [
+     "crawl2",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One time, she sat up in bed, and cried out: good Jesus, have mercy on me. Then she crawled back, and pulled the blanket over her head.",
+   "shots": [
+    [
+     "pray",
+     "in"
+    ],
+    [
+     "crawl2",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the milk? Two glasses a day, for thirty-two years? The psychiatrist says: that is impossible. Nobody can live on that.",
+   "shots": [
+    [
+     "milk",
+     "out"
+    ],
+    [
+     "talk",
+     "close",
+     "30",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But every day, the men were outside, at work. And in the cottage, there were only two people.",
+   "shots": [
+    [
+     "field",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Karolina. And her mother.",
+   "shots": [
+    [
+     "secret",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So this is his answer. Her mother was feeding her. In secret. She was taking care of everything, day after day. And she did not tell anybody. Not even her own husband.",
+   "shots": [
+    [
+     "secret",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "comb",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "hush",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That is why Karolina fell apart when her mother died. That is why she got so thin. The only person who knew was gone.",
+   "shots": [
+    [
+     "alone",
+     "in"
+    ],
+    [
+     "thin",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Maybe she did not wake up. Maybe she just could not hold on any longer.",
+   "shots": [
+    [
+     "floor",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So was it all a lie? It is not that easy.",
+   "shots": [
+    [
+     "hush",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Was it all a lie?"
+  },
+  {
+   "who": "N",
+   "text": "Nobody does this for fun. She gave up her friends. She gave up love. She gave up her whole youth.",
+   "shots": [
+    [
+     "ice",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "window",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The psychiatrist thought that it started for real. A frightened girl. A mother who was frightened too. She was treated like a child who is very sick. And in the end, she believed it.",
+   "shots": [
+    [
+     "cheek",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "shake",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "tuck",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the nineteen nineties, Swedish doctors opened the case again. They thought of an illness in which the mind shuts a part of the person off. She would not be acting. But her body would not be broken either.",
+   "shots": [
+    [
+     "archive",
+     "in"
+    ],
+    [
+     "mind",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And they left one door open. They wrote that something may have been left out of the papers. For reasons of discretion.",
+   "shots": [
+    [
+     "archive",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "gap",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Nobody knows what that was.",
+   "shots": [
+    [
+     "gap",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "You may think that this can only happen in an old story. But it happened again. In the same country. In our time.",
+   "shots": [
+    [
+     "papers",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "child",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "It happened again"
+  },
+  {
+   "who": "N",
+   "text": "Since the late nineteen nineties, hundreds of children in Sweden have gone to bed, and stopped moving. They do not speak. They do not eat. Some of them had to be fed through a tube for years.",
+   "shots": [
+    [
+     "row",
+     "in"
+    ],
+    [
+     "child",
+     "close",
+     "45",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Most of them came from families who had asked for protection in Sweden, and were afraid of being sent away. Doctors call it resignation syndrome. They still argue about the cause.",
+   "shots": [
+    [
+     "parents",
+     "in"
+    ],
+    [
+     "row",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "RESIGNATION SYNDROME",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Many of those children got well again. And Karolina did too. She lived in the same cottage for forty-two more years. People remembered a cheerful woman, who was always working.",
+   "shots": [
+    [
+     "parents",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "cheer",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Who ate the candy?"
+  },
+  {
+   "who": "N",
+   "text": "One of them was a little boy. In 1924, he almost stepped on a snake. Karolina killed it, and threw it onto an anthill.",
+   "shots": [
+    [
+     "snake",
+     "in"
+    ],
+    [
+     "boy",
+     "in"
+    ]
+   ],
+   "overlay": "1924",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Seventy years later, that boy was one of the people who opened her case again.",
+   "shots": [
+    [
+     "boy",
+     "close",
+     "65",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So who ate the candy? She did. Karolina loved caramels. But only when nobody was looking.",
+   "shots": [
+    [
+     "hand",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "candy",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She died in 1950. She was eighty-eight years old. And she never explained it. She always said that she could not remember.",
+   "shots": [
+    [
+     "oldwalk",
+     "in"
+    ],
+    [
+     "cheer",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Only one person ever knew if that was true.",
+   "shots": [
+    [
+     "end",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So what do you think? Was she ill? Was she hiding? Or was it both? Tell me in the comments.",
+   "shots": [
+    [
+     "end",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "empty",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}

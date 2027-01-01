@@ -1,0 +1,1055 @@
+{
+ "id": "stuck-in-1984-true-story",
+ "kind": "story",
+ "film_label": "TRUE STORY. The pictures are AI illustrations.",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The first word",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Friday the thirteenth",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "Nineteen years",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "Stuck in 1984",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "Where was he?",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "One in four",
+   "at": 0
+  }
+ ],
+ "snow": [],
+ "lines": [
+  {
+   "who": "N",
+   "text": "A man has not said a word for nineteen years. Then his mother walks into the room.",
+   "shots": [
+    [
+     "room",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.15,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "And he says: Mom.",
+   "shots": [
+    [
+     "mom",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "June 2003, in Arkansas. Terry Wallis is thirty-nine years old. He cannot walk. He cannot talk. And most people think that nobody is in there.",
+   "shots": [
+    [
+     "home",
+     "in"
+    ],
+    [
+     "room",
+     "close",
+     "30",
+     "55"
+    ]
+   ],
+   "overlay": "JUNE 2003",
+   "pause": 0.3,
+   "section": "The first word"
+  },
+  {
+   "who": "N",
+   "text": "When his mother comes to visit, a worker asks him the same question as always. Terry, who is this?",
+   "shots": [
+    [
+     "nurse",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It is just a habit. Nobody expects an answer.",
+   "shots": [
+    [
+     "nurse",
+     "close",
+     "40",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But his eyes get big. And he says it.",
+   "shots": [
+    [
+     "eyes",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His mother falls to the floor.",
+   "shots": [
+    [
+     "fall",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One day later, he has a second word. It is not Dad.",
+   "shots": [
+    [
+     "nurses",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It is Pepsi.",
+   "shots": [
+    [
+     "cola",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Soon, he can say anything he wants. So they ask him who the president is. And he says: Ronald Reagan.",
+   "shots": [
+    [
+     "nurses",
+     "close",
+     "50",
+     "40"
+    ],
+    [
+     "pres",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Terry Wallis thinks that it is still 1984.",
+   "shots": [
+    [
+     "split",
+     "in"
+    ]
+   ],
+   "overlay": "STILL 1984",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So where was he for nineteen years? The answer surprised even the doctors. And it is a lot more frightening than a coma.",
+   "shots": [
+    [
+     "void",
+     "in"
+    ],
+    [
+     "eyes",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "July thirteenth, 1984. It is a Friday. Terry is twenty. He fixes cars. He loves Pepsi. And he would never, ever drive a Chevrolet.",
+   "shots": [
+    [
+     "young",
+     "in"
+    ]
+   ],
+   "overlay": "FRIDAY, 13 JULY 1984",
+   "pause": 0.3,
+   "section": "Friday the thirteenth"
+  },
+  {
+   "who": "N",
+   "text": "He is married. And he has a daughter. She is six weeks old.",
+   "shots": [
+    [
+     "wife",
+     "in"
+    ],
+    [
+     "baby",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That day, he is out in a pickup truck with friends. They come to a small bridge. And the truck goes through the rail.",
+   "shots": [
+    [
+     "ride",
+     "in"
+    ],
+    [
+     "bridge",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It falls about twenty-five feet, and lands upside down in a dry creek.",
+   "shots": [
+    [
+     "upside",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They are found the next day. One of his friends is dead. Terry is still breathing.",
+   "shots": [
+    [
+     "dawn",
+     "in"
+    ],
+    [
+     "upside",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He is in a coma. After about three months, he comes out of it. But only a little.",
+   "shots": [
+    [
+     "icu",
+     "in"
+    ],
+    [
+     "open",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He cannot move his arms and legs. He does not speak. And the doctors tell his family that this is how it will stay.",
+   "shots": [
+    [
+     "open",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "docs",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His parents want a brain specialist to look at him. They are told what that would cost. A hundred and twenty thousand dollars.",
+   "shots": [
+    [
+     "docs",
+     "close",
+     "50",
+     "40"
+    ],
+    [
+     "bill",
+     "in"
+    ]
+   ],
+   "overlay": "$120,000",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His father is a farmer. His mother works in a shirt factory.",
+   "shots": [
+    [
+     "farm",
+     "in"
+    ],
+    [
+     "factory",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So nobody looks.",
+   "shots": [
+    [
+     "shelf",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But his family does not give up on him. Every second weekend, they take him home. They put him right in the middle of everything. And they talk to him.",
+   "shots": [
+    [
+     "lift",
+     "in"
+    ],
+    [
+     "table",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Nineteen years"
+  },
+  {
+   "who": "N",
+   "text": "And the world moves on. The Berlin Wall comes down. The Soviet Union is gone. People get computers, and the internet. And in New York, two towers fall.",
+   "shots": [
+    [
+     "wall",
+     "in"
+    ],
+    [
+     "computer",
+     "in"
+    ],
+    [
+     "towers",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His daughter learns to walk. She goes to school. She grows up. And she was six weeks old when her father last said a word to her.",
+   "shots": [
+    [
+     "steps",
+     "in"
+    ],
+    [
+     "schoolbus",
+     "in"
+    ],
+    [
+     "visit",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But there are signs.",
+   "shots": [
+    [
+     "table",
+     "close",
+     "50",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When a commercial for a Chevrolet comes on television, Terry shakes his head, and makes angry noises.",
+   "shots": [
+    [
+     "advert",
+     "in"
+    ],
+    [
+     "angry",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When a doctor talks about the bill, he shakes his head again. Hard.",
+   "shots": [
+    [
+     "bill",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then there is one night in 1993.",
+   "shots": [
+    [
+     "two",
+     "in"
+    ]
+   ],
+   "overlay": "1993",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Terry shares a room with an old man, who is very confused. In the night, the old man gets caught in his bed sheets. And he dies.",
+   "shots": [
+    [
+     "two",
+     "close",
+     "35",
+     "50"
+    ],
+    [
+     "sheets",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the morning, a worker calls Terry's mother. She says: you need to come. Something is wrong with him.",
+   "shots": [
+    [
+     "call",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He is lying there with his eyes wide open. He will not sleep. She stays with him the whole day.",
+   "shots": [
+    [
+     "awake",
+     "in"
+    ],
+    [
+     "sit",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Years later, she said it like this. I don't know what he saw. But I know he saw something.",
+   "shots": [
+    [
+     "sit",
+     "close",
+     "40",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "That was ten years before his first word.",
+   "shots": [
+    [
+     "awake",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Now he is back. Mom. Pepsi. Dad. And after that, he hardly stops. His mother tells him that she is proud of him. And Terry says: I'm proud of me, too.",
+   "shots": [
+    [
+     "talk",
+     "in"
+    ],
+    [
+     "dad",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "Stuck in 1984"
+  },
+  {
+   "who": "N",
+   "text": "His father notices something. The crash was on a Friday the thirteenth. And nineteen years later, his son started to talk. In the week of another Friday the thirteenth.",
+   "shots": [
+    [
+     "bridge",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "friday",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Terry asks for his grandmother. She has been dead for years. But he still knows her phone number. Everybody else in the family has forgotten it.",
+   "shots": [
+    [
+     "oldphone",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His body is thirty-nine. But if you ask him, he is twenty.",
+   "shots": [
+    [
+     "mirror",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then a young woman comes to see him. It is his daughter. She is nineteen.",
+   "shots": [
+    [
+     "daughter",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He tells her: you're pretty. And: I love you.",
+   "shots": [
+    [
+     "hands",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The last time he held her, she was six weeks old.",
+   "shots": [
+    [
+     "baby",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He says that he wants to walk again. For her.",
+   "shots": [
+    [
+     "walkdream",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But here is the cruel part. They tell him what year it is. And it does not stay. His old memories are clear. The new ones just slip away.",
+   "shots": [
+    [
+     "talk",
+     "close",
+     "60",
+     "45"
+    ],
+    [
+     "sand",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Three years later, his father says that Terry still thinks Reagan is president.",
+   "shots": [
+    [
+     "pres",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "2006",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He woke up. But 1984 never ended.",
+   "shots": [
+    [
+     "loop",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Doctors in New York want to know how this is possible. So they scan his brain. And eighteen months later, they do it again.",
+   "shots": [
+    [
+     "scan",
+     "in"
+    ],
+    [
+     "screen",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Where was he?"
+  },
+  {
+   "who": "N",
+   "text": "First, they see how bad it was. The crash had torn the long wires in his brain apart.",
+   "shots": [
+    [
+     "torn",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But the cells themselves were still alive. And at the back of his brain, they find something strange. It looks like there are more connections than normal.",
+   "shots": [
+    [
+     "brain",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "They think that his brain was repairing itself.",
+   "shots": [
+    [
+     "grow",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Very slowly. One tiny wire after another. Nobody could see it. Until there were enough of them to say one word.",
+   "shots": [
+    [
+     "grow",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "one",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the headlines were wrong about one thing. They called it a nineteen-year coma. It wasn't. The doctors who studied him say that he was in a state that only got its name in 2002.",
+   "shots": [
+    [
+     "void",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "half",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They call it minimally conscious. You are there for a moment. You hear something. You understand something. And then you are gone again.",
+   "shots": [
+    [
+     "half",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "MINIMALLY CONSCIOUS",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And from the outside, it looks as if nobody is home.",
+   "shots": [
+    [
+     "house",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So how many people are lying in a bed like that, right now?",
+   "shots": [
+    [
+     "rows",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "One in four"
+  },
+  {
+   "who": "N",
+   "text": "In 2024, scientists published a test with two hundred and forty-one patients. None of them reacted when somebody spoke to them. So they said: imagine that you open and close your hand. And then they watched the brain.",
+   "shots": [
+    [
+     "rows",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "fist",
+     "in"
+    ]
+   ],
+   "overlay": "2024",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "One in four was doing it.",
+   "shots": [
+    [
+     "quarter",
+     "in"
+    ]
+   ],
+   "overlay": "1 IN 4",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They could hear. They could understand. They just could not show it.",
+   "shots": [
+    [
+     "glass",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "That does not mean that all of them will wake up. One expert said that a case like Terry's is like winning the lottery.",
+   "shots": [
+    [
+     "quarter",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Terry needed help for the rest of his life. But he made jokes. And he often told his family how glad he was to be alive.",
+   "shots": [
+    [
+     "joke",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He died in 2022. He was fifty-seven. They buried him next to his mother. In a Pepsi shirt.",
+   "shots": [
+    [
+     "grave",
+     "in"
+    ],
+    [
+     "cola",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In those silent years, his parents had sometimes thought that it would have been better for him if he had not survived. They were glad that they were wrong.",
+   "shots": [
+    [
+     "farm",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "dad",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So if you ever sit next to somebody who cannot answer you, talk to them anyway.",
+   "shots": [
+    [
+     "listen",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Somebody may be listening.",
+   "shots": [
+    [
+     "end",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Nineteen years without a word. What would yours be? Tell me in the comments.",
+   "shots": [
+    [
+     "mom",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "split",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}
