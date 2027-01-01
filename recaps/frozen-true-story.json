@@ -1,0 +1,1559 @@
+{
+ "id": "frozen-true-story",
+ "kind": "story",
+ "film_label": "TRUE STORY. The pictures are AI illustrations.",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The two mile walk",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The hospital",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Was she really frozen?",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The coldest survivor",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "Frozen for 46,000 years",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "Could we do it?",
+   "at": 0
+  }
+ ],
+ "lines": [
+  {
+   "who": "N",
+   "text": "In 1980, a hospital was handed a woman who had frozen stiff.",
+   "shots": [
+    [
+     "bed",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.2,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "A few hours later, she was talking.",
+   "shots": [
+    [
+     "hand",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "Early morning, near Lengby, Minnesota. In the night, it fell to twenty-two below zero.",
+   "shots": [
+    [
+     "farm",
+     "in"
+    ]
+   ],
+   "overlay": "-22°F  /  -30°C",
+   "pause": 0.3,
+   "section": "The body in the snow"
+  },
+  {
+   "who": "N",
+   "text": "A cattle rancher named Wally Nelson looks outside. There is something lying in his yard.",
+   "shots": [
+    [
+     "rancher",
+     "in"
+    ],
+    [
+     "shape",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "At first, it is just a shape in the snow.",
+   "shots": [
+    [
+     "shape",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then he sees the boots.",
+   "shots": [
+    [
+     "boots",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It is a person. And he knows her.",
+   "shots": [
+    [
+     "kneel",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her name is Jean Hilliard. She is nineteen years old. Her eyes are wide open, and they are frozen.",
+   "shots": [
+    [
+     "kneel",
+     "close",
+     "50",
+     "60"
+    ],
+    [
+     "eye",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He grabs her by the collar and pulls her onto the porch. Nothing on her bends. He said later that she was stiffer than a board.",
+   "shots": [
+    [
+     "drag",
+     "left"
+    ],
+    [
+     "drag",
+     "close",
+     "50",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He was sure that she was dead.",
+   "shots": [
+    [
+     "kneel",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then he saw the bubbles.",
+   "shots": [
+    [
+     "eye",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A few tiny bubbles, coming out of her nose.",
+   "shots": [
+    [
+     "bubbles",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Something inside her was still breathing.",
+   "shots": [
+    [
+     "bubbles",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So how does a healthy young woman end up like this, just outside a warm house?",
+   "shots": [
+    [
+     "farm",
+     "out"
+    ],
+    [
+     "boots",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The two mile walk"
+  },
+  {
+   "who": "N",
+   "text": "Go back about seven hours. It is December twentieth, 1980. Jean has been out with friends. Around midnight, she drives home.",
+   "shots": [
+    [
+     "town",
+     "in"
+    ],
+    [
+     "drive",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She takes a shortcut. A gravel road, covered in ice. And this is her father's car.",
+   "shots": [
+    [
+     "road",
+     "left"
+    ],
+    [
+     "drive",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The car slides. It goes into the ditch. And it is not coming out.",
+   "shots": [
+    [
+     "slide",
+     "right"
+    ],
+    [
+     "ditch",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This is 1980. She has no phone in her pocket.",
+   "shots": [
+    [
+     "lookroad",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But she knows a man who lives down this road. She thinks it is about half a mile.",
+   "shots": [
+    [
+     "lookroad",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It is two miles.",
+   "shots": [
+    [
+     "walk",
+     "out"
+    ]
+   ],
+   "overlay": "2 MILES",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She has a winter jacket, thin gloves, and cowboy boots. So she starts to walk.",
+   "shots": [
+    [
+     "ditch",
+     "left"
+    ],
+    [
+     "bootsroad",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She climbs a hill. His house should be on the other side.",
+   "shots": [
+    [
+     "hill",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It isn't.",
+   "shots": [
+    [
+     "hill",
+     "close",
+     "50",
+     "35"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So she climbs the next one. Still nothing. She said later that she was more frustrated than scared.",
+   "shots": [
+    [
+     "hill2",
+     "right"
+    ],
+    [
+     "walk",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And that is the trap. This kind of cold does not feel like dying. As the body cools, the brain slows down. You get clumsy. You get sleepy. You may not even know that you are in danger.",
+   "shots": [
+    [
+     "bootsroad",
+     "out"
+    ],
+    [
+     "sway",
+     "in"
+    ],
+    [
+     "sway",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, after about an hour, she sees it. A house, through the trees.",
+   "shots": [
+    [
+     "lights",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And that is the last thing she remembers.",
+   "shots": [
+    [
+     "dark",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She said it was like somebody turned out the lights.",
+   "shots": [
+    [
+     "dark",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But her body kept going without her. People told her later that she reached the yard. She tripped. And then she crawled, on her hands and knees, toward the door.",
+   "shots": [
+    [
+     "crawl",
+     "in"
+    ],
+    [
+     "crawl",
+     "close",
+     "50",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Just outside it, she stopped moving.",
+   "shots": [
+    [
+     "collapse",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Inside, nobody knew that she was there.",
+   "shots": [
+    [
+     "window",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One hour. Two hours. Three. The snow started to cover her.",
+   "shots": [
+    [
+     "thermo",
+     "in"
+    ],
+    [
+     "night",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "She was out there for six hours.",
+   "shots": [
+    [
+     "night",
+     "close",
+     "50",
+     "65"
+    ]
+   ],
+   "overlay": "6 HOURS",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Now it is morning, and Wally Nelson has a new problem. She will not fit in his truck.",
+   "shots": [
+    [
+     "truck",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The hospital"
+  },
+  {
+   "who": "N",
+   "text": "Her body is too stiff to sit. So they take another car, and they lay her across the back seat.",
+   "shots": [
+    [
+     "truck",
+     "close",
+     "50",
+     "55"
+    ],
+    [
+     "car",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the small hospital in Fosston, nobody needs a stretcher. They carry her in by the shoulders and the feet.",
+   "shots": [
+    [
+     "hospital",
+     "in"
+    ],
+    [
+     "carry",
+     "left"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A doctor named George Sather looks at her. Her face is grey. Her eyes are solid. They do not react to light.",
+   "shots": [
+    [
+     "doctor",
+     "in"
+    ],
+    [
+     "eye",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They try to put a needle in her arm. It breaks. They try again. It breaks again.",
+   "shots": [
+    [
+     "needle",
+     "in"
+    ],
+    [
+     "needle",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They take her temperature. She is too cold for the thermometer.",
+   "shots": [
+    [
+     "glassth",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "No blood pressure. No pulse that they can feel.",
+   "shots": [
+    [
+     "wrist",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The doctor said that she was like a piece of meat out of a deep freeze.",
+   "shots": [
+    [
+     "bed",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He thought she was dead.",
+   "shots": [
+    [
+     "doctor",
+     "close",
+     "50",
+     "35"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then, in that quiet room, they hear something.",
+   "shots": [
+    [
+     "quiet",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A whimper. So faint that it was barely there.",
+   "shots": [
+    [
+     "lean",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "There was still a person in there.",
+   "shots": [
+    [
+     "lean",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Now they look for her heart. A healthy heart beats at least sixty times a minute. Hers was beating about ten times.",
+   "shots": [
+    [
+     "steth",
+     "in"
+    ],
+    [
+     "wrist",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "10 BEATS A MINUTE",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Today, a big hospital would pump her blood through a machine and warm her from the inside. But this is a small hospital in 1980. What they have is electric heating pads.",
+   "shots": [
+    [
+     "quiet",
+     "out"
+    ],
+    [
+     "pads",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So they wrap her up. They plug them in. And they wait.",
+   "shots": [
+    [
+     "pads",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "wait",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Somebody at the hospital calls a pastor. He calls more people. One after another, they start to pray for her.",
+   "shots": [
+    [
+     "phone",
+     "in"
+    ],
+    [
+     "church",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But when her clothes come off, it gets worse. From the waist down, her skin has turned black.",
+   "shots": [
+    [
+     "pads",
+     "out"
+    ],
+    [
+     "family",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The doctors prepare her family. She will probably die. And if she lives, she will lose both of her legs.",
+   "shots": [
+    [
+     "family",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One hour goes by. Nothing. Two hours. Nothing.",
+   "shots": [
+    [
+     "wait",
+     "close",
+     "50",
+     "40"
+    ],
+    [
+     "church",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then, her body moves.",
+   "shots": [
+    [
+     "toes",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It starts with spasms. Little by little, the stiff body turns soft again.",
+   "shots": [
+    [
+     "toes",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "hand",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And around noon, Jean Hilliard is talking.",
+   "shots": [
+    [
+     "awake",
+     "in"
+    ]
+   ],
+   "overlay": "SHE IS ALIVE",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She is not asking if she was dead. She is scared about something else.",
+   "shots": [
+    [
+     "awake",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Her dad is going to find out about the car.",
+   "shots": [
+    [
+     "carday",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The colour comes back to her legs. Nobody has to cut anything off. After seven weeks, she goes home, with little more than blisters on her toes.",
+   "shots": [
+    [
+     "home",
+     "in"
+    ],
+    [
+     "home",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They fly her to New York, to be on television. Everybody calls it a miracle.",
+   "shots": [
+    [
+     "studio",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But there is a problem with this story. And it is a big one.",
+   "shots": [
+    [
+     "bed",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "Was she really frozen?"
+  },
+  {
+   "who": "N",
+   "text": "Your body is mostly water. And when that water turns to ice, the crystals are like needles. They cut through blood vessels. They tear the cells apart.",
+   "shots": [
+    [
+     "ice",
+     "in"
+    ],
+    [
+     "cells",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So if a person freezes solid, all the way through, they do not wake up. Nobody ever has.",
+   "shots": [
+    [
+     "cells",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "night",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So what was lying in that snow?",
+   "shots": [
+    [
+     "shape",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Here is the part that usually gets left out. Her temperature was reported at around eighty degrees Fahrenheit. That is cold enough to kill you. But it is far above freezing.",
+   "shots": [
+    [
+     "glassth",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "core",
+     "in"
+    ]
+   ],
+   "overlay": "27°C  /  80°F",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The cold had locked her muscles, almost like the stiffness of a dead body. And her blood had left her skin, to keep her heart and her brain alive.",
+   "shots": [
+    [
+     "core",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "heart",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "On the outside, she was like wood. But deep inside, she was not ice.",
+   "shots": [
+    [
+     "heart",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the cold that was killing her was also protecting her. A cold brain needs much less oxygen. So her heart could almost stop, and her brain could wait.",
+   "shots": [
+    [
+     "brain",
+     "in"
+    ],
+    [
+     "brain",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Doctors who work in the cold have a rule for this. Nobody is dead, until they are warm and dead.",
+   "shots": [
+    [
+     "wait",
+     "in"
+    ]
+   ],
+   "overlay": "WARM AND DEAD",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So how far does that rule go? Nineteen years later, in Norway, a young doctor found out.",
+   "shots": [
+    [
+     "ski",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The coldest survivor"
+  },
+  {
+   "who": "N",
+   "text": "Her name is Anna. She is skiing with two friends when she falls, head first, through the ice of a frozen stream.",
+   "shots": [
+    [
+     "ski",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "skis",
+     "out"
+    ]
+   ],
+   "overlay": "MAY 1999",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Only her feet and her skis are still above the ice. Her friends hold on to the skis, and call for help.",
+   "shots": [
+    [
+     "skis",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Under the ice, she finds a pocket of air. She stays awake down there for forty minutes.",
+   "shots": [
+    [
+     "under",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then her heart stops.",
+   "shots": [
+    [
+     "under",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When they finally cut her out, she has been in that water for eighty minutes. She is not breathing. She has no pulse.",
+   "shots": [
+    [
+     "dig",
+     "in"
+    ],
+    [
+     "dig",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "80 MINUTES",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But her friends are doctors too. They push on her chest, and the helicopter crew keeps going, all the way to the hospital.",
+   "shots": [
+    [
+     "heli",
+     "left"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her body is at fifty-seven degrees Fahrenheit. At that time, nobody had ever been that cold by accident, and lived.",
+   "shots": [
+    [
+     "theatre",
+     "in"
+    ]
+   ],
+   "overlay": "13.7°C  /  57°F",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A machine takes out her blood, warms it, and puts it back. They had found her more than two and a half hours ago. No heartbeat since.",
+   "shots": [
+    [
+     "pump",
+     "in"
+    ],
+    [
+     "theatre",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And then, one beat.",
+   "shots": [
+    [
+     "monitor",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It was not like the movies. She woke up, and she could not move. It took months. But she recovered, and she went on to work in the same hospital that saved her.",
+   "shots": [
+    [
+     "corridor",
+     "in"
+    ],
+    [
+     "corridor",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So people can get very cold, and come back. But is there anything that can really freeze, and then wake up?",
+   "shots": [
+    [
+     "future",
+     "out"
+    ],
+    [
+     "ice",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Frozen for 46,000 years"
+  },
+  {
+   "who": "D",
+   "text": "Yes. And it lives in the forests of North America.",
+   "shots": [
+    [
+     "frogice",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Every winter, the wood frog fills with ice. No heartbeat. No breathing. It feels like a stone in your hand.",
+   "shots": [
+    [
+     "frogice",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "froghand",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Its trick is sugar. It floods its own cells with sugar, so the ice stays outside them. In spring it thaws, the heart starts again, and the frog just hops away.",
+   "shots": [
+    [
+     "froghand",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "froglive",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then there is this. Scientists took a piece of ground from Siberia, from forty metres down, that had never thawed. In the lab, they warmed it up.",
+   "shots": [
+    [
+     "siberia",
+     "in"
+    ],
+    [
+     "sample",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "There was a tiny worm inside. And it started to move.",
+   "shots": [
+    [
+     "worm",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It had been frozen for forty-six thousand years.",
+   "shots": [
+    [
+     "worm",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "46,000 YEARS",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When that worm went to sleep, there were still Neanderthals on this planet. It woke up in our time, and it had young. They raised more than one hundred generations in the lab.",
+   "shots": [
+    [
+     "neander",
+     "in"
+    ],
+    [
+     "dishes",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So, could a person do that one day? Hundreds of people are betting on it. They are frozen right now, in steel tanks. Nobody knows how to wake them up.",
+   "shots": [
+    [
+     "tanks",
+     "in"
+    ],
+    [
+     "tanks",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Could we do it?"
+  },
+  {
+   "who": "N",
+   "text": "But in 2023, scientists cooled rat kidneys so fast that no ice could form. They kept them for up to one hundred days. Then they warmed them up, and put them into living rats.",
+   "shots": [
+    [
+     "kidney",
+     "in"
+    ],
+    [
+     "lab",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The kidneys worked.",
+   "shots": [
+    [
+     "kidney",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And do you know where they did it? At the University of Minnesota. In the same state where Jean Hilliard was carried in like a piece of wood.",
+   "shots": [
+    [
+     "lab",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "carry",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Jean got married, and had three children. She says that she never saw a light, or anything like that. It was like she fell asleep, and woke up in the hospital.",
+   "shots": [
+    [
+     "porchnow",
+     "in"
+    ],
+    [
+     "porchnow",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So was she frozen solid? No. She was cold enough to die, but she was never ice. And nobody has ever come back from that.",
+   "shots": [
+    [
+     "night",
+     "out"
+    ],
+    [
+     "bed",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Not yet.",
+   "shots": [
+    [
+     "future",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Would you let them freeze you, if you could wake up in a thousand years? Tell me in the comments.",
+   "shots": [
+    [
+     "future",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "tanks",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}
