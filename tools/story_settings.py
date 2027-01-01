@@ -6,7 +6,7 @@ import secrets
 import sys
 from pathlib import Path
 
-KEYS = ("script", "script_2", "topic", "preview", "anyway", "number", "redraw", "check_only")
+KEYS = ("script", "script_2", "topic", "ready", "preview", "anyway", "number", "redraw", "check_only")
 
 given = json.loads(os.environ.get("SETTINGS") or "null") or {}
 request = Path("stories/request.json")

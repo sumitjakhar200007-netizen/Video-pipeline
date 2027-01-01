@@ -48,6 +48,10 @@ def one(prompt: str, seed: int) -> Image.Image | None:
     return None
 
 
+def described(p: dict, style: str) -> str:
+    return p["prompt"] if p.get("whole") else full_prompt(p["prompt"], style)
+
+
 def draw_all(art: list[dict], folder: Path, style: str) -> list[str]:
     """Draws what is not in the folder yet, so a run can go on the next day. Returns the names that failed."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -56,7 +60,7 @@ def draw_all(art: list[dict], folder: Path, style: str) -> list[str]:
         path = folder / f"{p['name']}.jpg"
         if path.exists():
             continue
-        im = one(full_prompt(p["prompt"], style), p.get("seed", 7))
+        im = one(described(p, style), p.get("seed", 7))
         if im is None:
             failed.append(p["name"])
             if len(failed) > max(3, len(art) // 8):
@@ -147,7 +151,7 @@ def check_all(art: list[dict], folder: Path, style: str, redraws: int = MAX_REDR
             redraws -= 1
             log.info("Picture %s is wrong (%s), drawing it again", p["name"], str(seen.get("why"))[:80])
             try:
-                im = one(full_prompt(p["prompt"], style), p.get("seed", 7) + 1)
+                im = one(described(p, style), p.get("seed", 7) + 1)
             except NoMoreToday:
                 im, redraws = None, 0
             if im is not None:
@@ -197,6 +201,7 @@ def redo(art: list[dict], folder: Path, wish: str) -> list[str]:
             (folder / f"{p['name']}{suffix}").unlink(missing_ok=True)
         if m[2]:
             p["prompt"] = m[2].strip()
+            p.pop("whole", None)
         p["seed"] = p.get("seed", 7) + 10
         for key in ("seen", "point", "bad"):
             p.pop(key, None)

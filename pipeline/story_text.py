@@ -36,18 +36,17 @@ def clean(text: str) -> str:
     text = re.sub(r"\s*[\u2013\u2014]\s*", ", ", text).replace("\u2026", "...").replace("\u00a0", " ")
     text = re.sub(r"\[(?:\d+|citation needed)\]|\u3010[^\u3011]*\u3011", "", text)   # a chat's source marks
     text = re.sub(r"[*_`#{}\\\u200b\ufeff]", "", text)
-    return re.sub(r"\s+", " ", text).strip(" -\n")
+    text = re.sub(r"\s+", " ", text).strip().lstrip(", ")
+    return re.sub(r"^-\s+|^-(?=[^\d\s])|\s*-$", "", text)     # a list dash goes, the minus of "-22\u00b0F" stays
 
 
 def _tags(text: str) -> list[str]:
     return [t for t in (clean(x).strip(" .") for x in re.split(r"[,\n;]", text)) if t]
 
 
-def parse(raw: str) -> dict:
-    """The labelled text as a story: title, lines (who, text, pictures, overlay, section), sources and so on."""
+def labels(raw: str) -> dict:
+    """Every labelled part of the text."""
     found = list(_LABEL.finditer(raw))
-    if not any(m[1] in ("SAY", "DARK") for m in found):
-        return _plain(raw)
     story = dict(title="", title2="", thumbnail="", style="", description="", tags=[], sources=[], lines=[])
     section, pictures, overlay = "Intro", [], ""
     for m, after in zip(found, [*found[1:], None]):
@@ -61,7 +60,9 @@ def parse(raw: str) -> dict:
             continue
         elif label == "TITLE 2":
             story["title2"] = text.strip('"')
-        elif label in ("TITLE", "THUMBNAIL", "STYLE", "DESCRIPTION"):
+        elif label == "DESCRIPTION":       # the only text whose line breaks matter
+            story["description"] = re.sub(r"\n{3,}", "\n\n", "\n".join(clean(x) for x in body.strip().split("\n")))
+        elif label in ("TITLE", "THUMBNAIL", "STYLE"):
             story[label.lower()] = text.strip('"')
         elif label == "CHAPTER":
             section = text.rstrip(".")
@@ -77,6 +78,11 @@ def parse(raw: str) -> dict:
                 section, pictures, overlay = "", [], ""
     story["sources"] = list(dict.fromkeys(story["sources"]))
     return story
+
+
+def parse(raw: str) -> dict:
+    """A pasted script as a story: title, lines (who, text, pictures, overlay, section), sources and so on."""
+    return labels(raw) if any(m[1] in ("SAY", "DARK") for m in _LABEL.finditer(raw)) else _plain(raw)
 
 
 def _split(text: str) -> list[str]:
@@ -241,11 +247,11 @@ def details(story: dict, timeline: dict, music: list[str], notes: list[str]) -> 
     if story["title2"]:
         rows += ["===== BACKUP TITLE (for Test & Compare) =====", story["title2"], ""]
     rows += ["===== DESCRIPTION: copy from here =====", story["description"], ""]
-    if parts:
+    if parts and not re.search(r"^0:00\b", story["description"], re.M):
         rows += ["CHAPTERS", *(f"{stamp(t)} {name}" for t, name in parts), ""]
     rows += ["ABOUT THIS VIDEO", "The story is true. The pictures are illustrations made with AI, not photos of the real "
              "people or places. The narration is a computer voice.", "", "SOURCES", *story["sources"], ""]
-    if music:
+    if music and "Kevin MacLeod" not in story["description"]:
         rows += ["MUSIC", *(f'"{t}" Kevin MacLeod (incompetech.com)' for t in music),
                  "Licensed under Creative Commons: By Attribution 4.0 License",
                  "http://creativecommons.org/licenses/by/4.0/",

@@ -4,7 +4,7 @@
     python -m pipeline.story_make draw   work/     # pictures, each one checked; goes on the next day if the limit is reached
     python -m pipeline.story_make film   work/     # voice, music, video, checks, thumbnail, upload details -> work/give/
 
-What to make comes from the environment: TOPIC, or SCRIPT + SCRIPT_2; PREVIEW (first pictures only), ANYWAY (a person
+What to make comes from the environment: TOPIC, or SCRIPT + SCRIPT_2, or READY (the id of a story in recaps/); PREVIEW (first pictures only), ANYWAY (a person
 checked the facts), REDRAW ("5, 12: new description"). Everything is kept in work/, so a later run can go on from there.
 The message for Sj is written to work/message.md.
 """
@@ -68,7 +68,46 @@ def searches(story: dict) -> list[dict]:
     return rows
 
 
+def read_ready(work: Path, name: str) -> None:
+    """A story whose script, shots and picture list are already in recaps/: nothing is written or judged again."""
+    root = config.ROOT / "recaps"
+    name = re.sub(r"\.json$", "", name.strip())
+    source, drawings = root / f"{name}.json", root / "art" / f"{name}.json"
+    if not re.fullmatch(r"[a-z0-9-]+", name) or not source.exists() or not drawings.exists():
+        raise Stop(f"NOTHING DONE: there is no ready story called \"{name}\". Look in the folder recaps/art for the exact names.")
+    recap = json.loads(source.read_text(encoding="utf-8"))
+    drawn = json.loads(drawings.read_text(encoding="utf-8"))
+    if recap.get("kind") != "story":
+        raise Stop(f"NOTHING DONE: \"{name}\" is a film recap, not a true story.")
+    used = list(dict.fromkeys(x[0] for line in recap["lines"] for x in line["shots"]))
+    prompts = {p["name"]: p for p in drawn["pictures"]}
+    missing = [u for u in used if u not in prompts]
+    if missing:
+        raise Stop(f"NOTHING DONE: \"{name}\" has no description for the pictures {', '.join(missing[:8])}.")
+    if config.env_bool("PREVIEW", False):
+        used = used[:PREVIEW_PICTURES]
+        end = next((i for i, line in enumerate(recap["lines"]) if any(x[0] not in used for x in line["shots"])), None)
+        recap["lines"] = recap["lines"][:end]
+        used = list(dict.fromkeys(x[0] for line in recap["lines"] for x in line["shots"]))
+    number = {u: f"{k + 1:02d}" for k, u in enumerate(used)}
+    art = [{"name": number[u], "seed": prompts[u].get("seed", 7), "whole": True,
+            "prompt": f"{prompts[u]['prompt']} {drawn.get('style', '')}".strip()} for u in used]
+    for line in recap["lines"]:
+        line["shots"] = [[number[x[0]], *x[1:]] for x in line["shots"]]
+    recap["snow"] = [number[x] for x in recap.get("snow", []) if x in number]
+    words = root / "details" / f"{name}.txt"
+    story = dict(title="", title2="", thumbnail="", style="", description="", tags=[], sources=[])
+    if words.exists():
+        story |= {k: v for k, v in story_text.labels(words.read_text(encoding="utf-8")).items() if k in story}
+    story["lines"] = recap["lines"]
+    story_write.add_details(story)
+    save(work, dict(story=story, art=art, notes=[], preview=config.env_bool("PREVIEW", False), recap=recap))
+    print(f"ready story: {len(recap['lines'])} lines, {len(art)} pictures")
+
+
 def read_words(work: Path) -> None:
+    if config.env("READY"):
+        return read_ready(work, config.env("READY"))
     raw = "\n".join(x for x in (config.env("SCRIPT"), config.env("SCRIPT_2")) if x)
     topic, preview, anyway = config.env("TOPIC"), config.env_bool("PREVIEW", False), config.env_bool("ANYWAY", False)
     notes: list[str] = []
@@ -103,7 +142,7 @@ def read_words(work: Path) -> None:
     story_write.add_pictures(story, PREVIEW_PICTURES if preview else min(story_text.MAX_PICTURES - 4, round(seconds / 8.5)))
     art = story_text.number_pictures(story)
     story["snow"] = [p["name"] for p in art if re.search(r"falling snow|snowfall|snowstorm|blizzard|snow is falling", p["prompt"], re.I)]
-    save(work, dict(story=story, art=art, notes=notes, preview=preview, redraws=story_pictures.MAX_REDRAWS))
+    save(work, dict(story=story, art=art, notes=notes, preview=preview))
     print(f"script ok: {story_text.words(story)} words, {len(art)} pictures, {len(notes)} notes")
 
 
@@ -131,6 +170,9 @@ def draw(work: Path) -> None:
         raise Stop(f"NOT FINISHED: {have} of {len(art)} pictures are drawn, then the free pictures of today were used up. Everything is "
                    "kept. After 5:30 AM India time, press Run workflow again and put only this video's number in \"Go on with, or "
                    "fix, video number\".") from exc
+    if failed and state.get("recap"):
+        raise Stop(f"NOT FINISHED: the picture service refused picture {', '.join(failed)}. Press Run workflow again with this video's "
+                   f"number, and give a new description in the last box, for example: {failed[0]}: a quiet empty room at night.")
     for name in failed:      # a refused description: the picture before it stays on screen longer
         for line in story["lines"]:
             line["names"] = [n for n in line["names"] if n != name]
@@ -150,6 +192,12 @@ def pick_music(recap: dict, rows: list[dict], total: float, folder: Path) -> lis
     """One soft track per chapter, only tracks that are long enough. Without the library our own music is used."""
     from .recap_tools import music
 
+    if recap.get("music"):       # a ready story brings its own choice
+        sections = {r["line"]["section"] for r in rows}
+        recap["music"] = [m for m in recap["music"] if m["section"] in sections]
+        (folder.parent / "tracks.json").write_text(json.dumps(recap), encoding="utf-8")
+        music(str(folder.parent / "tracks.json"), str(folder))
+        return list(dict.fromkeys(m["title"] for m in recap["music"]))
     recap["music"] = [{"title": t, "section": "", "at": 0} for t in TRACKS]
     (folder.parent / "tracks.json").write_text(json.dumps(recap), encoding="utf-8")
     recap["music"] = []
@@ -196,7 +244,7 @@ def film(work: Path) -> None:
     story, art, pictures, give = state["story"], state["art"], work / "pictures", work / "give"
     shutil.rmtree(give, ignore_errors=True)
     give.mkdir(parents=True)
-    recap = story_text.build(story, state.get("points"))
+    recap = state.get("recap") or story_text.build(story, state.get("points"))
     source = work / "recap.json"
     source.write_text(json.dumps(recap, indent=1), encoding="utf-8")
     voice_lines(source, recap, work / "voice")

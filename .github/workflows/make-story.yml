@@ -19,8 +19,12 @@ on:
         description: "OR only a topic: the free AI writes the script itself (weaker)"
         required: false
         default: ""
+      ready:
+        description: "OR the name of a ready story (a file in recaps/art, without .json)"
+        required: false
+        default: ""
       preview:
-        description: "Quick test: only the first 8 pictures, about 1 minute of video"
+        description: "Quick test: only the first 8 pictures, less than a minute of video"
         type: boolean
         default: false
       anyway:
