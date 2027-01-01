@@ -1,0 +1,4 @@
+# Only for "Make true story" (film step); torch comes from its own CPU address in the workflow.
+opencv-python-headless==5.1.0.95
+transformers==5.27.1
+faster-whisper==1.2.1

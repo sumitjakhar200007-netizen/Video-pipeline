@@ -154,7 +154,7 @@ def number(text: str) -> int | None:
     return total or None
 
 
-def check(recap: str, voice: str, out: str) -> bool:
+def check(recap: str, voice: str, out: str, shortest: float = 480, longest: float = 600) -> bool:
     from faster_whisper import WhisperModel
 
     ok = True
@@ -169,7 +169,7 @@ def check(recap: str, voice: str, out: str) -> bool:
     long = {s["codec_type"]: float(s["duration"]) for s in probe}
     say(abs(long["video"] - long["audio"]) < 0.1, f"picture {long['video']:.1f} s, sound {long['audio']:.1f} s")
     total = length(recap, voice)
-    say(abs(total - long["video"]) < 0.1 and 480 <= total <= 600, "length")
+    say(abs(total - long["video"]) < 0.1 and shortest <= total <= longest, "length")
 
     log = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
