@@ -233,14 +233,17 @@ def make(source: Path, film: Path, voice: Path, out: Path, music: Path | None = 
     work.mkdir(parents=True, exist_ok=True)
     rows = plan(recap, voice)
     total = rows[-1]["start"] + rows[-1]["pictures"] / PICTURES
-    jobs = []
+    jobs, render = [], render_line
+    if recap.get("kind") == "story":  # still pictures instead of a film
+        from .story_video import render_line as render
     for r in rows:
         write_ass(r, work / f"l{r['i']:03d}.ass", recap["film_label"])
         jobs.append(dict(out=str(work / f"l{r['i']:03d}.mp4"), ass=f"l{r['i']:03d}.ass", pictures=r["pictures"],
                          shots=r["line"]["shots"], first_shot=r["first_shot"], film=str(film.resolve()),
-                         mark=recap["watermark"], look={**LOOK, **recap.get("look", {})}))
+                         mark=recap["watermark"], start=r["start"], snow=recap.get("snow", []),
+                         look={**LOOK, **recap.get("look", {})}))
     with ProcessPoolExecutor() as pool:
-        names = list(pool.map(render_line, jobs))
+        names = list(pool.map(render, jobs))
     (work / "list.txt").write_text("".join(f"file '{n}'\n" for n in names), encoding="utf-8")
 
     # Voice: every line cut to its words and put exactly where its pictures start. The samples are placed by hand:

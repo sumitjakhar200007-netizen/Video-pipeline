@@ -56,6 +56,37 @@
    "at": 0
   }
  ],
+ "snow": [
+  "farm",
+  "rancher",
+  "shape",
+  "boots",
+  "kneel",
+  "drag",
+  "town",
+  "road",
+  "slide",
+  "ditch",
+  "lookroad",
+  "bootsroad",
+  "walk",
+  "hill",
+  "hill2",
+  "sway",
+  "lights",
+  "crawl",
+  "collapse",
+  "night",
+  "truck",
+  "hospital",
+  "skis",
+  "dig",
+  "heli",
+  "siberia",
+  "neander",
+  "frogice",
+  "porchnow"
+ ],
  "lines": [
   {
    "who": "N",
@@ -112,7 +143,8 @@
    ],
    "overlay": "",
    "pause": 0.4,
-   "section": ""
+   "section": "",
+   "label": true
   },
   {
    "who": "N",
@@ -163,7 +195,7 @@
      "kneel",
      "close",
      "50",
-     "60"
+     "42"
     ],
     [
      "eye",
@@ -489,14 +521,14 @@
    "text": "But her body kept going without her. People told her later that she reached the yard. She tripped. And then she crawled, on her hands and knees, toward the door.",
    "shots": [
     [
-     "crawl",
-     "in"
+     "lights",
+     "close",
+     "62",
+     "42"
     ],
     [
      "crawl",
-     "close",
-     "50",
-     "60"
+     "in"
     ]
    ],
    "overlay": "",
@@ -534,8 +566,10 @@
    "text": "One hour. Two hours. Three. The snow started to cover her.",
    "shots": [
     [
-     "thermo",
-     "in"
+     "collapse",
+     "close",
+     "45",
+     "50"
     ],
     [
      "night",
@@ -581,8 +615,8 @@
     [
      "truck",
      "close",
-     "50",
-     "55"
+     "45",
+     "42"
     ],
     [
      "car",
@@ -869,8 +903,10 @@
    "text": "Then, her body moves.",
    "shots": [
     [
-     "toes",
-     "in"
+     "hand",
+     "close",
+     "45",
+     "50"
     ]
    ],
    "overlay": "",
@@ -882,14 +918,16 @@
    "text": "It starts with spasms. Little by little, the stiff body turns soft again.",
    "shots": [
     [
-     "toes",
+     "pads",
      "close",
-     "50",
+     "30",
      "50"
     ],
     [
-     "hand",
-     "in"
+     "wait",
+     "close",
+     "75",
+     "50"
     ]
    ],
    "overlay": "",
@@ -1059,8 +1097,8 @@
     [
      "core",
      "close",
-     "50",
-     "45"
+     "62",
+     "48"
     ],
     [
      "heart",

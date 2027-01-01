@@ -30,6 +30,22 @@ class Recap(unittest.TestCase):
             self.assertTrue(all(x["who"] in r["voices"] and x["shots"] for x in r["lines"]), path.name)
             self.assertTrue(all(m["section"] in sections for m in r["music"]), path.name)
 
+    def test_story_pictures_and_moves(self):
+        from pipeline.story_video import camera
+
+        for path in RECAPS.glob("*.json"):
+            r = json.loads(path.read_text(encoding="utf-8"))
+            if r.get("kind") != "story":
+                continue
+            drawn = {p["name"] for p in json.loads((RECAPS / "art" / path.name).read_text(encoding="utf-8"))["pictures"]}
+            self.assertLessEqual(set(r["snow"]), drawn, path.name)
+            for line in r["lines"]:
+                for name, *move in line["shots"]:
+                    self.assertIn(name, drawn)
+                    for p in (0, 1):
+                        zoom, x, y, _ = camera(move, p)
+                        self.assertTrue(zoom > 1 and 0 < x < 1 and 0 < y < 1, (name, move))
+
     def test_film_list(self):
         films = json.loads((RECAPS / "films.json").read_text(encoding="utf-8"))["films"]
         self.assertEqual(len({f["id"] for f in films}), len(films))
