@@ -142,15 +142,24 @@ def chunks(pages: dict[str, str]) -> list[dict]:
 
 
 def rank(text: str, before: str, pool: list[dict], rare: Counter, top: int = 3) -> list[int]:
-    """The passages that share the most telling words with a line (its neighbour helps when it only says 'she')."""
-    want, near, n = content(to_digits(text)), content(to_digits(before)), len(pool) + 1
+    """The passages that share the most telling words with a line, looked up for the whole line and for each of its
+    sentences (a line often holds facts from different places). The lines before help when it only says 'she'."""
+    near, n = content(to_digits(before)), len(pool) + 1
 
-    def score(bag: set) -> float:
-        return (sum(math.log(1 + n / (1 + rare[w])) for w in want & bag)
-                + 0.35 * sum(math.log(1 + n / (1 + rare[w])) for w in (near - want) & bag))
+    def best(want: set, count: int) -> list[int]:
+        def score(bag: set) -> float:
+            return (sum(math.log(1 + n / (1 + rare[w])) for w in want & bag)
+                    + 0.3 * sum(math.log(1 + n / (1 + rare[w])) for w in (near - want) & bag))
 
-    best = sorted(range(len(pool)), key=lambda k: -score(pool[k]["bag"]))[:top]
-    return [k for k in best if score(pool[k]["bag"]) > 0]
+        scores = {k: score(c["bag"]) for k, c in enumerate(pool) if want & c["bag"]}
+        return sorted(scores, key=lambda k: -scores[k])[:count]
+
+    parts = [p for p in (content(to_digits(s)) for s in re.split(r"(?<=[.!?])\s+", text)) if p]
+    lists = [best(content(to_digits(text)), top)] + ([best(p, max(2, top // 2)) for p in parts] if len(parts) > 1 else [])
+    out: list[int] = []
+    for k in range(top):                       # one from each list in turn, so no sentence is forgotten
+        out += [x[k] for x in lists if k < len(x)]
+    return list(dict.fromkeys(out))[:max(top, min(2 * top, 2 * len(lists)))]
 
 
 # ---------- facts that plain code can look up ----------
