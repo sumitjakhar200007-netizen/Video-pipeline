@@ -648,6 +648,34 @@
   },
   {
    "who": "N",
+   "text": "He remembers a car with a broken gearbox. It could only go backwards. So he drove it backwards.",
+   "shots": [
+    [
+     "backwards",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Ask him who runs Arkansas, and he says: Bill Clinton. He has missed the part where Clinton became president. For eight years.",
+   "shots": [
+    [
+     "split",
+     "close",
+     "30",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
    "text": "His body is thirty-nine. But if you ask him, he is twenty.",
    "shots": [
     [
@@ -837,6 +865,19 @@
   },
   {
    "who": "N",
+   "text": "And between the first scan and the second, something else happens. Terry can move his legs a little. Legs that had not moved for almost twenty years. One of the doctors said that this was as unexpected as his first word.",
+   "shots": [
+    [
+     "legs",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
    "text": "And the headlines were wrong about one thing. They called it a nineteen-year coma. It wasn't. The doctors who studied him say that he was in a state that only got its name in 2002.",
    "shots": [
     [
@@ -884,6 +925,23 @@
   },
   {
    "who": "N",
+   "text": "And doctors miss it. One study looked at people in nursing homes who had been written off after a brain injury. Up to forty-three percent of them were not gone at all. They were in there, like Terry.",
+   "shots": [
+    [
+     "docs",
+     "out"
+    ],
+    [
+     "rows",
+     "out"
+    ]
+   ],
+   "overlay": "UP TO 43%",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
    "text": "So how many people are lying in a bed like that, right now?",
    "shots": [
     [
@@ -894,6 +952,40 @@
    "overlay": "",
    "pause": 0.5,
    "section": "One in four"
+  },
+  {
+   "who": "N",
+   "text": "Years ago, doctors tried something with a patient who did not react to anybody. They put the patient in a scanner, and they said: imagine that you are playing tennis.",
+   "shots": [
+    [
+     "scan",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "tennis",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And the brain started to play.",
+   "shots": [
+    [
+     "tennis",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
   },
   {
    "who": "N",
@@ -970,7 +1062,35 @@
   },
   {
    "who": "N",
-   "text": "He died in 2022. He was fifty-seven. They buried him next to his mother. In a Pepsi shirt.",
+   "text": "In 2022, his lungs got sick. His family says that doctors advised against a breathing machine. They could not imagine that a life like his was worth living.",
+   "shots": [
+    [
+     "icu2",
+     "in"
+    ]
+   ],
+   "overlay": "2022",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His family said: treat him like anybody else.",
+   "shots": [
+    [
+     "joke",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He died that March. He was fifty-seven. They buried him next to his mother. In a Pepsi shirt.",
    "shots": [
     [
      "grave",
