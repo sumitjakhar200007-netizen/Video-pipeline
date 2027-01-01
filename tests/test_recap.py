@@ -30,6 +30,22 @@ class Recap(unittest.TestCase):
             self.assertTrue(all(x["who"] in r["voices"] and x["shots"] for x in r["lines"]), path.name)
             self.assertTrue(all(m["section"] in sections for m in r["music"]), path.name)
 
+    def test_story_pictures_and_moves(self):
+        from pipeline.story_video import camera
+
+        for path in RECAPS.glob("*.json"):
+            r = json.loads(path.read_text(encoding="utf-8"))
+            if r.get("kind") != "story":
+                continue
+            drawn = {p["name"] for p in json.loads((RECAPS / "art" / path.name).read_text(encoding="utf-8"))["pictures"]}
+            self.assertLessEqual(set(r["snow"]), drawn, path.name)
+            for line in r["lines"]:
+                for name, *move in line["shots"]:
+                    self.assertIn(name, drawn)
+                    for p in (0, 1):
+                        zoom, x, y, _ = camera(move, p)
+                        self.assertTrue(zoom > 1 and 0 < x < 1 and 0 < y < 1, (name, move))
+
     def test_film_list(self):
         films = json.loads((RECAPS / "films.json").read_text(encoding="utf-8"))["films"]
         self.assertEqual(len({f["id"] for f in films}), len(films))
@@ -37,3 +53,38 @@ class Recap(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_lift_brightens_only_dark_shots():
+    from PIL import Image
+
+    from pipeline.recap_video import lift
+
+    dark, bright = Image.new("RGB", (64, 36), (20, 20, 20)), Image.new("RGB", (64, 36), (90, 90, 90))
+    assert lift([dark], 58)[0].getpixel((9, 9))[0] > 40
+    assert lift([bright], 58)[0].getpixel((9, 9)) == (90, 90, 90)
+    assert lift([dark], 0)[0].getpixel((9, 9)) == (20, 20, 20)
+
+
+def test_art_reads_both_kinds_of_answer():
+    import base64
+    from types import SimpleNamespace
+
+    from pipeline.recap_art import picture
+
+    raw = SimpleNamespace(headers={"content-type": "image/jpeg"}, content=b"jpg")
+    coded = SimpleNamespace(headers={"content-type": "application/json"},
+                            json=lambda: {"result": {"image": base64.b64encode(b"jpg").decode()}})
+    assert picture(raw) == picture(coded) == b"jpg"
+
+
+def test_art_words_leave_the_corner_free():
+    from PIL import Image
+
+    from pipeline.recap_art import SIZE, words
+
+    for rows in (["LAST MAN", "|ALIVE"], ["DEAD WIFE |RETURNS"]):
+        im = words(Image.new("RGB", SIZE, (90, 90, 90)), rows)
+        colours = {c for _, c in im.getcolors(1 << 24)}
+        assert (255, 255, 255) in colours and (255, 225, 0) in colours
+        assert im.crop((1130, 0, *SIZE)).getcolors() == [((SIZE[0] - 1130) * SIZE[1], (90, 90, 90))]

@@ -25,7 +25,8 @@ RATE = 48000          # of the sound
 PICTURES = 5          # pictures a second
 FPS = 25              # of the video file; each picture is held for FPS / PICTURES frames
 # How a film is read, unless the recap's own "look" says otherwise: the size its frames are read at, the part without
-# the print's black edges, and how fast it plays (old silent prints run slow; sound films need 1.0).
+# the print's black edges, and how fast it plays (old silent prints run slow; sound films need 1.0). An optional "lift" brightens
+# night shots (see lift()).
 LOOK = {"size": [640, 480], "crop": [10, 6, 630, 470], "speed": 1.25}
 WATERMARK_ALPHA = 78       # of 255
 FONT = "Inter"
@@ -122,7 +123,20 @@ def shot_frames(film: str, shot, pictures: int, look: dict = LOOK) -> list[Image
     frames = [Image.frombytes("RGB", (src_w, src_h), raw[k:k + size]) for k in range(0, len(raw) - size + 1, size)]
     if not frames:
         raise RuntimeError(f"no film frames at {start}")
+    frames = lift(frames, look.get("lift", 0))
     return frames + [frames[-1]] * (pictures - len(frames))
+
+
+def lift(frames: list[Image.Image], target: float) -> list[Image.Image]:
+    """Brighten a night shot until its picture reaches the target brightness (0 to 255), so it reads on a phone. One
+    curve for the whole shot, so nothing flickers; blacks stay black, and shots that are bright enough are untouched."""
+    means = [np.asarray(f.convert("L").resize((64, 36)))[6:30].mean() for f in frames]
+    mean = float(np.median(means))
+    if not target or mean >= target:
+        return frames
+    gamma = max(0.55, math.log(target / 255) / math.log(max(mean, 1) / 255))
+    curve = [round(255 * (v / 255) ** gamma) for v in range(256)] * 3
+    return [f.point(curve) for f in frames]
 
 
 def watermark(text: str, index: int) -> Image.Image:
@@ -219,14 +233,17 @@ def make(source: Path, film: Path, voice: Path, out: Path, music: Path | None = 
     work.mkdir(parents=True, exist_ok=True)
     rows = plan(recap, voice)
     total = rows[-1]["start"] + rows[-1]["pictures"] / PICTURES
-    jobs = []
+    jobs, render = [], render_line
+    if recap.get("kind") == "story":  # still pictures instead of a film
+        from .story_video import render_line as render
     for r in rows:
         write_ass(r, work / f"l{r['i']:03d}.ass", recap["film_label"])
         jobs.append(dict(out=str(work / f"l{r['i']:03d}.mp4"), ass=f"l{r['i']:03d}.ass", pictures=r["pictures"],
                          shots=r["line"]["shots"], first_shot=r["first_shot"], film=str(film.resolve()),
-                         mark=recap["watermark"], look={**LOOK, **recap.get("look", {})}))
+                         mark=recap["watermark"], start=r["start"], snow=recap.get("snow", []),
+                         look={**LOOK, **recap.get("look", {})}))
     with ProcessPoolExecutor() as pool:
-        names = list(pool.map(render_line, jobs))
+        names = list(pool.map(render, jobs))
     (work / "list.txt").write_text("".join(f"file '{n}'\n" for n in names), encoding="utf-8")
 
     # Voice: every line cut to its words and put exactly where its pictures start. The samples are placed by hand:
