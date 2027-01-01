@@ -54,3 +54,21 @@ The approved example is `metropolis-1927.json` (version 3). Match it. One recap 
 10. Mark the film as made in `films.json`.
 
 `sheet`, `shots`, `listen`, `length`, `music`, `check` and `pack` are commands of `pipeline/recap_tools.py`.
+
+## A true story instead of a film
+
+First one: `frozen-true-story.json` (January 2027). There is no film, so the pictures are drawn.
+
+1. Facts first: open at least two sources for every claim. Where reports disagree, say "about", and explain it in the
+   description. Say in the story what is exaggerated. Quote a living person only with their own published words, read by
+   the narrator, and never draw their face: show them from behind, or hidden by hair or snow.
+2. The recap file has `"kind": "story"`, and `snow` lists the outdoor winter pictures. A shot is `[picture, move]`
+   with in, out, left or right, or `[picture, "close", x, y]` in percent. About 75 pictures for 9 minutes: nearly every
+   picture is used twice, wide and close.
+3. The prompts go in `recaps/art/<id>.json` with `"story": true`. One run draws up to 80 pictures with the free
+   FLUX.2 model. That is most of a day's free allowance, so redraw the bad ones the same day only if there are few.
+   Look at every picture. In the first run 21 of 76 were wrong: extra people, extra arms, standing instead of lying.
+   Say how many people there are, and how a body lies.
+4. `python -m pipeline.story_video depth pictures/` once, then `recap_video` with the pictures folder in place of the
+   film. Steps 4 to 10 above stay the same, without `shots`.
+5. In the description say that the pictures are AI illustrations, and answer YouTube's "AI use" question with Yes.
