@@ -262,14 +262,14 @@ def make(topic: str) -> tuple[dict, list[dict]]:
     story = write(topic, facts)
     for round_no in range(ROUNDS + 1):
         # The cheap checks first: an AI check of a text that is about to change is a wasted request.
-        problems = check.shape(story, shortest=SHORTEST) + check.facts(story, pages, ask)
+        problems = check.shape(story, shortest=SHORTEST) + check.facts(story, pages, ask, editor=True)
         ok, stop = check.verdict(problems, len(story["lines"]))
         log.info("Check %d: %d words, %d problems, %d of them stop the video", round_no + 1, words(story), len(problems), len(stop))
         # Small doubts are repaired too while there is time; only then they are left for Sj to look at.
         if ok and (round_no >= 2 or not problems):
             urls = {f["url"] for f in facts}
             story["sources"] = [u for u in pages if u in urls][:12]
-            return story, problems
+            return story, [p for p in problems if p["kind"] != "note"]
         if round_no == ROUNDS:
             break
         story = repair(story, problems, pages)

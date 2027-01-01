@@ -101,6 +101,16 @@ def test_lookup_finds_what_no_page_has():
     assert look("The cold is here.", "900 DAYS")
 
 
+def test_no_passage_is_longer_than_what_the_checker_sees():
+    pool = C.chunks({"u": "One sentence here. " * 30 + "word " * 400 + ". End."})
+    assert max(len(c["text"]) for c in pool) <= C.CHUNK + 80 and "End." in pool[-1]["text"]
+
+
+def test_worked_out_numbers_go_to_the_reader():
+    found = C.lookup({"lines": [dict(text="Forty-four years later, she is still alive.", overlay="")]}, PAGES)
+    assert [p["kind"] for p in found] == ["doubt"] and not C.verdict([C.problem(0, "x", "fact")], 95)[0]
+
+
 def test_judge_trusts_no_empty_words():
     s = {"title": "t", "lines": [dict(text=f"Jean Hilliard line {i}", overlay="") for i in range(3)]}
     pool = C.chunks(PAGES)

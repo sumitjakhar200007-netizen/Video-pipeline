@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import math
 import re
+import textwrap
 from collections import Counter
 
 from .numcheck import _SCALE, _fetch
@@ -127,7 +128,8 @@ def open_sources(urls: list[str], searched: list[dict], limit: int = 24) -> dict
         if len(text) < 400 and len(snippets.get(url, "")) > 200:   # blocked page, but the search service read it
             text = snippets[url]
         if len(text) >= 200:
-            out[url] = to_digits(re.sub(r"\s+", " ", text[:60_000].replace("\u2019", "'")))
+            text = re.sub(r"\[(?:\d+|edit)\]", "", text[:60_000].replace("\u2019", "'"))     # Wikipedia's [12] hid the sentence ends
+            out[url] = to_digits(re.sub(r"\s+", " ", text))
     log.info("Opened %d of %d source pages", len(out), len(todo))
     return out
 
@@ -135,12 +137,14 @@ def open_sources(urls: list[str], searched: list[dict], limit: int = 24) -> dict
 def chunks(pages: dict[str, str]) -> list[dict]:
     out = []
     for url, text in pages.items():
-        parts, cur = re.split(r"(?<=[.!?])\s+", text), ""
+        # The checker is shown CHUNK + 80 characters of a passage, so none may be longer: its end would be hidden.
+        parts = [p for x in re.split(r"(?<=[.!?])[\"')]?\s+", text) for p in textwrap.wrap(x, CHUNK)]
+        cur = ""
         for s in parts:
-            if cur and len(cur) + len(s) > CHUNK:
+            if cur and len(cur) + len(s) > CHUNK + 60:
                 out.append(cur)
                 cur = ""
-            cur += (" " if cur else "") + s[:900]
+            cur += (" " if cur else "") + s
         if cur:
             out.append(cur)
         out = [c if isinstance(c, dict) else dict(url=url, text=c, bag=content(c)) for c in out]
@@ -185,6 +189,10 @@ CONVERT = [lambda v: v * 9 / 5 + 32, lambda v: (v - 32) * 5 / 9, lambda v: v * 1
            lambda v: v * 3.281, lambda v: v / 3.281, lambda v: v * 2.205, lambda v: v / 2.205, lambda v: v * 2.54,
            lambda v: v / 2.54, lambda v: v * 30.48, lambda v: v / 30.48]
 UNIT = re.compile(r"degree|fahrenheit|celsius|\u00b0|mile|kilomet|metre|meter|feet|foot|inch|pound|kilo|centimet", re.I)
+
+
+SPAN = re.compile(r"\b(?:minutes?|hours?|days?|weeks?|months?|years?|decades?|generations?) (?:later|earlier|ago|before|after|more|apart)\b"
+                  r"|\bmore (?:days|weeks|months|years)\b", re.I)
 
 
 def on_pages(value: float, line: str, known: set[float]) -> bool:
@@ -243,7 +251,7 @@ def lookup(story: dict, pages: dict[str, str]) -> list[dict]:
         if missing:
             shown = ", ".join(f"{v:,.10g}" if not 1500 <= v <= 2100 else f"{v:.0f}" for v in missing)
             # "Seventy years later" is on no page when the writer worked it out from two dates: the reader decides then.
-            kind = "doubt" if i is not None and all(v in worked_out for v in missing) else "fact"
+            kind = "doubt" if i is not None and (all(v in worked_out for v in missing) or SPAN.search(text)) else "fact"
             out.append(problem(i, f"no source page has the number {shown}", kind, text))
         gone = [w for w in names(text) if w.lower() not in seen and w.lower().rstrip("s") not in seen] if i is not None else []
         if gone:
@@ -374,7 +382,9 @@ def whole(story: dict, ask) -> list[dict]:
     return out
 
 
-def facts(story: dict, pages: dict[str, str], ask) -> list[dict]:
+def facts(story: dict, pages: dict[str, str], ask, editor: bool = False) -> list[dict]:
+    """`editor` also asks for repeats and contradictions in the whole text. On two good scripts all of those findings
+    were wrong, so they only help to rewrite a script that the free AI itself wrote."""
     if len(pages) < MIN_PAGES:
         return [problem(None, f"Only {len(pages)} source pages could be opened; at least {MIN_PAGES} are needed. Add links "
                               "after SOURCES:", "fact")]
@@ -388,7 +398,7 @@ def facts(story: dict, pages: dict[str, str], ask) -> list[dict]:
               + [p for p in judge(story, pool, ask) if p["line"] not in known])
     held = second_look(story, doubts, pool, ask)
     log.info("The fact checker doubted %d lines, %d of them after a second look", len(doubts), len(held))
-    return found + held + [p for p in whole(story, ask) if p["line"] not in known]
+    return found + held + ([p for p in whole(story, ask) if p["line"] not in known] if editor else [])
 
 
 def verdict(problems: list[dict], lines: int, override: bool = False) -> tuple[bool, list[dict]]:
