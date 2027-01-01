@@ -1,0 +1,366 @@
+{
+ "story": true,
+ "style": "",
+ "pictures": [
+  {
+   "name": "hall",
+   "seed": 21,
+   "prompt": "Wide shot of a long dim hospital corridor: seven elderly patients in dressing gowns stand and sit completely motionless like statues in strange bent positions, heads tilted, arms half raised, cold window light, uneasy. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "rise",
+   "seed": 21,
+   "prompt": "a thin elderly woman with short grey wavy hair in a light blue dressing gown suddenly stands up from a wheelchair in a sunny hospital day room, arms spread, face full of joy, two nurses in white behind her cover their mouths in shock. Exactly three people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "statue",
+   "seed": 21,
+   "prompt": "Side close-up of an old man with blank open eyes and a rigid face, one arm half raised in the air and frozen there, dust in a ray of light, like a wax figure. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "chairs",
+   "seed": 21,
+   "prompt": "A row of six old wooden wheelchairs at a hospital window, in every chair one elderly patient in a dressing gown sits rigid and stares at nothing, pale morning light, seen from the side. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "rose",
+   "seed": 21,
+   "prompt": "Close-up of a thin elderly woman with short grey wavy hair in a light blue dressing gown, lively bright eyes, an astonished smile, a hand in her hair, warm sunlight from a window. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "roseold",
+   "seed": 21,
+   "prompt": "a thin elderly woman with short grey wavy hair in a light blue dressing gown sits rigid in a wheelchair, head bent back, eyes open and empty, staring at the ceiling, cold light. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ask",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat sits on a stool in front of a thin elderly woman with short grey wavy hair in a light blue dressing gown in a wheelchair and asks her a question with a notebook on his knee, both seen from the side, sunny day room. Exactly two people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "diary",
+   "seed": 21,
+   "prompt": "Close-up at night of a man's hand with a fountain pen over an open private diary on a desk, one green lamp, the writing blurred and not readable, secretive mood. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "locked",
+   "seed": 21,
+   "prompt": "Close-up of a stack of old diaries and letters tied with string in an open metal box in a dark archive, a beam of light falls on them, the writing not readable. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "vienna",
+   "seed": 21,
+   "prompt": "A dim hospital ward in Vienna in 1917 with iron beds, a doctor with a moustache and a nurse with a white cap look down at a sleeping soldier, gas light, snow at the windows. Exactly three people. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sleep1",
+   "seed": 21,
+   "prompt": "A young man in a 1917 army shirt sleeps deeply while sitting upright at a dinner table, a spoon still in his hand, his family of three stares at him, lamp light. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ward",
+   "seed": 21,
+   "prompt": "High angle of a big hospital ward around 1920, twelve iron beds in two rows, in every bed a person asleep under a white blanket, one nurse walks between them with a lamp, blue night light. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "globe",
+   "seed": 21,
+   "prompt": "Close-up of an antique globe in a dark study around 1920, a map pin with a red head stuck in Europe, smoke and a low lamp, no readable names. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "empty",
+   "seed": 21,
+   "prompt": "An empty hospital bed with a rolled-up mattress in front of a tall window around 1920, a vase with dead flowers, grey light, nobody in the room. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lab",
+   "seed": 21,
+   "prompt": "A scientist in a white coat around 1925 looks into an old brass microscope in a dark laboratory with glass bottles, tired, one lamp, seen from the side. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "work",
+   "seed": 21,
+   "prompt": "A cheerful man in a 1920s suit walks out of his front door to work and waves, sunny American street with old cars. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "slow",
+   "seed": 21,
+   "prompt": "Close-up of a man's hand that stops in the middle of buttoning a 1920s shirt, stiff bent fingers, mirror in the blurred background, cold morning light. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "freeze",
+   "seed": 21,
+   "prompt": "A man in a 1920s suit stands frozen in the middle of a busy New York street, one foot forward, people with hats rush past him in motion blur, seen from the front, his face blank. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bronx",
+   "seed": 21,
+   "prompt": "A large plain brick hospital building in the Bronx in the 1920s, bare trees, one old car at the entrance, grey sky. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "visit",
+   "seed": 21,
+   "prompt": "A hospital visiting room in the 1930s: a young couple with a bunch of flowers sits across from a rigid elderly woman in a wheelchair who does not react, sad window light. Exactly three people. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "novisit",
+   "seed": 21,
+   "prompt": "An old wooden wheelchair with one motionless patient, seen from behind, in front of a large window, an empty visitor's chair beside it, rain on the glass, evening. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "arrive",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat, seen from behind, walks through the glass entrance doors of an old brick hospital with a leather bag, autumn 1966, long shadows. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lobby",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat stands shocked in a hospital lobby, around him five motionless elderly patients in dressing gowns stand like statues in strange positions. Cold light, wide shot. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "volcano",
+   "seed": 21,
+   "prompt": "A dark extinct volcano under a stormy sky, and deep inside its crater a faint red glow, epic wide shot. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "nurse",
+   "seed": 21,
+   "prompt": "A nurse in a white 1960s uniform gently washes the face of a rigid elderly patient in a wheelchair and looks into the patient's eyes, warm light, close-up. Exactly two people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "eyes",
+   "seed": 21,
+   "prompt": "Extreme close-up of the eyes of an old woman, the face completely rigid, but one tear runs down and a tiny window is reflected in the pupils. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "powder",
+   "seed": 21,
+   "prompt": "Close-up of a brown glass medicine bottle and a small heap of white powder on a laboratory scale, 1967, hard white light, no label. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "walker",
+   "seed": 21,
+   "prompt": "An elderly man in a hospital gown gets up from a wheelchair and takes his first steps in a hospital gym in 1967, a young doctor holds out his hands, seen from behind. Exactly two people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "neuron",
+   "seed": 21,
+   "prompt": "Scientific 3D render of glowing brain nerve cells in deep blue darkness, most of them dark and dead, a few glow golden, tiny golden particles float between them. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "neuronon",
+   "seed": 21,
+   "prompt": "Scientific 3D render of a network of brain nerve cells lighting up one after another in bright gold, sparks jumping between them, deep blue background. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "think",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat sits alone at night on a hospital staircase with his head in his hands, a small medicine bottle beside him, one lamp. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "calendar",
+   "seed": 21,
+   "prompt": "Close-up of a hand tearing the last page off a wall calendar in a dark hospital office, only blank paper without numbers, dusty light, 1968. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sheet",
+   "seed": 21,
+   "prompt": "A nurse pulls a white sheet over an empty hospital bed in front of a window, a wheelchair without a patient next to it, grey light, 1968. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "leonard",
+   "seed": 21,
+   "prompt": "a thin man in his late forties with short dark hair, a plaid shirt and an old wooden wheelchair sits rigid with his head bent to one side, and points with one stiff finger at a wooden board with small squares on his lap, a tall young doctor with a thick dark beard, glasses and a white coat leans in to watch. Exactly two people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "board",
+   "seed": 21,
+   "prompt": "Close-up of a bony finger hovering over a wooden board with rows of small blank square tiles on a wheelchair tray, tense, window light. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "glass",
+   "seed": 21,
+   "prompt": "Close-up of a nurse's hand holding a small glass of orange juice to the lips of a motionless elderly patient, only the mouth and chin visible, morning light. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "leoup",
+   "seed": 21,
+   "prompt": "A thin man in his late forties with short dark hair and a plaid shirt stands beside his empty wooden wheelchair, looks at his own moving hands and laughs with tears in his eyes, sunny room. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dance",
+   "seed": 21,
+   "prompt": "Elderly patients in dressing gowns dance and laugh in a sunny hospital day room in 1969, a nurse plays an upright piano, motion, warm summer light, wide shot. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "walkall",
+   "seed": 21,
+   "prompt": "A group of five elderly patients in dressing gowns walks down a bright hospital corridor toward the camera, astonished and happy, empty wheelchairs left behind them. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "garden",
+   "seed": 21,
+   "prompt": "An old man in a dressing gown stands barefoot on the grass of a hospital garden and touches a tree with both hands, face to the sun, summer 1969. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tv",
+   "seed": 21,
+   "prompt": "A dark hospital day room in July 1969: six elderly patients in wheelchairs, seen from behind, stare at a small black and white television that shows an astronaut on the moon. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "twenties",
+   "seed": 21,
+   "prompt": "A crowded New York street in the 1920s with old cars, men in hats and women in cloche hats, golden light, like a warm memory. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sixties",
+   "seed": 21,
+   "prompt": "A busy New York street in 1969 with yellow taxis, big American cars and young people in colourful clothes, seen from behind an old woman with short grey hair who stands at the kerb in a light blue coat. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mirror",
+   "seed": 21,
+   "prompt": "a thin elderly woman with short grey wavy hair in a light blue dressing gown looks into a round hand mirror and touches her wrinkled cheek in disbelief, close-up over her shoulder, window light. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "flapper",
+   "seed": 21,
+   "prompt": "a young woman of twenty-one in 1926 with a dark bob haircut and a beaded flapper dress laughs at a 1926 jazz party with balloons and champagne glasses, golden light, motion, seen from the side. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "castle",
+   "seed": 21,
+   "prompt": "A lonely dark stone castle on a rock at night without any doors, in its highest window the small outline of a young woman, moonlight, mist, dream mood. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "stone",
+   "seed": 21,
+   "prompt": "A young woman with a dark 1920s bob haircut slowly turns into grey stone, cracks run up her neck and cheek, eyes still alive and afraid, dark background, dream mood, close-up. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bed26",
+   "seed": 21,
+   "prompt": "A 1926 bedroom in the morning: a young woman with a dark bob haircut lies rigid in her bed with wide open eyes, her mother and her father bend over her in panic. Exactly three people. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "gesture",
+   "seed": 21,
+   "prompt": "a thin elderly woman with short grey wavy hair in a light blue dressing gown dances a 1920s Charleston step alone in a hospital day room, one leg kicked back, hands in the air, sunlight, other patients blurred behind her. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "piano",
+   "seed": 21,
+   "prompt": "Close-up of hands playing an old grand piano in a smoky 1920s New York concert hall, warm stage light, the pianist's face not visible. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "flash",
+   "seed": 21,
+   "prompt": "Close-up of an old radio with a glowing dial in a dark hospital room at night in the 1940s, in the background a motionless woman in a wheelchair, only her outline. Photorealistic still from a modern big-budget period thriller film, around 1920, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "inside",
+   "seed": 21,
+   "prompt": "Double exposure: the rigid profile of an old woman, and inside her head a young woman with a 1920s bob haircut beats with both hands against a window from the inside, blue and amber, cinematic. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "window",
+   "seed": 21,
+   "prompt": "a thin elderly woman with short grey wavy hair in a light blue dressing gown stands at a tall hospital window and looks out at the night lights of New York in 1969, lonely, her face reflected in the glass. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tics",
+   "seed": 21,
+   "prompt": "An elderly man in pyjamas in a hospital room in 1969, his arms thrown out in a violent jerk, strong motion blur of his hands and head, two nurses try to calm him, harsh light. Exactly three people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "night",
+   "seed": 21,
+   "prompt": "A dark hospital corridor at night, a tall young doctor with a thick dark beard, glasses and a white coat runs toward a bright open door, motion blur, alarm mood. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dose",
+   "seed": 21,
+   "prompt": "Close-up of a tall young doctor with a thick dark beard, glasses and a white coat measuring a tiny amount of white powder on a small scale, sweat on his forehead, night, one lamp. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "back",
+   "seed": 21,
+   "prompt": "A sunny hospital day room that is now silent: six elderly patients sit rigid in wheelchairs again, a balloon lies on the floor, long evening shadows. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cinema",
+   "seed": 21,
+   "prompt": "A dark 1990 cinema full of people seen from behind, a bright blank white screen, dust in the projector light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "later",
+   "seed": 21,
+   "prompt": "An elderly woman with a walking frame and a cardigan waters a small plant at a hospital window in the 1980s, content, slightly bent, warm light. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bookshop",
+   "seed": 21,
+   "prompt": "A man with a thick grey beard and glasses, seen from behind, signs a book at a table in front of a long queue of readers in a 1970s bookshop, warm light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "doubt",
+   "seed": 21,
+   "prompt": "Three older doctors in suits in a 1970s conference room look at an open book with sceptical faces and crossed arms, hard light. Exactly three people. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "archive",
+   "seed": 21,
+   "prompt": "A woman journalist, seen from behind, sits at a table in a quiet archive in 2025 and opens an old diary under a bright lamp, shelves with grey boxes around her. Only one person. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "page",
+   "seed": 21,
+   "prompt": "Extreme close-up of an old diary page with one line of blurred handwriting under a magnifying glass, warm light, not readable. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "panther",
+   "seed": 21,
+   "prompt": "A black panther walks behind thick iron bars in a dark cage, one eye lit by a narrow beam of light, intense, close-up. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cage",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat sits alone in a dark room at night, the shadow of window bars falls across his face and white coat, close-up, sad. Only one person. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "film",
+   "seed": 21,
+   "prompt": "An old 16 mm film projector runs in a dark room, a bright beam of light full of dust, film reels turning, close-up. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "london",
+   "seed": 21,
+   "prompt": "A hospital ward in London in 1969: two doctors in white coats stand at the bed of an elderly patient who lifts one hand, rain on the window. Exactly three people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pills",
+   "seed": 21,
+   "prompt": "A modern kitchen table in the morning: an elderly man's trembling hand takes a tablet from a small pill box, a glass of water, warm sunlight, close-up. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "virus",
+   "seed": 21,
+   "prompt": "Dramatic scientific 3D render of an unknown round virus particle floating in darkness, half hidden in shadow, faint red light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mother",
+   "seed": 21,
+   "prompt": "A very old mother in a dark dress sits beside a thin man in his late forties with short dark hair, a plaid shirt and an old wooden wheelchair at a hospital window and writes a letter for him, warm evening light, both seen from the side. Exactly two people. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bucket",
+   "seed": 21,
+   "prompt": "Close-up of a man's face turned away in the evening light, tears running down his cheek onto the collar of a plaid shirt, hospital window behind him. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "leave",
+   "seed": 21,
+   "prompt": "a tall young doctor with a thick dark beard, glasses and a white coat, seen from behind, walks away down a long hospital corridor at evening, at the end bright light, a wheelchair with a patient in the foreground watches him leave. Photorealistic still from a modern big-budget period drama film, New York hospital in 1969, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  }
+ ]
+}
