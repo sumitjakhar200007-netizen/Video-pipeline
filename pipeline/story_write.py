@@ -58,8 +58,13 @@ N: The car slides. It goes into the ditch. And it is not coming out.
 N: They try to put a needle in her arm. It breaks. They try again. It breaks again."""
 PICTURES = ("A picture is one sentence of 20 to 40 words for an image model that knows nothing about the story: who (age, clothes, hair), "
             "doing what, where, camera angle and light, and how many people there are. Repeat the clothes and hair every time the "
-            "same person is shown. Real people are never recognisable: from behind, from far away, or the face hidden. No names, "
+            "same person is shown, also when only a part of the body is seen or the person is far away. Real people are never recognisable: from behind, from far away, or the face hidden. No names, "
             "no text or signs in the picture, no blood or open wounds.")
+THUMBNAIL = ("One person in close-up in the right half of the picture with a strong emotion, at the one most impossible moment. The left half "
+             "is dark and nearly empty, because words go there. Bright light on the person. The face is invented and does not look like "
+             "the real person; if the real person is still alive, the face is turned away or covered. No words.")
+THUMB_WORDS = ("2 to 4 very short words in capitals, best with a number of years if the story has one, that make people ask a question. "
+               "They do not repeat the title. A | stands between the two rows, for example FROZEN | 40 YEARS")
 
 
 def research(topic: str) -> tuple[dict[str, str], list[str]]:
@@ -128,11 +133,12 @@ def outline(topic: str, facts: list[dict]) -> dict:
                "- ending: the question that the hook raised, answered honestly.\n"
                "- title: says the premise plainly, like \"Doctors Thaw a Woman Found Frozen Stiff, Then She Wakes Up | True Story\". Under "
                "90 characters, nothing that the facts do not say.\n"
-               f"- thumbnail: {PICTURES} It shows the one most impossible moment, bright and wide.\n"
+               f"- thumbnail: one sentence of 20 to 40 words for an image model. {THUMBNAIL}\n"
+               f"- thumb_words: {THUMB_WORDS}\n"
                "- look: place, decade, season and weather of the pictures in under 12 words.\n"
                'JSON: {"title": "...", "title2": "another way to say it", "hook": [{"who": "N", "text": "...", "picture": "..."}, {"who": "D", '
                '"text": "...", "picture": "..."}], "chapters": [{"name": "2 to 5 words", "facts": ["F1"], "job": "what this chapter does to the '
-               'viewer"}], "ending": "...", "thumbnail": "...", "look": "...", "description": "3 sentences for YouTube", "tags": ["12 '
+               'viewer"}], "ending": "...", "thumbnail": "...", "thumb_words": "...", "look": "...", "description": "3 sentences for YouTube", "tags": ["12 '
                'search words"]}', system=STYLE, temperature=0.5, max_tokens=4000)
     used: set[str] = set()
     for c in plan.get("chapters") or []:
@@ -211,7 +217,8 @@ def write(topic: str, facts: list[dict]) -> dict:
         lines += new
         log.info("Chapter %d: %d words", k + 1, sum(len(x["text"].split()) for x in new))
     return dict(title=clean(str(plan["title"])), title2=clean(str(plan.get("title2") or "")),
-                thumbnail=clean(str(plan.get("thumbnail") or "")), style=clean(str(plan.get("look") or "")),
+                thumbnail=clean(str(plan.get("thumbnail") or "")),
+                thumb_words=clean(str(plan.get("thumb_words") or "")).upper(), style=clean(str(plan.get("look") or "")),
                 description=clean(str(plan.get("description") or "")), tags=[clean(str(t)) for t in plan.get("tags") or []],
                 sources=[], lines=lines)
 
@@ -326,16 +333,17 @@ def add_pictures(story: dict, wanted: int) -> None:
 
 def add_details(story: dict) -> None:
     """Title, description, tags and thumbnail idea, when the pasted script has none."""
-    missing = [k for k in ("title", "title2", "description", "thumbnail") if not story[k]] + ([] if story["tags"] else ["tags"])
+    missing = [k for k in ("title", "title2", "description", "thumbnail", "thumb_words") if not story.get(k)] + ([] if story["tags"] else ["tags"])
     if not missing:
         return
     data = ask("THE NARRATION\n" + " ".join(x["text"] for x in story["lines"])[:7000] + "\n\nWrite for YouTube, and say nothing that the "
                "narration does not say: title (under 90 characters, says the premise plainly, ends with \" | True Story\"), title2 "
-               "(another way to say it), description (3 sentences), tags (12 search words), thumbnail (the one most impossible moment, "
-               f"bright and wide. {PICTURES}).\n" + 'JSON: {"title": "", "title2": "", "description": "", "tags": [], "thumbnail": ""}')
+               "(another way to say it), description (3 sentences), tags (12 search words), thumbnail (one sentence of 20 to 40 "
+               f"words for an image model. {THUMBNAIL}), thumb_words ({THUMB_WORDS}).\n" + 'JSON: {"title": "", "title2": "", "description": "", "tags": [], "thumbnail": "", "thumb_words": ""}')
     for key in missing:
         value = data.get(key)
         story[key] = [clean(str(t)) for t in value or []] if key == "tags" else clean(str(value or ""))
+    story["thumb_words"] = story["thumb_words"].upper()
     if not story["title"]:
         raise AIError("no title")
 

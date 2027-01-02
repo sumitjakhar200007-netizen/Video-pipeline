@@ -2,7 +2,7 @@
 
 A script is plain text with labels in capitals. GitHub's text box removes line breaks, so only the labels count:
 
-    TITLE: ...  TITLE 2: ...  THUMBNAIL: what the thumbnail shows  STYLE: place and time of the pictures
+    TITLE: ...  TITLE 2: ...  THUMBNAIL: what the thumbnail shows  THUMBNAIL WORDS: FROZEN | 40 YEARS  STYLE: place and time of the pictures
     PICTURE: what the next picture shows   SAY: the narrator   DARK: the narrator's darker voice, for reveals
     SCREEN: big words on the screen        CHAPTER: name of the next part
     DESCRIPTION: ...  TAGS: a, b, c        SOURCES: links
@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 
-LABELS = ("TITLE 2", "TITLE", "THUMBNAIL", "STYLE", "PICTURE", "SAY", "DARK", "SCREEN", "CHAPTER", "DESCRIPTION", "TAGS",
+LABELS = ("TITLE 2", "TITLE", "THUMBNAIL WORDS", "THUMBNAIL", "STYLE", "PICTURE", "SAY", "DARK", "SCREEN", "CHAPTER", "DESCRIPTION", "TAGS",
           "SOURCES", "SOURCE", "END")
 _LABEL = re.compile(r"(?<![A-Za-z])[*_#`\s]*(" + "|".join(LABELS) + r")\s*\d*[*_`]*\s*:[*_`]*", re.S)
 WORDS_PER_SECOND = 2.9        # narration speed, pauses included (measured on the frozen woman video: 2.7)
@@ -47,7 +47,7 @@ def _tags(text: str) -> list[str]:
 def labels(raw: str) -> dict:
     """Every labelled part of the text."""
     found = list(_LABEL.finditer(raw))
-    story = dict(title="", title2="", thumbnail="", style="", description="", tags=[], sources=[], lines=[])
+    story = dict(title="", title2="", thumbnail="", thumb_words="", style="", description="", tags=[], sources=[], lines=[])
     section, pictures, overlay = "Intro", [], ""
     for m, after in zip(found, [*found[1:], None]):
         label, body = m[1], raw[m.end(): after.start() if after else len(raw)]
@@ -60,6 +60,8 @@ def labels(raw: str) -> dict:
             story["tags"] += _tags(body)
         elif not text:
             continue
+        elif label == "THUMBNAIL WORDS":
+            story["thumb_words"] = re.sub(r"[\"“”]", "", text).upper()
         elif label == "TITLE 2":
             story["title2"] = text.strip('"')
         elif label == "DESCRIPTION":       # the only text whose line breaks matter
@@ -107,7 +109,7 @@ def _plain(raw: str) -> dict:
         raise BadScript("This is not a script: it has no SAY: labels and fewer than 60 words.")
     lines = [dict(who="N", text=t, pictures=[], overlay="", section="") for t in _split(text)]
     lines[0]["section"] = "Intro"
-    return dict(title="", title2="", thumbnail="", style="", description="", tags=[], sources=sources, lines=lines)
+    return dict(title="", title2="", thumbnail="", thumb_words="", style="", description="", tags=[], sources=sources, lines=lines)
 
 
 def words(story: dict) -> int:
@@ -255,7 +257,9 @@ def details(story: dict, timeline: dict, music: list[str], notes: list[str]) -> 
     if "ABOUT THIS VIDEO" not in story["description"]:
         rows += ["ABOUT THIS VIDEO", "The story is true. The pictures are illustrations made with AI, not photos of the real "
              "people or places. The narration is a computer voice.", ""]
-    rows += ["SOURCES", *(story.get("source_lines") or story["sources"]), ""]
+    sources = story.get("source_lines") or story["sources"]
+    if sources:
+        rows += ["SOURCES", *sources, ""]
     if music and "Kevin MacLeod" not in story["description"]:
         rows += ["MUSIC", *(f'"{t}" Kevin MacLeod (incompetech.com)' for t in music),
                  "Licensed under Creative Commons: By Attribution 4.0 License",

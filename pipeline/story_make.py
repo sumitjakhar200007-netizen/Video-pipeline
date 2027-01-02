@@ -19,6 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from PIL import Image
+
 from . import config, story_check, story_pictures, story_text, story_write
 from .aiutil import AIError
 
@@ -154,25 +156,29 @@ def read_words(work: Path) -> None:
 def draw(work: Path) -> None:
     state = load(work)
     story, art, folder = state["story"], state["art"], work / "pictures"
+    thumbs = state.setdefault("thumbs", [{"name": f"thumb_{k}", "seed": 20 + k, "prompt": story["thumbnail"]}
+                                         for k in ((1,) if state["preview"] else (1, 2)) if story["thumbnail"]])
     wish = config.env("REDRAW")
+    words = re.search(r"(?:^|[,;])\s*(?:thumbnail\s+)?words\s*:\s*([^;]+)", wish, re.I)
+    if words:        # only the big words of the thumbnail; nothing is drawn for that
+        story["thumb_words"] = re.sub(r"[\"“”]", "", words[1]).strip().upper()
+        wish = (wish[:words.start()] + wish[words.end():]).strip(" ;,")
+        save(work, state)
     if wish:
         try:
-            print("drawing again:", story_pictures.redo(art, folder, wish))
+            print("drawing again:", story_pictures.redo(art, folder, wish, thumbs))
         except ValueError as exc:
             raise Stop(f"NOTHING CHANGED: {exc}") from exc
         save(work, state)
     try:
         failed = story_pictures.draw_all(art, folder, story["style"])
-        if story["thumbnail"] and not (work / "thumb_1.jpg").exists():
-            for k in (1,) if state["preview"] else (1, 2):
-                im = story_pictures.one(story_text.full_prompt(story["thumbnail"], story["style"]), 20 + k)
-                if im:
-                    im.save(work / f"thumb_{k}.jpg", quality=94)
+        if story_pictures.draw_all(thumbs, work, story["style"]):
+            log.warning("A thumbnail was refused")
     except story_pictures.NoMoreToday as exc:
         have = len([p for p in art if (folder / f"{p['name']}.jpg").exists()])
-        raise Stop(f"NOT FINISHED: {have} of {len(art)} pictures are drawn, then the free pictures of today were used up. Everything is "
-                   "kept. After 5:30 AM India time, press Run workflow again and put only this video's number in \"Go on with, or "
-                   "fix, video number\".") from exc
+        raise Stop(f"NOT FINISHED: {have} of {len(art)} pictures are drawn, then the free pictures were used up. Everything is "
+                   "kept. Wait until 24 hours after your last video was drawn, then press Run workflow again and put only this video's "
+                   "number in \"Go on with, or fix, video number\".") from exc
     if failed and state.get("recap"):
         raise Stop(f"NOT FINISHED: the picture service refused picture {', '.join(failed)}. Press Run workflow again with this video's "
                    f"number, and give a new description in the last box, for example: {failed[0]}: a quiet empty room at night.")
@@ -186,6 +192,10 @@ def draw(work: Path) -> None:
         if not first["names"]:
             first["names"] = [art[0]["name"]]
     state["points"], state["picture_notes"] = story_pictures.check_all(art, folder, story["style"])
+    state["thumb_points"], about = story_pictures.check_all(thumbs, work, story["style"], redraws=2)
+    if not any((work / f"{t['name']}.jpg").exists() for t in thumbs):
+        about = ["There is no thumbnail. Run it again with this video's number and write in the last box: thumbnail: what it shows"]
+    state["picture_notes"] += [n.replace("Picture thumb_", "Thumbnail ").replace("thumb_", "thumbnail ") for n in about]
     save(work, state)
 
 
@@ -274,7 +284,10 @@ def film(work: Path) -> None:
     recap_tools.pack(str(out / "video.mp4"), str(give), name)
     for k in (1, 2):
         if (work / f"thumb_{k}.jpg").exists():
-            shutil.copy(work / f"thumb_{k}.jpg", give / f"thumbnail-{k}.jpg")
+            shutil.copy(work / f"thumb_{k}.jpg", give / f"thumbnail-{k}-no-words.jpg")
+            if story.get("thumb_words"):
+                story_pictures.with_words(Image.open(work / f"thumb_{k}.jpg"), story["thumb_words"],
+                                          state.get("thumb_points", {}).get(f"thumb_{k}")).save(give / f"thumbnail-{k}.jpg", quality=92)
     story_pictures.overview(art, pictures, give / "all-pictures.jpg")
     timeline = json.loads((out / "timeline.json").read_text(encoding="utf-8"))
     (give / "UPLOAD-DETAILS.txt").write_text(story_text.details(story, timeline, credits, notes), encoding="utf-8")
@@ -296,8 +309,8 @@ def main(stage: str, work: Path) -> int:
         text = str(exc)
         message(work, text if text[:2].isupper() else "NO VIDEO: " + text)
     except AIError as exc:
-        message(work, "NO VIDEO: the free AI services did not answer. This is not about your script. Their free limits start again at "
-                f"5:30 AM India time; try again after that.\n\nDetails: {str(exc)[:600]}")
+        message(work, "NO VIDEO: the free AI services did not answer. This is not about your script. Their free limits come back within "
+                f"24 hours; try again tomorrow.\n\nDetails: {str(exc)[:600]}")
     except Exception as exc:  # noqa: BLE001 - Sj sees one clear line; the log keeps the whole error
         log.exception("failed")
         message(work, f"NO VIDEO: something broke ({type(exc).__name__}: {str(exc)[:300]}). Run it once more; if it breaks again, copy "

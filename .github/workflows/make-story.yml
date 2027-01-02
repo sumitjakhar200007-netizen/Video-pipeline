@@ -36,7 +36,7 @@ on:
         required: false
         default: ""
       redraw:
-        description: "Wrong pictures to draw again, for example: 5, 12: a red car on an empty road, 30"
+        description: "Wrong pictures to draw again, for example: 5, 12: a red car on an empty road, thumbnail"
         required: false
         default: ""
   push:

@@ -163,6 +163,29 @@ def test_redo():
             raise AssertionError(bad)
 
 
+def test_thumbnail():
+    im = Image.new("RGB", (1280, 720), (90, 90, 90))
+    for words in ("FROZEN | 40 YEARS", "ALIVE?", "STILL 1984?", "A VERY LONG ROW OF WORDS | AND ONE MORE LONG ROW"):
+        for x in (5, 30, 50, 95):
+            done = P.with_words(im, words, [x, 50])
+            assert done.size == (1280, 720)
+            assert max(done.crop((700, 0, 1280, 720)).getextrema()[0]) <= 91, "words must stay in the left half"
+    assert P.with_words(im, " | ").getextrema() == im.getextrema()
+    story = T.labels("TITLE: a THUMBNAIL: an old woman THUMBNAIL WORDS: \"Frozen | 40 years\" STYLE: 1969")
+    assert (story["thumbnail"], story["thumb_words"]) == ("an old woman", "FROZEN | 40 YEARS"), story
+
+
+def test_redo_thumbnail():
+    with tempfile.TemporaryDirectory() as d:
+        folder = Path(d) / "pictures"
+        folder.mkdir()
+        art = [{"name": "05", "prompt": "a", "seed": 7}]
+        thumbs = [{"name": "thumb_1", "prompt": "b", "seed": 21, "seen": True}, {"name": "thumb_2", "prompt": "b", "seed": 22}]
+        assert P.redo(art, folder, "5, thumbnail", thumbs) == ["05", "thumb_1", "thumb_2"]
+        assert P.redo(art, folder, "Thumbnail 2: a red car, at night; 5: x", thumbs) == ["thumb_2", "05"]
+        assert thumbs[1]["prompt"] == "a red car, at night" and thumbs[0]["prompt"] == "b" and "seen" not in thumbs[0]
+
+
 def test_pictures_stop_and_go_on(monkey=None):
     with tempfile.TemporaryDirectory() as tmp:
         folder, drawn, real = Path(tmp), [], P.draw
