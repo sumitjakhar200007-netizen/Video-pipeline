@@ -71,7 +71,11 @@
    "at": 0
   }
  ],
- "snow": [],
+ "snow": [
+  "walk",
+  "cottage",
+  "cheek"
+ ],
  "lines": [
   {
    "who": "N",
@@ -338,7 +342,7 @@
     [
      "tuck",
      "close",
-     "55",
+     "35",
      "50"
     ]
    ],
@@ -370,7 +374,7 @@
     [
      "doctor",
      "close",
-     "55",
+     "40",
      "50"
     ],
     [
@@ -436,8 +440,8 @@
     [
      "shock",
      "close",
-     "35",
-     "50"
+     "60",
+     "45"
     ]
    ],
    "overlay": "",
@@ -938,10 +942,10 @@
    "text": "Look closely. Her eyes are open. It was taken after she woke up.",
    "shots": [
     [
-     "woman",
+     "camera",
      "close",
-     "50",
-     "40"
+     "80",
+     "45"
     ]
    ],
    "overlay": "",
