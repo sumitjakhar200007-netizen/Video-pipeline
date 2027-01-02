@@ -147,7 +147,7 @@ def cut_times(row: dict) -> list[float]:
         if any(b - a < SHORTEST for a, b in zip([0.0, *cuts], [*cuts, total])):
             return [total * k / n for k in range(1, n)]
     edges = [0.0, *cuts, total]
-    if any(b - a < 0.6 for a, b in zip(edges, edges[1:])):
+    if line.get("cuts") and any(b - a < 0.6 for a, b in zip(edges, edges[1:])):
         raise ValueError(f"a picture stays less than 0.6 s: {[round(e, 1) for e in edges]} {text}")
     return cuts
 
