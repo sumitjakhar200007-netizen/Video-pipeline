@@ -63,7 +63,9 @@ First one: `frozen-true-story.json` (January 2027). There is no film, so the pic
    description. Say in the story what is exaggerated. Quote a living person only with their own published words, read by
    the narrator, and never draw their face: show them from behind, or hidden by hair or snow.
 2. The recap file has `"kind": "story"`, and `snow` lists the outdoor winter pictures. A shot is `[picture, move]`
-   with in, out, left or right, or `[picture, "close", x, y]` in percent. About 75 pictures for 9 minutes: nearly every
+   with in, out, left or right, or `[picture, "close", x, y]` in percent. Pictures change at the nearest start
+   of a sentence; `"cuts": ["Then comes", "The car"]` in a line names the words yourself. The big text (`overlay`) sits at
+   the top, so leave it out when a face is there. About 75 pictures for 9 minutes: nearly every
    picture is used twice, wide and close.
 3. The prompts go in `recaps/art/<id>.json` with `"story": true`. One run draws up to 80 pictures with the free
    FLUX.2 model. That is most of a day's free allowance, so redraw the bad ones the same day only if there are few.
