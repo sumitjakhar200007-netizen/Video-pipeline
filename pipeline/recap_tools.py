@@ -7,7 +7,7 @@
     python -m pipeline.recap_tools music recap.json music/                      # downloads the recap's tracks
     python -m pipeline.recap_tools length recap.json voice/                     # how long the video will be
     python -m pipeline.recap_tools check recap.json voice/ out/                 # the finished video against the script
-    python -m pipeline.recap_tools pack out/video.mp4 folder/ name              # three 1080p sizes for the phone
+    python -m pipeline.recap_tools pack out/video.mp4 folder/ name              # one 1080p file under 150 MB
 
 `listen` and `check` need faster-whisper (pip install faster-whisper, in its own virtual environment).
 """
@@ -137,7 +137,24 @@ def compare(said: list, heard: list) -> tuple[list, list]:
     return errors, other
 
 
-def check(recap: str, voice: str, out: str) -> bool:
+NUMBERS = dict(zip("one two three four five six seven eight nine ten twenty thirty forty fifty sixty seventy eighty "
+                   "ninety".split(), [*range(1, 11), *range(20, 100, 10)]))
+
+
+def number(text: str) -> int | None:
+    """'two hundred and fifty' -> 250; None when it is not a written-out number."""
+    total = 0
+    for w in text.split():
+        if w == "hundred" and total:
+            total *= 100
+        elif w in NUMBERS:
+            total += NUMBERS[w]
+        elif w != "and":
+            return None
+    return total or None
+
+
+def check(recap: str, voice: str, out: str, shortest: float = 480, longest: float = 600) -> bool:
     from faster_whisper import WhisperModel
 
     ok = True
@@ -152,7 +169,7 @@ def check(recap: str, voice: str, out: str) -> bool:
     long = {s["codec_type"]: float(s["duration"]) for s in probe}
     say(abs(long["video"] - long["audio"]) < 0.1, f"picture {long['video']:.1f} s, sound {long['audio']:.1f} s")
     total = length(recap, voice)
-    say(abs(total - long["video"]) < 0.1 and 480 <= total <= 600, "length")
+    say(abs(total - long["video"]) < 0.1 and shortest <= total <= longest, "length")
 
     log = subprocess.run(["ffmpeg", "-hide_banner", "-i", video, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
@@ -172,25 +189,31 @@ def check(recap: str, voice: str, out: str) -> bool:
         e = sorted(x for t, x in errors if lo <= t < lo + 90)
         say(bool(e) and abs(e[len(e) // 2]) < 0.15, f"from {lo} s the voice is {e[len(e) // 2] if e else 9:+.2f} s off")
     for t, a, b in other:
+        if b.isdigit() and number(a) == int(b):
+            continue  # the same number, heard as digits
         if len(a.split()) > 3 or not b:
             say(False, f"at {t:.0f} s: written '{a}', heard '{b}'")
         else:
             print("     ", f"{t:.0f} s: {a} / {b}")
-    return ok
+    return bool(ok)  # numpy's own False is not `is False`, so a failed check used to end like a good one
 
 
-SIZES = (("best", 23, "160k"), ("medium", 27, "160k"), ("small", 32, "128k"))
+LIMIT_MB = 150  # Sj, 27 Dec 2026: one file per recap, under this size
 
 
-def pack(video: str, folder: str, name: str) -> None:
-    """Three 1080p copies, best first: the phone app refuses files somewhere above 134 MB."""
+def pack(video: str, folder: str, name: str) -> Path:
+    """One 1080p copy at the best quality that stays under LIMIT_MB, so the phone can download it."""
     Path(folder).mkdir(parents=True, exist_ok=True)
-    for label, crf, sound in SIZES:
-        out = Path(folder) / f"{name}-{label}.mp4"
+    out = Path(folder) / f"{name}.mp4"
+    for crf in (23, 25, 27, 30):
         run(["ffmpeg", "-y", "-v", "error", "-i", video, "-crf", str(crf), "-c:v", "libx264", "-preset", "medium",
-             "-x264-params", "aq-mode=3", "-g", "250", "-c:a", "aac", "-b:a", sound, "-movflags", "+faststart",
+             "-x264-params", "aq-mode=3", "-g", "250", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
              str(out)])
-        print(out, f"{out.stat().st_size / 1e6:.0f} MB", flush=True)
+        size = out.stat().st_size / 1e6
+        print(out, f"{size:.0f} MB", flush=True)
+        if size < LIMIT_MB:
+            return out
+    raise RuntimeError(f"{out} is still over {LIMIT_MB} MB")
 
 
 if __name__ == "__main__":

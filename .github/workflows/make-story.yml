@@ -1,0 +1,123 @@
+name: Make true story
+
+# One finished AI.recapclips true-story video from a topic or a pasted script, with free services only. How to use it from a
+# phone: STORY_GUIDE.md. The files land in a DRAFT release, which only the owner of the repository can see (this repository is
+# public, and a run's Artifacts are open to everybody). Nothing is uploaded to YouTube.
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Paste the script here (best way)"
+        required: false
+        default: ""
+      script_2:
+        description: "Second half of the script, if the chat gave it in two parts"
+        required: false
+        default: ""
+      topic:
+        description: "OR only a topic: the free AI writes the script itself (weaker)"
+        required: false
+        default: ""
+      ready:
+        description: "OR the name of a ready story (a file in recaps/art, without .json)"
+        required: false
+        default: ""
+      preview:
+        description: "Quick test: only the first 8 pictures, less than a minute of video"
+        type: boolean
+        default: false
+      anyway:
+        description: "I checked the facts myself: make it even if the fact check complains"
+        type: boolean
+        default: false
+      number:
+        description: "Go on with, or fix, video number (leave empty for a new video)"
+        required: false
+        default: ""
+      redraw:
+        description: "Wrong pictures to draw again, for example: 5, 12: a red car on an empty road, thumbnail"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["stories/request.json"]   # the same settings as a file, for a run from a branch
+
+permissions:
+  contents: write     # draft releases
+
+concurrency:
+  group: make-story
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  story:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      # This repo uses SHA-256 commit IDs, which actions/checkout@v4 can't fetch, so clone with plain git.
+      - name: Get the code
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: git clone --depth 1 --branch "$BRANCH" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Read the settings
+        env:
+          SETTINGS: ${{ toJSON(inputs) }}
+        run: python tools/story_settings.py
+      - run: pip install -q -r requirements.txt
+      - name: Get the earlier video
+        if: env.NUMBER != ''
+        run: |
+          mkdir -p work
+          if ! gh release download "story-$NUMBER" --pattern work.zip --dir . ; then
+            echo "NOTHING DONE: there is no saved video with number $NUMBER. The number is in the name of the release." | tee work/message.md
+            exit 1
+          fi
+          unzip -q work.zip -d work && rm work.zip
+      - name: Words (write or read the script, then check it)
+        if: env.NUMBER == ''
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.OPENROUTER || secrets.OPEN_ROUTER }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY || secrets.CEREBRAS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+          CF_TEXT_NEURON_BUDGET: "0"     # the pictures need the rest of the 10,000
+          LLM_EFFORT: medium
+        run: python -m pipeline.story_make words work
+      - name: Pictures
+        if: env.CHECK_ONLY == ''
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || vars.CF_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN || vars.CF_API_TOKEN || vars.CLOUDFLARE_API_TOKEN }}
+        run: python -m pipeline.story_make draw work
+      - name: Install the film tools
+        if: env.CHECK_ONLY == ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter
+          pip install -q torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-story.txt
+      - name: Voice, music and film
+        if: env.CHECK_ONLY == ''
+        run: python -m pipeline.story_make film work
+      - name: Save everything for download
+        if: always() && env.CHECK_ONLY == ''
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash tools/story_release.sh "${NUMBER:-${{ github.run_number }}}"
+      - name: Show the message
+        if: always()
+        run: |
+          [ -f work/message.md ] || echo "NO VIDEO: the run broke before it could say why. Run it once more." > work.md
+          cat work/message.md work.md 2>/dev/null >> "$GITHUB_STEP_SUMMARY" || true

@@ -30,7 +30,7 @@ jobs:
       - run: pip install edge-tts==7.4.2
       - name: Make the voice lines
         run: |
-          for f in $(git diff --name-only --diff-filter=d HEAD~1 HEAD -- 'recaps/*.json' ':!recaps/films.json'); do
+          for f in $(git diff --name-only --diff-filter=d HEAD~1 HEAD -- ':(glob)recaps/*.json' ':!recaps/films.json'); do
             python -m pipeline.recap_voice "$f" "out/$(basename "$f" .json)" ${{ matrix.shard }} 6
           done
       - uses: actions/upload-artifact@v4

@@ -197,7 +197,7 @@ def _chat(p: Provider, key: str, model: str, system: str | None, prompt: str, js
     if p.name == "openrouter":
         body["reasoning"] = {"effort": "low"}  # ignored by models that do not reason
     elif "gpt-oss" in model or p.name == "gemini":
-        body["reasoning_effort"] = "low"
+        body["reasoning_effort"] = config.env("LLM_EFFORT", "low")
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     if p.name == "openrouter":
         headers["X-Title"] = "myth-buster-pipeline"
