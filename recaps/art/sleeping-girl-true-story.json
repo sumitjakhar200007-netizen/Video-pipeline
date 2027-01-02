@@ -1,0 +1,391 @@
+{
+ "story": true,
+ "style": "",
+ "pictures": [
+  {
+   "name": "girl",
+   "seed": 11,
+   "prompt": "In a poor one-room wooden cottage with log walls and a small window, a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl sits alone on the edge of a simple wooden bed, one hand on her cheek because of a toothache, tired eyes, cold grey winter light. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "woman",
+   "seed": 11,
+   "prompt": "The same kind of simple wooden bed in a poor one-room wooden cottage with log walls and a small window: a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown, forty-six years old, sits up on the edge of the bed, seen from the side, face half hidden by loose hair, bright spring light from the window. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bed",
+   "seed": 11,
+   "prompt": "Wide shot of a poor one-room wooden cottage with log walls and a small window: a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown lies flat on her back in a wooden bed, eyes closed, a patchwork quilt up to her chest, hands on the quilt, one candle beside her, dark corners, uneasy mood. Nobody else in the room. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pin",
+   "seed": 11,
+   "prompt": "Extreme close-up of a doctor's fingers holding a long thin steel needle against the back of a pale motionless hand that lies on a white linen sheet, candle light, 1890s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "milk",
+   "seed": 11,
+   "prompt": "Close-up of two plain glasses of milk on a rough wooden table beside a bed, in the blurred background a sleeping woman with a long blonde braid, cold window light, 1890s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "grave",
+   "seed": 11,
+   "prompt": "A small country funeral in Sweden in 1905, six people in black seen from behind around an open grave beside a white wooden church, grey sky, bare trees. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "keeper",
+   "seed": 11,
+   "prompt": "a stern housekeeper in her forties with a tight bun, a black dress and a white apron stands in the doorway of a poor one-room wooden cottage with log walls and a small window and looks suspiciously at a wooden bed in the foreground, where a sleeping person with a long blonde braid lies with her back to the camera. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "moved",
+   "seed": 11,
+   "prompt": "Close-up in a dark 1900s cottage room: a wooden chair stands at an odd angle in the middle of the floor, a hand mirror and a comb lie beside it, a bed with a sleeping shape in the blurred background, uneasy mood. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "candy",
+   "seed": 11,
+   "prompt": "Extreme close-up of an almost empty small glass bowl with only one wrapped caramel left and some crumpled empty candy papers around it, on a wooden bedside table, candle light, 1900s, mysterious. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hand",
+   "seed": 11,
+   "prompt": "Close-up in the dark: a pale thin woman's hand with a white linen sleeve reaches out from under a patchwork quilt toward a small glass bowl of caramels on a bedside table, moonlight, tense. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "island",
+   "seed": 11,
+   "prompt": "Aerial view of a small flat wooded island in the cold grey Baltic Sea in winter, a few red wooden cottages with white corners, snow on the rocks, smoke from one chimney, 1870s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cottage",
+   "seed": 11,
+   "prompt": "A single small red wooden cottage with a grass roof at the edge of a frozen bay in Sweden in the 1870s, a small fishing boat pulled up on the snow, dusk, one candle-lit window. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "family",
+   "seed": 11,
+   "prompt": "Inside a poor one-room wooden cottage with log walls and a small window in the 1870s: a bearded fisherman, a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron and five sons of different ages eat porridge around one wooden table, in front a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl, seen from behind. Warm candle light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "read",
+   "seed": 11,
+   "prompt": "a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron teaches a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl to read from an old book at a wooden table by candle light, both seen from the side, 1870s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "walk",
+   "seed": 11,
+   "prompt": "a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl, seen from behind and very small, walks alone on a long snowy forest path in the dark blue light of an early winter morning with a small lantern, tall pine trees. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "school",
+   "seed": 11,
+   "prompt": "A simple Swedish village school room in 1875, one teacher in black at a board without writing, rows of children on wooden benches seen from behind, pale winter light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ice",
+   "seed": 11,
+   "prompt": "a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl walks home over the ice of a wide frozen bay with three younger brothers in wool caps, seen from the side, low orange winter sun, long shadows. Exactly four children. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cheek",
+   "seed": 11,
+   "prompt": "Close-up of a fourteen-year-old Swedish farm girl with a long blonde braid, a dark wool dress and a grey shawl outdoors on the ice, holding her cheek in pain, breath visible, worried look, cold evening light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "slip",
+   "seed": 11,
+   "prompt": "A teenage girl with a blonde braid, a dark wool dress and a grey shawl lies on her side on smooth grey ice where she has just slipped, seen from behind, school books scattered on the ice, dusk. One person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "papers",
+   "seed": 11,
+   "prompt": "Close-up of old yellowed handwritten letters and medical papers with a magnifying glass on a dark desk, warm lamp light, the writing blurred and not readable. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "spell",
+   "seed": 11,
+   "prompt": "In a poor one-room wooden cottage with log walls and a small window, a worried fisherman and a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron whisper together by candle light and look toward a dark bed, long frightening shadows on the log wall, 1870s. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tuck",
+   "seed": 11,
+   "prompt": "a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron pulls a patchwork quilt up over a sleeping teenage girl with a blonde braid in a wooden bed, tender, one candle, dark cottage, 1870s. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "shake",
+   "seed": 11,
+   "prompt": "a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron bends over the bed and holds the shoulder of her sleeping teenage daughter with a blonde braid, trying to wake her, fear in her face, grey morning light. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "doctor",
+   "seed": 11,
+   "prompt": "A country doctor with a grey beard, a black coat and a leather bag stands beside a wooden bed in a dark cottage and holds the wrist of a sleeping teenage girl with a blonde braid, a pocket watch in his other hand, 1876. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "letter",
+   "seed": 11,
+   "prompt": "Close-up of a doctor's hand writing a letter with a steel pen by the light of an oil lamp, 1870s, the writing blurred and not readable. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "doctors",
+   "seed": 11,
+   "prompt": "Three bearded doctors in black coats stand around a wooden bed in a dark cottage and look down at a sleeping woman with a long blonde braid under a quilt, puzzled, 1880s, candle light. Exactly three men. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "brothers",
+   "seed": 11,
+   "prompt": "In a poor one-room wooden cottage with log walls and a small window, two young fishermen in wool sweaters mend a net at the table, in the background a woman with a long blonde braid lies asleep in a bed under a quilt, evening light, 1880s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cart",
+   "seed": 11,
+   "prompt": "A horse pulls an open wooden cart over a snowless summer country road in Sweden in 1892, in the cart a sleeping woman with a long blonde braid lies on straw under a blanket, a farmer drives, seen from the side. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hospital",
+   "seed": 11,
+   "prompt": "A plain two-storey yellow wooden hospital in a small Swedish harbour town in 1892, a horse cart at the entrance, summer evening, long shadows. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "shock",
+   "seed": 11,
+   "prompt": "A hospital room in 1892: a surgeon in a white coat turns the crank of an old wooden electric machine with brass coils and wires, two wires lead to the arms of a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown, who lies motionless on an iron bed with her eyes closed, small blue sparks at the machine. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "still",
+   "seed": 11,
+   "prompt": "Close-up from the side of the calm face of a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown, asleep on a white pillow, eyes closed, blue electric light flickering on the wall behind her. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "nurse",
+   "seed": 11,
+   "prompt": "A tired nurse and a surgeon in 1892 stand in a hospital corridor and shrug, behind them an open door to a room with one iron bed, cold light. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "return",
+   "seed": 11,
+   "prompt": "Dusk, 1892: two men carry a wooden stretcher with a sleeping woman with a blonde braid under a blanket through the low door of a small red cottage, a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron holds the door open. Exactly three standing people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "phone",
+   "seed": 11,
+   "prompt": "Close-up of a hand holding an early wooden and brass telephone from 1876 in an inventor's workshop, warm lamp light, wires and coils. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bulb",
+   "seed": 11,
+   "prompt": "Close-up of one of the first electric light bulbs glowing warm orange in a dark laboratory in 1879, glass and brass, the blurred shape of a man behind it. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "auto",
+   "seed": 11,
+   "prompt": "An early three-wheeled motor car from 1886 driven by a man with a hat on a cobblestone street, people in 19th century clothes stare, dust, sunlight. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "plane",
+   "seed": 11,
+   "prompt": "A fragile wooden biplane from 1903 lifts off over a wide sand beach, one man runs beside it, seen from behind, grey morning sky. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "window",
+   "seed": 11,
+   "prompt": "View from inside a dark cottage through a small window: outside the four-pane glass the seasons are bright summer green, inside in the foreground the dark outline of a person lying in a bed, 1890s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cry",
+   "seed": 11,
+   "prompt": "Close-up from the side: a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown lies in bed with her eyes closed and tears running down her cheek into the pillow, candle light, dark room. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "father",
+   "seed": 11,
+   "prompt": "A very old thin fisherman with a white beard sits exhausted on a stool beside a wooden bed and holds a glass of milk with both hands, the person in the bed is only a shape under a quilt, dim window light, 1905. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bread",
+   "seed": 11,
+   "prompt": "Close-up of a slice of dark bread on a wooden plate on a stool next to a bed, untouched, a pale hand lies motionless on the quilt behind it, morning light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "nails",
+   "seed": 11,
+   "prompt": "Close-up of two pale hands with clean short fingernails folded on a patchwork quilt, next to them on the sheet a small old pair of iron scissors, soft window light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "outside",
+   "seed": 11,
+   "prompt": "a stern housekeeper in her forties with a tight bun, a black dress and a white apron carries two wooden buckets across a farmyard in front of a small red cottage, she stops and looks back over her shoulder at the dark window, suspicious, grey daylight, 1906. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sea",
+   "seed": 11,
+   "prompt": "A rowing boat floats upside down and empty on a dark stormy sea near a rocky Swedish coast, rain, 1907, nobody in sight. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "thin",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown, very thin with hollow cheeks, lies on her side in a wooden bed, eyes closed, knees pulled up under a quilt, cold grey light, seen from the side. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "door",
+   "seed": 11,
+   "prompt": "a stern housekeeper in her forties with a tight bun, a black dress and a white apron pushes open the door of a dark cottage, bright spring sunlight falls in from behind her, her eyes wide with shock, low angle from the floor, 1908. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "empty",
+   "seed": 11,
+   "prompt": "An empty wooden bed in a dark one-room cottage, the patchwork quilt thrown back onto the floor, a dent in the pillow, a shaft of morning sunlight, nobody in the room, 1908. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "floor",
+   "seed": 11,
+   "prompt": "Low angle in a dark one-room cottage: a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown crawls on her hands and knees on the wooden floor, her braid hanging down, crying, face turned to the ground, a shaft of morning sunlight across her. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ask",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown kneels on a wooden floor and looks up, lost and confused like a child, tears on her cheeks, a stern housekeeper in her forties with a tight bun, a black dress and a white apron stands in front of her, seen from behind. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "men",
+   "seed": 11,
+   "prompt": "Three grown fishermen with moustaches and dark wool jackets stand in the door of a cottage with their caps in their hands and stare in disbelief, spring light behind them, 1908. Exactly three men. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "boys",
+   "seed": 11,
+   "prompt": "Three small Swedish boys in wool caps and patched clothes laugh on the ice of a frozen bay, golden winter light, 1875, like a warm memory with soft edges. Exactly three boys. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "eat",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown with a shawl around her shoulders sits at a wooden table and eats soup hungrily with both hands around the bowl, shielding her eyes from the bright window, 1908. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "book",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown with a shawl sits at a wooden table and reads aloud from an old book with her finger on the page, an old teacher in black beside her listens amazed, 1908. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "map",
+   "seed": 11,
+   "prompt": "Close-up of an old faded map of Scandinavia without any writing on a wooden table, a woman's pale finger hesitates over it, lamp light, 1910. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "crowd",
+   "seed": 11,
+   "prompt": "Sunday in 1908: many curious people in hats and long dresses arrive with horses and carts at a small red cottage by the sea and stretch their necks to look through the window. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "camera",
+   "seed": 11,
+   "prompt": "A newspaper photographer in 1908 bends under the black cloth of a large wooden camera on a tripod inside a small cottage, in front of him a woman with a braid lies in a bed, seen from behind the photographer. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "train",
+   "seed": 11,
+   "prompt": "A man with a dark coat, a hat and a leather bag, seen from behind, stands at the front of a small rowing boat that approaches a wooded island in autumn fog, 1910. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "talk",
+   "seed": 11,
+   "prompt": "A serious man in his thirties with a moustache, a dark suit and a notebook sits at a table in a cottage across from a slender woman with a pinned-up blonde braid and a clean apron, who looks away toward the window, 1910. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "old",
+   "seed": 11,
+   "prompt": "Close-up of a very old fisherman with a white beard who leans forward and whispers a secret, one candle, dark background, 1910. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "crawl2",
+   "seed": 11,
+   "prompt": "Seen through the crack of a door at night: a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown crawls across the floor of a dark cottage, moonlight from a small window, long shadow. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pray",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown sits up straight in a dark wooden bed at night with both arms raised, hair loose, crying out in despair, moonlight, seen from the foot of the bed. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "field",
+   "seed": 11,
+   "prompt": "Five men with scythes and rakes work in a hay field by the sea in the 1880s, far behind them one small red cottage with a closed door, hot summer light. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "secret",
+   "seed": 11,
+   "prompt": "Dim cottage by candle light: a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron sits on the edge of a bed and feeds soup with a wooden spoon to a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown, who sits up with open eyes, both seen from the side, a secret moment, the door is closed. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "comb",
+   "seed": 11,
+   "prompt": "a Swedish farm mother in her fifties with a dark headscarf, a grey wool dress and an apron, now old and grey, combs the long loose ash-blonde hair of a woman in a white nightgown who sits on a bed with her back to the camera, candle light, tender and uneasy. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hush",
+   "seed": 11,
+   "prompt": "Close-up of an old woman with a dark headscarf who looks back over her shoulder at a closed wooden door and holds one finger to her lips, candle light, 1890s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "alone",
+   "seed": 11,
+   "prompt": "a thin pale woman with a long ash-blonde braid, in a high-necked white linen nightgown sits alone on the edge of a bed in an empty dark cottage and looks at an empty chair beside it, grey dawn. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mind",
+   "seed": 11,
+   "prompt": "A double exposure picture: the profile of a woman with closed eyes, inside her head a dark empty room with one closed door and light under it, blue and amber, cinematic. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "archive",
+   "seed": 11,
+   "prompt": "Two doctors in 1990s suits sit at a long table in an old archive with tall shelves and read yellowed papers under green lamps, seen from behind. Exactly two people. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "gap",
+   "seed": 11,
+   "prompt": "Close-up of an old handwritten page with one part cut out, a dark rectangular hole in the paper, warm lamp light, the writing blurred and not readable, mysterious. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "child",
+   "seed": 11,
+   "prompt": "A modern bedroom in Sweden at dusk: a child with dark hair lies completely still in a bed under a white duvet, seen from behind, a thin feeding tube and a drip stand beside the bed, snow outside the window, quiet and sad. Only one person. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "row",
+   "seed": 11,
+   "prompt": "A long dim modern room with five simple beds in a row, a motionless child under a white blanket in every bed, seen from far away, pale blue winter light from tall windows. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "parents",
+   "seed": 11,
+   "prompt": "A mother and a father in winter coats sit at a kitchen table in a modern Swedish apartment and look at an official letter, seen from behind, lamp light, worried. Exactly two people. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cheer",
+   "seed": 11,
+   "prompt": "A cheerful woman in her fifties with a pinned-up greying blonde braid, a blue apron and rolled-up sleeves hangs laundry in front of a small red cottage by the sea, sunny, windy, 1915. Only one person. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "oldwalk",
+   "seed": 11,
+   "prompt": "An old woman with a headscarf and a basket on her arm, seen from behind, walks along a country road by the sea toward a small town with a church tower, golden evening light, 1940s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "snake",
+   "seed": 11,
+   "prompt": "Close-up at grass level: a grey and black adder lies coiled on a sunny forest path, in the blurred background the bare legs of a small boy who has stopped, 1924, tense. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "boy",
+   "seed": 11,
+   "prompt": "A woman in her sixties with a headscarf and an apron, seen from behind, holds a long stick with a dead snake over a big anthill in a pine forest, a six-year-old boy in short trousers watches her with big eyes, 1924. Exactly two people. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "end",
+   "seed": 11,
+   "prompt": "Night: the small red cottage at the edge of the sea with one candle-lit window, in the window the dark outline of one woman who looks out, moon on the water, 1940s. Photorealistic still from a modern big-budget period thriller film, Sweden around 1890, natural skin and fabric texture, soft window light or candle light, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  }
+ ]
+}

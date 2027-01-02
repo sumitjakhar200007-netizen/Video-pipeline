@@ -1,0 +1,1248 @@
+{
+ "id": "frozen-patients-true-story",
+ "kind": "story",
+ "film_label": "TRUE STORY. The pictures are AI illustrations.",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The living statues",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "The sleeping sickness",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "Extinct volcanoes",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The summer of 1969",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The woman from 1926",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "Hell-dopa",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The secret diary",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "What is left",
+   "at": 0
+  }
+ ],
+ "snow": [],
+ "lines": [
+  {
+   "who": "N",
+   "text": "In 1969, a doctor gives a new drug to people who have been frozen for forty years.",
+   "shots": [
+    [
+     "hall",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.15,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "And within days, they wake up.",
+   "shots": [
+    [
+     "rise",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "They stand in the halls of a hospital in New York. They sit in their chairs. They do not move. They do not speak. Some of them have been like this since the nineteen twenties.",
+   "shots": [
+    [
+     "statue",
+     "in"
+    ],
+    [
+     "chairs",
+     "left"
+    ],
+    [
+     "hall",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The living statues"
+  },
+  {
+   "who": "N",
+   "text": "One woman was twenty-one when it started. When she comes back, she is sixty-four.",
+   "shots": [
+    [
+     "roseold",
+     "in"
+    ],
+    [
+     "rose",
+     "in"
+    ]
+   ],
+   "overlay": "21  >  64",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She talks about a famous composer, as if he is still alive. He has been dead for thirty-two years.",
+   "shots": [
+    [
+     "rose",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Her doctor asks her if she knows what year it is. He will never forget her answer.",
+   "shots": [
+    [
+     "ask",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But there is a problem with this story. Years later, that same doctor opens his private diary. And he writes two words about his own work.",
+   "shots": [
+    [
+     "diary",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Pure fabrications.",
+   "shots": [
+    [
+     "diary",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "“PURE FABRICATIONS”",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So what really happened in that hospital?",
+   "shots": [
+    [
+     "locked",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It is 1917. Europe is at war. In Vienna, a doctor writes about seven patients. They have a disease that he has never seen before.",
+   "shots": [
+    [
+     "vienna",
+     "in"
+    ]
+   ],
+   "overlay": "VIENNA, 1917",
+   "pause": 0.3,
+   "section": "The sleeping sickness"
+  },
+  {
+   "who": "N",
+   "text": "They have a fever. Their head hurts. Their eyes do not move the right way. And then, they sleep. In the middle of a meal. In the middle of a sentence.",
+   "shots": [
+    [
+     "vienna",
+     "close",
+     "55",
+     "55"
+    ],
+    [
+     "sleep1",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It goes around the world. By 1927, doctors have reported about sixty-five thousand cases. Nobody knows the real number.",
+   "shots": [
+    [
+     "globe",
+     "in"
+    ],
+    [
+     "ward",
+     "in"
+    ]
+   ],
+   "overlay": "65,000 CASES",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "About one in three people dies.",
+   "shots": [
+    [
+     "empty",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then it stops. Nobody knows why. To this day, nobody has found the cause.",
+   "shots": [
+    [
+     "lab",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But the ones who survived are not safe.",
+   "shots": [
+    [
+     "ward",
+     "close",
+     "50",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Some of them get well. They go back to work. They think that it is over.",
+   "shots": [
+    [
+     "work",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, sometimes years later, the body slows down. The hands get stiff. The face goes blank. Until one day, they just stop.",
+   "shots": [
+    [
+     "slow",
+     "in"
+    ],
+    [
+     "freeze",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Like a film that somebody has paused.",
+   "shots": [
+    [
+     "freeze",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In New York, there is a hospital that took in many of them. Their families come to visit. Then the parents get old, and die. And some people just stop coming.",
+   "shots": [
+    [
+     "bronx",
+     "in"
+    ],
+    [
+     "visit",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Thirty years go by. Forty years. And the world forgets that they are there.",
+   "shots": [
+    [
+     "novisit",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "1966. A young doctor from London walks into that hospital. His name is Oliver Sacks.",
+   "shots": [
+    [
+     "arrive",
+     "in"
+    ]
+   ],
+   "overlay": "1966",
+   "pause": 0.3,
+   "section": "Extinct volcanoes"
+  },
+  {
+   "who": "N",
+   "text": "He has never seen anything like this. People stand in the lobby like statues. Some of them in the strangest positions.",
+   "shots": [
+    [
+     "lobby",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He finds out that they have been here for thirty or forty years. And medicine has given up on them. One report calls them extinct volcanoes.",
+   "shots": [
+    [
+     "lobby",
+     "close",
+     "45",
+     "50"
+    ],
+    [
+     "volcano",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But the nurses do not believe that. They wash these people every day. They look into their eyes. And they are sure that somebody is still in there.",
+   "shots": [
+    [
+     "nurse",
+     "in"
+    ],
+    [
+     "eyes",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And Sacks begins to believe it too.",
+   "shots": [
+    [
+     "volcano",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then, in 1967, there is news about a drug. It is called L-DOPA. People with Parkinson's disease take it. And people who could hardly move can suddenly walk.",
+   "shots": [
+    [
+     "powder",
+     "in"
+    ],
+    [
+     "walker",
+     "in"
+    ]
+   ],
+   "overlay": "L-DOPA",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "To start a movement, your brain needs a chemical called dopamine. In these patients, most of the cells that make it are gone. L-DOPA gives the brain something to make new dopamine from.",
+   "shots": [
+    [
+     "neuron",
+     "in"
+    ],
+    [
+     "neuronon",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But what does it do to somebody who has been still for forty years? Nobody can know that. So Sacks waits. For two years.",
+   "shots": [
+    [
+     "think",
+     "in"
+    ],
+    [
+     "calendar",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "And while he waits, some of them die.",
+   "shots": [
+    [
+     "sheet",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Spring, 1969. He decides to try it.",
+   "shots": [
+    [
+     "powder",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "1969",
+   "pause": 0.4,
+   "section": "The summer of 1969"
+  },
+  {
+   "who": "N",
+   "text": "There is a man he calls Leonard. Leonard cannot speak. When he wants to say something, he points at letters on a board. One letter at a time.",
+   "shots": [
+    [
+     "leonard",
+     "in"
+    ],
+    [
+     "board",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He gets the drug. And then Leonard speaks.",
+   "shots": [
+    [
+     "glass",
+     "in"
+    ],
+    [
+     "leoup",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He can move. He is full of joy. And it is not only him.",
+   "shots": [
+    [
+     "leoup",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One after another, they wake up. People who did not move by themselves for decades get up, and walk down the hall. And the strangest thing is this. They are still themselves.",
+   "shots": [
+    [
+     "walkall",
+     "in"
+    ],
+    [
+     "dance",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Only forty years older.",
+   "shots": [
+    [
+     "mirror",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Imagine that for a moment. For you, it is the nineteen twenties. Then you look around, and there is a box in the room with people in it. And on that box, a man is walking on the moon.",
+   "shots": [
+    [
+     "twenties",
+     "in"
+    ],
+    [
+     "tv",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "For a few weeks, it looks like a miracle.",
+   "shots": [
+    [
+     "garden",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then there is the woman he calls Rose.",
+   "shots": [
+    [
+     "rose",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The woman from 1926"
+  },
+  {
+   "who": "N",
+   "text": "This is how he tells it. One night in 1926, she has a dream. She is locked in a castle. And she is turning into stone.",
+   "shots": [
+    [
+     "flapper",
+     "in"
+    ],
+    [
+     "castle",
+     "in"
+    ],
+    [
+     "stone",
+     "in"
+    ]
+   ],
+   "overlay": "1926",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the morning, she wakes up. And she cannot move.",
+   "shots": [
+    [
+     "bed26",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Forty-three years later, she gets the drug. And she jumps back to life. But something about her is strange. She moves like a girl from the twenties. She talks like a girl from the twenties.",
+   "shots": [
+    [
+     "roseold",
+     "close",
+     "50",
+     "40"
+    ],
+    [
+     "gesture",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She speaks about George Gershwin, as if he could walk through the door.",
+   "shots": [
+    [
+     "piano",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So Sacks asks her some questions. Does she know what year it is?",
+   "shots": [
+    [
+     "ask",
+     "close",
+     "30",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She does. She knows the date of Pearl Harbor. She knows the day when Kennedy was shot.",
+   "shots": [
+    [
+     "ask",
+     "close",
+     "70",
+     "45"
+    ],
+    [
+     "flash",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "She had been in there. The whole time.",
+   "shots": [
+    [
+     "inside",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And then she says this. I know it's 1969. But I feel it's 1926. I know I'm sixty-four. But I feel I'm twenty-one.",
+   "shots": [
+    [
+     "window",
+     "in"
+    ],
+    [
+     "inside",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "“I KNOW IT'S 1969. BUT I FEEL IT'S 1926.”",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She does not like this new world. Everything that meant something to her is gone.",
+   "shots": [
+    [
+     "sixties",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She stays for about ten days.",
+   "shots": [
+    [
+     "window",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "10 DAYS",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Then she freezes again.",
+   "shots": [
+    [
+     "roseold",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They try everything. She never comes back.",
+   "shots": [
+    [
+     "stone",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "With most of the others, it goes wrong in a different way. First they could not move. Now they cannot stop.",
+   "shots": [
+    [
+     "dance",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "tics",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "Hell-dopa"
+  },
+  {
+   "who": "N",
+   "text": "Their arms jerk. Their mood goes up and down like a storm. After some weeks, even a tiny dose is too much for Leonard.",
+   "shots": [
+    [
+     "tics",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "night",
+     "in"
+    ],
+    [
+     "leonard",
+     "close",
+     "35",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "One patient gives the drug a new name. Hell-dopa.",
+   "shots": [
+    [
+     "dose",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Sacks feels helpless. He feels guilty. He changes the dose. He stops, and he starts again. But that first summer does not come back.",
+   "shots": [
+    [
+     "dose",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "back",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 1990, Hollywood makes a famous movie about it. And in the movie, that is the end. Everybody goes back to sleep.",
+   "shots": [
+    [
+     "cinema",
+     "in"
+    ]
+   ],
+   "overlay": "AWAKENINGS, 1990",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "But that is not what happened.",
+   "shots": [
+    [
+     "back",
+     "close",
+     "50",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Sacks said later that many of them kept a part of what they had won. Some of them lived for fifteen or twenty more years.",
+   "shots": [
+    [
+     "later",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And now, back to that diary.",
+   "shots": [
+    [
+     "diary",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The secret diary"
+  },
+  {
+   "who": "N",
+   "text": "Sacks writes a book about these people. Readers love it. But many brain doctors are quiet, or they have doubts. They cannot check his stories.",
+   "shots": [
+    [
+     "bookshop",
+     "in"
+    ],
+    [
+     "doubt",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He dies in 2015. Ten years later, a journalist is allowed to read his private papers.",
+   "shots": [
+    [
+     "archive",
+     "in"
+    ]
+   ],
+   "overlay": "DECEMBER 2025",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In his diary, he admits that he gave some of his patients powers that they did not have. Even the power of speech. He calls some of the details pure fabrications. And about this book, he says that he made that mistake many, many times.",
+   "shots": [
+    [
+     "page",
+     "in"
+    ],
+    [
+     "locked",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "page",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Take Leonard. In the book, he compares himself to a panther in a cage, from a famous poem. It is a beautiful line.",
+   "shots": [
+    [
+     "panther",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But it is not in the notes that the journalist found. And Sacks had used that same panther before. To describe himself.",
+   "shots": [
+    [
+     "board",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "cage",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Maybe it was not Leonard who felt locked in.",
+   "shots": [
+    [
+     "cage",
+     "close",
+     "50",
+     "40"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So is the whole story a lie? No.",
+   "shots": [
+    [
+     "archive",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The disease was real. The patients were real. There is a documentary from the seventies. You can watch them, with the drug, and without it. And doctors in Britain gave the same drug to the same kind of patients, at about the same time.",
+   "shots": [
+    [
+     "film",
+     "in"
+    ],
+    [
+     "chairs",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "london",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The people did wake up. But not every word in the book is theirs.",
+   "shots": [
+    [
+     "walkall",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And Rose? For what she said, we only have his word.",
+   "shots": [
+    [
+     "window",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Today, L-DOPA is still one of the most important drugs for Parkinson's disease. People take it every day, so that they can walk, and work, and hold a cup.",
+   "shots": [
+    [
+     "pills",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "What is left"
+  },
+  {
+   "who": "N",
+   "text": "The sleeping sickness has never come back like that. But nobody knows what it was.",
+   "shots": [
+    [
+     "virus",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "So nobody can promise you that it is gone.",
+   "shots": [
+    [
+     "virus",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And Leonard? One year after the book came out, Sacks broke his leg, and did not come back to work. Leonard's mother wrote him a letter. She wrote that when Leonard heard it, he cried enough tears to fill a bucket.",
+   "shots": [
+    [
+     "leave",
+     "in"
+    ],
+    [
+     "mother",
+     "in"
+    ],
+    [
+     "bucket",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Leonard lived in a hospital until he died. But somebody had seen him. After all those years.",
+   "shots": [
+    [
+     "leave",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Nobody had to invent that.",
+   "shots": [
+    [
+     "bucket",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "If you woke up forty years from now, what would you miss the most? Tell me in the comments.",
+   "shots": [
+    [
+     "sixties",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "hall",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "story": true,
+ "style": "",
+ "pictures": [
+  {
+   "name": "out",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, seen from behind, steps out of a dark dense jungle into the blinding light of an open green valley with a village far below, one hand shielding his eyes. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bulb",
+   "seed": 31,
+   "prompt": "Night inside a simple village house: a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, seen from behind, reaches up with one hand toward a single glowing light bulb that hangs from the ceiling, amazed, warm light, dark room. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "women",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, seen from behind, stands at the edge of a village path and stares at three Vietnamese women in colourful blouses and conical hats who walk past with baskets. Exactly four people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "stretcher",
+   "seed": 31,
+   "prompt": "Four Vietnamese villagers carry a very thin old man with a grey beard in a hammock that hangs from a long bamboo pole down a steep muddy jungle path, morning mist, seen from the side. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bark",
+   "seed": 31,
+   "prompt": "Close-up from behind of a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark walking through ferns, the rough bark cloth and his muscular scratched back in sharp focus, mist. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "treehouse",
+   "seed": 31,
+   "prompt": "Low angle: a small hut of bamboo and dry leaves built high up around the trunk of a giant jungle tree, a thin ladder of branches leads up, mist, rays of sunlight, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "carrybaby",
+   "seed": 31,
+   "prompt": "Dusk: a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat, seen from behind, runs into a dark jungle with a baby in a small red coat in his arms, distant orange fire glow behind the hills. Exactly one man and one baby. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "fear",
+   "seed": 31,
+   "prompt": "a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark crouches behind huge leaves in the dark jungle and looks up at the sky in fear, sweat, a narrow beam of light on his eyes. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "graves",
+   "seed": 31,
+   "prompt": "Three simple earth graves with burning incense sticks on a misty green hill in Vietnam at dawn, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "whisper",
+   "seed": 31,
+   "prompt": "Two old Vietnamese villagers in dark clothes whisper to each other in the doorway of a bamboo house at dusk, worried, looking over their shoulders. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "soldier",
+   "seed": 31,
+   "prompt": "a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat walks with a rifle over his shoulder on a narrow jungle path in 1972, seen from the side, hard light through the leaves. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "smith",
+   "seed": 31,
+   "prompt": "A Vietnamese blacksmith, seen from the side, hammers a glowing orange blade on an anvil in an open bamboo workshop at night, sparks flying. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bombs",
+   "seed": 31,
+   "prompt": "Wide night view of a dark mountain valley in Vietnam in 1972: huge orange explosions light up the jungle hills in a long row, black smoke, seen from far away. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ruin",
+   "seed": 31,
+   "prompt": "a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat, seen from behind, stands in front of the smoking black ruins of a bamboo village at dawn, his hat in his hand, ash falling like snow. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "shelter",
+   "seed": 31,
+   "prompt": "The collapsed entrance of an earth shelter with broken wooden beams, a child's small sandal in the dirt in front of it, smoke, grey dawn light, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "run",
+   "seed": 31,
+   "prompt": "A Vietnamese mother, seen from behind, runs through a dark forest at night with a baby on her back and a one-year-old child in her arms, orange fire glow behind the trees. One woman and two small children. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "scream",
+   "seed": 31,
+   "prompt": "a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat kneels in the mud in heavy rain and screams at the sky, fists on the ground, night, lightning. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "broken",
+   "seed": 31,
+   "prompt": "Close-up of the face of a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat, half in shadow, empty staring eyes, rain on his skin, a candle flame reflected in his pupils, disturbing. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hammock",
+   "seed": 31,
+   "prompt": "Two villagers carry a wounded woman under a blanket in a hammock on a bamboo pole along a forest path at night with a burning torch, another woman with a baby walks behind them, seen from behind. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "enter",
+   "seed": 31,
+   "prompt": "Seen from above: a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat with a small child in his arms walks alone into an endless dark green jungle, tiny in the picture, mist. Exactly one man and one child. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "askv",
+   "seed": 31,
+   "prompt": "a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat, desperate, stands at night at the edge of a poor mountain village of bamboo houses on stilts and talks to an old villager with a small oil lamp, both seen from the side. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lie",
+   "seed": 31,
+   "prompt": "Close-up of the wrinkled face of an old Vietnamese villager lit from below by a small oil lamp, he looks down and avoids eye contact, guilty, black background. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "turn",
+   "seed": 31,
+   "prompt": "a Vietnamese man of thirty in a faded olive 1970s uniform and a soft jungle hat, seen from behind, walks away from the last lights of a village into the black jungle at night, shoulders bent, rain. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "babyb",
+   "seed": 31,
+   "prompt": "A Vietnamese grandmother holds a sleeping baby in a bamboo house and stares into a small fire, sad, night. Exactly one old woman and one baby. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "fields",
+   "seed": 31,
+   "prompt": "Smoke rises from freshly burned fields at the edge of a dense jungle, farmers with hoes work far away, the forest line is retreating up the mountain, aerial view. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "climb",
+   "seed": 31,
+   "prompt": "a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark and a small Vietnamese boy with messy black hair in a knee-long brown tunic made of bark cloth climb up a steep jungle slope with bundles on their backs, seen from behind, thick mist, giant trees. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "inside",
+   "seed": 31,
+   "prompt": "Inside a small tree hut of bamboo and leaves high above the ground: a small fire in a clay bowl, hanging baskets, bamboo mats, through the opening a view over misty treetops, nobody inside. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bombsteel",
+   "seed": 31,
+   "prompt": "Close-up of a rusty half-buried bomb fragment of twisted steel on a mossy jungle floor, a dirty hand reaches for it, green light. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "heli",
+   "seed": 31,
+   "prompt": "The wreck of a 1970s military helicopter overgrown with vines and moss in a deep jungle, rays of sunlight through the leaves, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "forge",
+   "seed": 31,
+   "prompt": "a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark hammers a red-hot piece of steel into an axe head on a flat stone beside a jungle fire, a small Vietnamese boy with messy black hair in a knee-long brown tunic made of bark cloth watches, seen from behind, night, sparks. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tools",
+   "seed": 31,
+   "prompt": "Close-up of handmade axes, knives, spears, a dented aluminium pot and bamboo chopsticks laid out on a bamboo mat, warm fire light. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "corn",
+   "seed": 31,
+   "prompt": "a small Vietnamese boy with messy black hair in a knee-long brown tunic made of bark cloth, seen from behind, stands between tall corn plants on a tiny clearing in the jungle, a monkey sits on a branch above and watches the corn, golden morning light. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hunt",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, younger, about twenty, crouches without moving on a thick branch and holds a bamboo spear, seen from behind, green light, tension. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "fire",
+   "seed": 31,
+   "prompt": "Close-up of a small cooking fire at night with three small fish and a bat on bamboo skewers over the flames, sparks rise into the dark jungle. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "coat",
+   "seed": 31,
+   "prompt": "Close-up of a neatly folded old olive uniform trousers and a tiny faded red child's coat side by side in the corner of a bamboo hut, a beam of soft light, dust. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "stories",
+   "seed": 31,
+   "prompt": "a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark sits at a small fire in a tree hut at night and points up at the sky while he tells a story, a small Vietnamese boy with messy black hair in a knee-long brown tunic made of bark cloth listens, seen from behind. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "plane",
+   "seed": 31,
+   "prompt": "View straight up through the jungle canopy at a tiny passenger plane with white trails in a blue sky, dark leaves around the edge. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "silent",
+   "seed": 31,
+   "prompt": "Close-up of a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark from the side, lips pressed together, he looks into the flames and hides something, deep shadows. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "moon",
+   "seed": 31,
+   "prompt": "a small Vietnamese boy with messy black hair in a knee-long brown tunic made of bark cloth, seen from behind, sits on a high branch in front of a giant full moon and stretches one hand out toward it, silhouettes of leaves, magical. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "string",
+   "seed": 31,
+   "prompt": "A surreal dream picture: a huge glowing full moon hangs on a long thin rope from the night sky above a dark misty jungle, a tiny human figure stands below and looks up. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "five",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark presses himself against a giant tree trunk and hides, seen from behind, in the blurred distance two hikers walk through the forest with baskets. Three people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "runaway",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, seen from behind in strong motion blur, runs away through ferns and roots in a dark jungle. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mother",
+   "seed": 31,
+   "prompt": "A dying Vietnamese mother lies on a bamboo bed under a blanket and holds the hand of her twelve-year-old son who sits beside her, seen from behind the boy, one oil lamp, night. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "trek",
+   "seed": 31,
+   "prompt": "a twelve-year-old Vietnamese boy in a worn white shirt and brown shorts with a woven basket on his back and an old man with a walking stick cross a wild jungle stream on slippery rocks, seen from behind, mist. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "found",
+   "seed": 31,
+   "prompt": "Low angle from behind a twelve-year-old Vietnamese boy in a worn white shirt and brown shorts with a woven basket on his back, who stands at the foot of a giant tree and looks up at a small leaf hut high above, where a dark figure looks down.  Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "stranger",
+   "seed": 31,
+   "prompt": "a wiry Vietnamese man with a thin grey beard and a loincloth made of tree bark stands at the foot of a tree and raises one hand to say go away, in front of him a twelve-year-old Vietnamese boy in a worn white shirt and brown shorts with a woven basket on his back, seen from behind, hangs his head. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "leaveboy",
+   "seed": 31,
+   "prompt": "a twelve-year-old Vietnamese boy in a worn white shirt and brown shorts with a woven basket on his back walks away through the jungle, seen from the front, tears on his cheeks, behind him far away the blurred tree with the leaf hut. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "brother",
+   "seed": 31,
+   "prompt": "a Vietnamese farmer in his thirties in a blue shirt and dark trousers with a woven basket on his back, seen from behind, climbs a steep jungle path in heavy rain. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "gifts",
+   "seed": 31,
+   "prompt": "Close-up of a bag of rice, a small bag of salt and a bottle of cooking oil that somebody has left on a flat mossy stone at the foot of a giant jungle tree, soft rain. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "relatives",
+   "seed": 31,
+   "prompt": "Three Vietnamese farmers with baskets, seen from behind, sit at the foot of a giant tree and talk up to an old man with a grey beard who sits in the opening of a small leaf hut. Exactly four people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sick",
+   "seed": 31,
+   "prompt": "A very thin old man with a grey beard lies sick on a bamboo mat in a tree hut at night under a thin blanket, a small fire, seen from the side. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "watch",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark sits awake at night in the opening of a tree hut and guards a sleeping old man behind him, seen from behind, moonlight, deep drop below. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "carried",
+   "seed": 31,
+   "prompt": "a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark walks beside a hammock on a bamboo pole that two villagers carry out of the jungle into bright sunlight, he holds the hand of the old man inside, seen from behind. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "car",
+   "seed": 31,
+   "prompt": "Inside a moving car: a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, seen from behind on the back seat, presses both hands against the side window, outside the green jungle flies past in motion blur. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dog",
+   "seed": 31,
+   "prompt": "A friendly brown village dog sniffs the outstretched hand of a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark, who kneels on the ground, seen from behind, chickens around him, sunny village. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lights",
+   "seed": 31,
+   "prompt": "Blue hour over a small Vietnamese mountain village, warm electric lights go on in the windows one by one, dark jungle mountains behind. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tv",
+   "seed": 31,
+   "prompt": "A dark village room: a lean barefoot Vietnamese man in his forties with messy short black hair, wearing only a brown loincloth made of tree bark with a blanket around his shoulders, seen from behind, sits on the floor close to an old glowing television. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hospital",
+   "seed": 31,
+   "prompt": "A thin Vietnamese man with messy black hair lies in a simple village hospital bed with a drip in his arm, his face turned away to the window, pale light. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "oldback",
+   "seed": 31,
+   "prompt": "A very old thin man with a grey beard and a new striped shirt sits on the doorstep of a concrete house and stares longingly at misty green mountains, seen from the side. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "monkeys",
+   "seed": 31,
+   "prompt": "A group of wild monkeys sits in a destroyed corn field on a jungle clearing and eats the corn, torn leaves everywhere, one monkey looks right into the camera, funny, sunny. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dig",
+   "seed": 31,
+   "prompt": "Two men with simple tools, seen from behind, dig deep round holes for wooden poles in the red earth behind a small concrete house at dusk, one of them very old. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mountains",
+   "seed": 31,
+   "prompt": "An old man and his grown son, seen from behind, sit next to each other on a wooden bench and look at blue misty mountains at sunset, silent. Exactly two people. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "serve",
+   "seed": 31,
+   "prompt": "Close-up of a younger man's hands offering a bowl of rice to the thin trembling hands of an old man, warm lamp light, a simple table. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "altar",
+   "seed": 31,
+   "prompt": "A Vietnamese man with short black hair, seen from behind, sits on the floor with his knees pulled up in front of a small family altar with incense and candles, smoke, dark room. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "party",
+   "seed": 31,
+   "prompt": "Evening in a Vietnamese mountain village: people sit in a circle around a fire with clay jars and laugh, a shy man in a white shirt, seen from behind, walks into the light. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cook",
+   "seed": 31,
+   "prompt": "A Vietnamese man in a white shirt and a cap, seen from behind, cooks in a smoky kitchen over an open fire, pots and green vegetables, warm light. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "salt",
+   "seed": 31,
+   "prompt": "Close-up of two arms hugging a big pile of ten white bags of salt in front of a tiny village shop, sunny, funny. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bananas",
+   "seed": 31,
+   "prompt": "A Vietnamese man in a white shirt and a cap, seen from behind, carries a huge bunch of green bananas on his shoulder along a mountain path, misty green hills. Only one person. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "grave",
+   "seed": 31,
+   "prompt": "A fresh simple grave with incense and white flowers on a green hill, behind it endless misty jungle mountains, soft rain, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "modern",
+   "seed": 31,
+   "prompt": "Close-up of a village table with instant noodle cups, a plastic bottle of soda and a small glass of rice alcohol, in the blurred background the green jungle. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tribe",
+   "seed": 31,
+   "prompt": "Aerial view of an untouched jungle with one small clearing and three leaf huts beside a brown river, tiny people look up, mist, morning light. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "end",
+   "seed": 31,
+   "prompt": "Night: the old tree hut, empty and half fallen apart, high in a giant tree in front of a huge full moon, mist, nobody in sight. Photorealistic still from a modern big-budget survival film, misty mountain rainforest in central Vietnam, natural skin and texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  }
+ ]
+}

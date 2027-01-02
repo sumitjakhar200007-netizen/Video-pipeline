@@ -1,0 +1,1108 @@
+{
+ "id": "jungle-man-true-story",
+ "kind": "story",
+ "film_label": "TRUE STORY. The pictures are AI illustrations.",
+ "watermark": "AI.recapclips",
+ "tempo": {
+  "N": 1.07,
+  "D": 1.03
+ },
+ "voices": {
+  "N": [
+   "en-US-ChristopherNeural",
+   "+6%",
+   "-2Hz"
+  ],
+  "D": [
+   "en-US-ChristopherNeural",
+   "-7%",
+   "-7Hz"
+  ]
+ },
+ "music": [
+  {
+   "title": "Darkest Child",
+   "section": "Intro",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "The man from the jungle",
+   "at": 0
+  },
+  {
+   "title": "Inexorable",
+   "section": "The bomb",
+   "at": 0
+  },
+  {
+   "title": "Darkest Child",
+   "section": "The lie",
+   "at": 0
+  },
+  {
+   "title": "Metaphysik",
+   "section": "The house in the tree",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "The boy who went looking",
+   "at": 0
+  },
+  {
+   "title": "Lost Frontier",
+   "section": "Out of the jungle",
+   "at": 0
+  },
+  {
+   "title": "It is Lost",
+   "section": "Was it a rescue?",
+   "at": 0
+  }
+ ],
+ "snow": [],
+ "lines": [
+  {
+   "who": "N",
+   "text": "A man walks out of the jungle. He is in his forties. He has never seen an electric light.",
+   "shots": [
+    [
+     "out",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.15,
+   "section": "Intro"
+  },
+  {
+   "who": "D",
+   "text": "And nobody has ever told him that women exist.",
+   "shots": [
+    [
+     "women",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "",
+   "label": true
+  },
+  {
+   "who": "N",
+   "text": "It is August 2013, in the mountains of Vietnam. People carry a sick old man out of the forest. Next to him walks his son.",
+   "shots": [
+    [
+     "stretcher",
+     "in"
+    ]
+   ],
+   "overlay": "VIETNAM, 2013",
+   "pause": 0.3,
+   "section": "The man from the jungle"
+  },
+  {
+   "who": "N",
+   "text": "All he is wearing is a piece of tree bark. He lives in a house in a tree. He has been in there since he was a small child.",
+   "shots": [
+    [
+     "bark",
+     "in"
+    ],
+    [
+     "treehouse",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His father took him into the jungle to save him from a war. That war has been over for thirty-eight years.",
+   "shots": [
+    [
+     "carrybaby",
+     "in"
+    ],
+    [
+     "fear",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But there is another reason why the old man never went home. He thinks that his wife and his youngest son are dead.",
+   "shots": [
+    [
+     "graves",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "They were not. Somebody lied to him.",
+   "shots": [
+    [
+     "whisper",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "This is the story of one lie. And forty-one years.",
+   "shots": [
+    [
+     "treehouse",
+     "close",
+     "50",
+     "35"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Before the war, the father is a blacksmith. One of the best in the area. Remember that. It will save his son's life.",
+   "shots": [
+    [
+     "smith",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": "The bomb"
+  },
+  {
+   "who": "N",
+   "text": "Then he becomes a soldier. He fights against the Americans. And one night in 1972, he comes home to see his family.",
+   "shots": [
+    [
+     "soldier",
+     "in"
+    ],
+    [
+     "bombs",
+     "in"
+    ]
+   ],
+   "overlay": "1972",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His village is destroyed.",
+   "shots": [
+    [
+     "ruin",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A bomb has hit the shelter where people were hiding. Twenty-six of them are dead. Most of them are old people and children.",
+   "shots": [
+    [
+     "shelter",
+     "in"
+    ],
+    [
+     "ruin",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "His mother was in there. And two of his sons. They were six and four years old.",
+   "shots": [
+    [
+     "shelter",
+     "close",
+     "50",
+     "65"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But his wife is alive. She ran into the forest, with the two little ones. Lang is about one year old. His brother is a few months old.",
+   "shots": [
+    [
+     "run",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So there is still a family. But something in the father is broken. He screams. He has attacks. And in one of them, he beats his wife so badly that people have to carry her to get help.",
+   "shots": [
+    [
+     "scream",
+     "in"
+    ],
+    [
+     "broken",
+     "in"
+    ],
+    [
+     "hammock",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "While she is gone, he picks up Lang. He walks into the jungle. And he disappears.",
+   "shots": [
+    [
+     "enter",
+     "in"
+    ],
+    [
+     "carrybaby",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He does come back. A few times. He asks for his wife and his baby.",
+   "shots": [
+    [
+     "askv",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The lie"
+  },
+  {
+   "who": "N",
+   "text": "The people in the village are afraid. What if he finds her, and does it again? So they tell him something that should keep her safe.",
+   "shots": [
+    [
+     "whisper",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "lie",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "They are dead.",
+   "shots": [
+    [
+     "lie",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.0,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He believes them. He turns around. And for forty years, he does not come back.",
+   "shots": [
+    [
+     "turn",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And the little brother? They tell him a lie too. They tell him that his father is dead.",
+   "shots": [
+    [
+     "babyb",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "At first, the two of them live close to the village. But people need new fields. The forest gets smaller. So they move. And they move again. Higher, and deeper.",
+   "shots": [
+    [
+     "fields",
+     "in"
+    ],
+    [
+     "climb",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The house in the tree"
+  },
+  {
+   "who": "N",
+   "text": "They build their houses in the trees. Up to seven metres above the ground. The walls are bamboo. The roof is leaves.",
+   "shots": [
+    [
+     "treehouse",
+     "out"
+    ],
+    [
+     "inside",
+     "in"
+    ]
+   ],
+   "overlay": "7 M  /  23 FT",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And now, the blacksmith goes to work. In the jungle, he finds pieces of bombs. He finds a helicopter that has crashed. And he turns them into axes, and knives, and pots.",
+   "shots": [
+    [
+     "bombsteel",
+     "in"
+    ],
+    [
+     "heli",
+     "in"
+    ],
+    [
+     "forge",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Steel from bombs. That is what keeps his son alive.",
+   "shots": [
+    [
+     "tools",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They grow corn. They eat fruit, and roots, and honey. And rats. And bats. And snakes. Nothing is thrown away. Lang even eats the head.",
+   "shots": [
+    [
+     "corn",
+     "in"
+    ],
+    [
+     "hunt",
+     "in"
+    ],
+    [
+     "fire",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In a corner of the hut, the father keeps his old uniform trousers, neatly folded. Next to them is a small red coat. People think that Lang was wearing it on the day when they ran.",
+   "shots": [
+    [
+     "coat",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So what do you tell a boy who has never seen the world?",
+   "shots": [
+    [
+     "stories",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He tells him what a plane is. He tells him about cars. He even tells him that there are boxes, with people on them.",
+   "shots": [
+    [
+     "plane",
+     "in"
+    ],
+    [
+     "stories",
+     "close",
+     "40",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But there is one thing that he never says. Years later, a man spent five days in the jungle with Lang. And he says that Lang did not know about women. His father had kept it secret.",
+   "shots": [
+    [
+     "silent",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Lang can count to ten. Everything after that is just: a lot.",
+   "shots": [
+    [
+     "inside",
+     "close",
+     "40",
+     "60"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And he has an idea about the moon. He thinks that people made it. And that somebody hangs it up there, on a string.",
+   "shots": [
+    [
+     "moon",
+     "in"
+    ],
+    [
+     "string",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And there is one rule. If you see a person, run. Lang remembers five people in forty years. He ran from every one of them.",
+   "shots": [
+    [
+     "five",
+     "in"
+    ],
+    [
+     "runaway",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Because his father told him that the war is still out there.",
+   "shots": [
+    [
+     "fear",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But back in the village, somebody is growing up. Lang's little brother is twelve years old now. And his mother is dying.",
+   "shots": [
+    [
+     "babyb",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "mother",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": "The boy who went looking"
+  },
+  {
+   "who": "N",
+   "text": "Before she dies, she tells him the truth.",
+   "shots": [
+    [
+     "mother",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Your father may be alive. And you have a brother.",
+   "shots": [
+    [
+     "coat",
+     "close",
+     "65",
+     "55"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "She asks his uncle to take him into the forest. They climb over mountains. They go through streams. And then they see it. A hut, high up in a tree.",
+   "shots": [
+    [
+     "trek",
+     "in"
+    ],
+    [
+     "found",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The boy starts to cry. He has found them.",
+   "shots": [
+    [
+     "found",
+     "close",
+     "50",
+     "65"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But his father looks at him like a stranger. He says: my wife and my child died a long time ago. Do not trick me. Go home.",
+   "shots": [
+    [
+     "stranger",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He has believed the lie for so long that the truth sounds like a trick.",
+   "shots": [
+    [
+     "stranger",
+     "close",
+     "40",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Most people would never come back. This boy does. Twice a year. For almost thirty years. He brings rice, and salt, and oil.",
+   "shots": [
+    [
+     "leaveboy",
+     "in"
+    ],
+    [
+     "brother",
+     "in"
+    ],
+    [
+     "gifts",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So were they really alone for forty-one years? That is how it is usually told. But it is not the whole truth. A few relatives knew where they were. They came, and they asked them to come home.",
+   "shots": [
+    [
+     "relatives",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "The answer was always no.",
+   "shots": [
+    [
+     "silent",
+     "close",
+     "50",
+     "45"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In 2013, the father is about eighty-two, and very weak. Lang does not sleep at night anymore. He is afraid that the old man will fall out of the tree.",
+   "shots": [
+    [
+     "sick",
+     "in"
+    ],
+    [
+     "watch",
+     "in"
+    ]
+   ],
+   "overlay": "2013",
+   "pause": 0.4,
+   "section": "Out of the jungle"
+  },
+  {
+   "who": "N",
+   "text": "So the brother makes a decision. With people from the village, he goes up there one last time. And this time, Lang does not run.",
+   "shots": [
+    [
+     "brother",
+     "close",
+     "50",
+     "45"
+    ],
+    [
+     "carried",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They put him in a car. He has never moved faster than his own legs. The whole way, he stares out of the window, and watches the jungle fly past.",
+   "shots": [
+    [
+     "car",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "In the village, there are animals that do not run away from him. He cannot believe it.",
+   "shots": [
+    [
+     "dog",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then it gets dark. And somebody turns on the light.",
+   "shots": [
+    [
+     "lights",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "He is over forty years old. And this is his first light bulb.",
+   "shots": [
+    [
+     "bulb",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "He said later that he loved it. Light, in the middle of the night.",
+   "shots": [
+    [
+     "bulb",
+     "close",
+     "55",
+     "30"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Then he sees a television. And he is not even scared. He knows that the people are not inside the box. His father told him.",
+   "shots": [
+    [
+     "tv",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "But his new world makes him sick. In the jungle, he had a cold about once a year. Now his body meets germs that it has never met before. For the whole first year, he is ill, again and again.",
+   "shots": [
+    [
+     "hospital",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And his father wants to go back. He says that the rice must be ready. He says that if nobody is there, the monkeys will eat all the corn.",
+   "shots": [
+    [
+     "oldback",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "A cousin walks up there to have a look. The corn is gone.",
+   "shots": [
+    [
+     "corn",
+     "close",
+     "60",
+     "30"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.3,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "It was the monkeys.",
+   "shots": [
+    [
+     "monkeys",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.8,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "They try to leave. The brother stops them. Then they start to dig holes next to the house, to build a new hut on poles. He says no to that too. So they just look at the mountains.",
+   "shots": [
+    [
+     "dig",
+     "in"
+    ],
+    [
+     "mountains",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "The father dies in 2017. As far as anybody knows, he never accepted it. That the man who brought him his food every day was his own son.",
+   "shots": [
+    [
+     "serve",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "For months, Lang sits in front of his father's altar, and does not want to see anybody. Then, one evening, there is a party in the village. And he walks in.",
+   "shots": [
+    [
+     "altar",
+     "in"
+    ],
+    [
+     "party",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": "Was it a rescue?"
+  },
+  {
+   "who": "N",
+   "text": "He learns to talk with people. He grows bananas. His brother says that he is the best cook in the house.",
+   "shots": [
+    [
+     "bananas",
+     "in"
+    ],
+    [
+     "cook",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.4,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Once, they send him to buy salt. He does not understand money. So he hands over everything. And he comes home with ten bags. It takes them four months to eat it.",
+   "shots": [
+    [
+     "salt",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "When he is fifty-one, a reporter asks him if he misses the jungle. He says yes. But he does not want to live away from people anymore.",
+   "shots": [
+    [
+     "mountains",
+     "close",
+     "60",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.5,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "Less than a year later, he is dead.",
+   "shots": [
+    [
+     "grave",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "It was liver cancer. He was fifty-two. The man who had gone back into the jungle with him blames our world. The food. The alcohol. But nobody can prove that.",
+   "shots": [
+    [
+     "modern",
+     "in"
+    ],
+    [
+     "grave",
+     "close",
+     "50",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.7,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "And there are still people out there who live like that. At least one hundred and ninety-six groups, with no contact to our world. For many of them, a simple flu could be the end.",
+   "shots": [
+    [
+     "tribe",
+     "in"
+    ]
+   ],
+   "overlay": "196 GROUPS",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "So was it right to bring him out? I do not know. His father wanted to keep him safe. And it worked. No bomb ever found him. But it cost him a mother, and a brother, and forty-one years.",
+   "shots": [
+    [
+     "climb",
+     "close",
+     "50",
+     "50"
+    ],
+    [
+     "coat",
+     "close",
+     "35",
+     "50"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.6,
+   "section": ""
+  },
+  {
+   "who": "D",
+   "text": "All because of a lie that was meant to protect somebody.",
+   "shots": [
+    [
+     "lie",
+     "out"
+    ]
+   ],
+   "overlay": "",
+   "pause": 0.9,
+   "section": ""
+  },
+  {
+   "who": "N",
+   "text": "Would you have told him the truth? Tell me in the comments.",
+   "shots": [
+    [
+     "end",
+     "in"
+    ]
+   ],
+   "overlay": "",
+   "pause": 1.6,
+   "section": ""
+  }
+ ]
+}

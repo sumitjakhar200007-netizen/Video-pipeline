@@ -8,7 +8,7 @@
   {
    "id": "last-man-on-earth-1964",
    "title": "The Last Man on Earth (1964)",
-   "status": "next",
+   "status": "made 27 Dec 2026",
    "us": "not renewed",
    "india": "60 years ended with 2024",
    "youtube": 0.3,
@@ -30,7 +30,7 @@
   {
    "id": "just-imagine-1930",
    "title": "Just Imagine (1930)",
-   "status": "waiting",
+   "status": "made 30 Dec 2026",
    "premise": "a man killed by lightning in 1930 is brought back to life in 1980",
    "us": "older than 95 years",
    "india": "60 years ended with 1990",
@@ -42,18 +42,19 @@
      720
     ],
     "crop": [
-     160,
-     0,
-     1120,
-     720
+     168,
+     4,
+     1112,
+     716
     ],
-    "speed": 1.0
+    "speed": 1.0,
+    "lift": 58
    }
   },
   {
    "id": "frankenstein-1931",
    "title": "Frankenstein (1931)",
-   "status": "not before 1 January 2027",
+   "status": "next, not before 1 January 2027",
    "us": "expires at the end of 2026",
    "india": "60 years ended with 1991",
    "source": "find one; the studio may still file claims",

@@ -1,0 +1,356 @@
+{
+ "story": true,
+ "style": "",
+ "pictures": [
+  {
+   "name": "room",
+   "seed": 41,
+   "prompt": "Wide shot of a simple nursing home room in 2003: a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt lies motionless in a hospital bed by the window, his head turned away from the camera, a grey-haired American mother in her sixties in a flowered blouse stands in the open door with her handbag. Exactly two people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mom",
+   "seed": 41,
+   "prompt": "Close-up of the face of a grey-haired American mother in her sixties in a flowered blouse, eyes wide, one hand over her mouth, tears starting, bright window light, a hospital bed in the foreground out of focus. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "nurse",
+   "seed": 41,
+   "prompt": "A nurse in green scrubs bends over a hospital bed and points toward the door, in the bed a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt, seen from behind his head, looks in that direction. Exactly two people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "home",
+   "seed": 41,
+   "prompt": "A low brick nursing home in the green Ozark hills of Arkansas in June, two rocking chairs on the porch, an old car in front, hot summer light. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "eyes",
+   "seed": 41,
+   "prompt": "Extreme close-up of one suddenly wide open brown eye of a man, a woman in a flowered blouse reflected in the pupil, morning light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "fall",
+   "seed": 41,
+   "prompt": "a grey-haired American mother in her sixties in a flowered blouse sinks down onto the floor of a hospital room beside a bed, one hand holding the metal bed rail, overwhelmed, a handbag spilled on the floor. Only one person visible. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "cola",
+   "seed": 41,
+   "prompt": "Close-up of an ice-cold glass of cola with ice cubes and bubbles on a hospital bed tray, a straw, condensation drops, sunlight, no label. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "nurses",
+   "seed": 41,
+   "prompt": "Three nurses in green scrubs stand in the door of a nursing home room and stare in disbelief at the same spot, one drops a clipboard. Exactly three people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "pres",
+   "seed": 41,
+   "prompt": "An old bulky television from the 1980s glows in a dark room and shows the blurred outline of an American president's podium with flags, no person visible. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "split",
+   "seed": 41,
+   "prompt": "One street of a small American town split down the middle: on the left side it is 1984 with old pickup trucks and warm light, on the right side it is 2003 with modern cars and cold light, one man in a pale blue pyjama shirt stands on the line, seen from behind. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "void",
+   "seed": 41,
+   "prompt": "a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt, seen from behind and tiny, stands alone in an endless black space, in front of him one small bright open door far away. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "young",
+   "seed": 41,
+   "prompt": "a young man of twenty with longish dark hair, a white T-shirt and blue jeans, seen from behind, leans on the open hood of an old pickup truck and repairs the engine in front of a wooden farmhouse, golden evening light. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "baby",
+   "seed": 41,
+   "prompt": "a young man of twenty with longish dark hair, a white T-shirt and blue jeans, seen from behind, holds a newborn baby in a yellow blanket over his shoulder on a wooden porch, evening sun. Exactly one man and one baby. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "wife",
+   "seed": 41,
+   "prompt": "A young couple with a newborn baby in a yellow blanket sits close together on the porch steps of a small wooden house in 1984, seen from behind, sunset. Exactly two adults and one baby. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "ride",
+   "seed": 41,
+   "prompt": "Dusk: an old red pickup truck drives fast on a winding country road through the forest, dust in the headlights, seen from behind. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bridge",
+   "seed": 41,
+   "prompt": "Night: an old red pickup truck breaks through the wooden rail of a small country bridge, splinters fly, headlights point into the dark below, seen from the side, frozen moment. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "upside",
+   "seed": 41,
+   "prompt": "An old red pickup truck lies upside down in a dry rocky creek bed under a small bridge at night, one headlight still on, dust, silent, nobody visible. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dawn",
+   "seed": 41,
+   "prompt": "Morning fog: a sheriff with a hat, seen from behind, stands on a small country bridge with a broken rail and looks down, police car with red light beside him. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "icu",
+   "seed": 41,
+   "prompt": "A 1984 intensive care room: a young man with a bandaged head lies in a bed with tubes, seen from behind his head, old machines with green lines around him, blue light. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "open",
+   "seed": 41,
+   "prompt": "Close-up from the side of a young man with a bandaged head on a white pillow, his eyes half open but empty, looking at nothing, pale light. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "docs",
+   "seed": 41,
+   "prompt": "In a 1985 hospital corridor a doctor in a white coat shakes his head, in front of him a grey-haired American mother in her sixties in a flowered blouse with brown hair and an American farmer in his sixties with a cap, a grey moustache and blue dungarees, seen from behind. Exactly three people. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "bill",
+   "seed": 41,
+   "prompt": "Close-up of the rough hands of a farmer holding an official letter at a kitchen table, an open wallet with a few dollar bills beside it, one lamp, the writing not readable. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "farm",
+   "seed": 41,
+   "prompt": "an American farmer in his sixties with a cap, a grey moustache and blue dungarees, seen from behind, stands at a wooden fence on a poor small farm in the hills and looks at the sunset, two thin cows. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "factory",
+   "seed": 41,
+   "prompt": "Rows of women at sewing machines in a hot shirt factory in the 1980s, in front a tired woman in a flowered blouse, seen from the side, piles of white shirts. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "shelf",
+   "seed": 41,
+   "prompt": "A dusty hospital file without any writing lies at the bottom of a pile on a shelf in a dark archive, a spider web, a narrow beam of light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "lift",
+   "seed": 41,
+   "prompt": "an American farmer in his sixties with a cap, a grey moustache and blue dungarees lifts a limp man in a pale blue shirt out of a wheelchair into an old car in front of a nursing home, a grey-haired American mother in her sixties in a flowered blouse holds the door, seen from behind. Exactly three people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "table",
+   "seed": 41,
+   "prompt": "A big family dinner on a porch in the 1990s, ten people laugh and talk around a long table, at the end of the table one motionless man in a wheelchair, seen from behind. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "wall",
+   "seed": 41,
+   "prompt": "Night in Berlin in 1989: crowds of people climb on a concrete wall covered with colourful paint, bright floodlights, smoke, joy. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "computer",
+   "seed": 41,
+   "prompt": "A 1990s teenager's room with a bulky beige computer, the blue glow of the screen on the wall, the teenager seen from behind. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "towers",
+   "seed": 41,
+   "prompt": "Silhouette of the two tall towers of lower Manhattan against an orange morning sky, seen from far across the water, calm, a lone gull. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "steps",
+   "seed": 41,
+   "prompt": "A one-year-old girl in a yellow dress takes her first steps on green grass toward the camera in 1985, arms up, golden light, adults blurred behind her. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "schoolbus",
+   "seed": 41,
+   "prompt": "A girl with long brown hair and a school bag, seen from behind, waits alone for a yellow school bus on a country road in the 1990s, morning fog. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "visit",
+   "seed": 41,
+   "prompt": "A ten-year-old girl with long brown hair and a yellow dress stands beside a wheelchair and holds the hand of a motionless man, both seen from behind, a nursing home window. Exactly two people. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "advert",
+   "seed": 41,
+   "prompt": "A shiny new pickup truck drives through a river with splashing water on the screen of an old bulky 1990s television in a nursing home room, no brand, no letters. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "angry",
+   "seed": 41,
+   "prompt": "a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt in a wheelchair in front of a glowing television, seen from behind, his head thrown to the side in motion blur, angry. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "two",
+   "seed": 41,
+   "prompt": "Night in a nursing home room in 1993: two beds side by side, an old man with white hair in one, a thin dark-haired man in the other with his face turned away, blue moonlight. Exactly two people. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sheets",
+   "seed": 41,
+   "prompt": "Close-up at night of white bed sheets twisted tightly around a metal bed rail, one old hand hanging down without moving, blue moonlight. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "awake",
+   "seed": 41,
+   "prompt": "Extreme close-up at night: one wide open terrified eye of a man who lies on his side in the dark, blue moonlight, a tear. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "call",
+   "seed": 41,
+   "prompt": "a grey-haired American mother in her sixties in a flowered blouse with brown hair in a nightgown answers an old wall telephone in a dark kitchen at dawn, worried. Only one person. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sit",
+   "seed": 41,
+   "prompt": "a grey-haired American mother in her sixties in a flowered blouse sits on a chair beside a nursing home bed and holds the hand of a thin dark-haired man, who lies with his face turned away from the camera, grey daylight. Exactly two people. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "talk",
+   "seed": 41,
+   "prompt": "a grey-haired American mother in her sixties in a flowered blouse sits on the edge of a hospital bed and laughs with tears, in the bed a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt, seen from behind, sits up against pillows. Exactly two people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "dad",
+   "seed": 41,
+   "prompt": "an American farmer in his sixties with a cap, a grey moustache and blue dungarees stands at the foot of a hospital bed with his cap pressed to his chest, moved to tears, sunlight. Only one person visible. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "friday",
+   "seed": 41,
+   "prompt": "Close-up of an old paper wall calendar in a farmhouse kitchen with one single square circled in red, no numbers, no letters, sunlight. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "oldphone",
+   "seed": 41,
+   "prompt": "Close-up of an old green rotary telephone on a small table with a lace cloth in an abandoned farmhouse, dust, an empty armchair behind it, warm evening light. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "mirror",
+   "seed": 41,
+   "prompt": "Close-up over the shoulder of a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt, who looks into a small hand mirror, in the mirror only a blurred young man's silhouette with longish hair, mysterious. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "daughter",
+   "seed": 41,
+   "prompt": "a young woman of nineteen with long brown hair in a yellow summer top walks slowly through a nursing home door toward a bed in the foreground, seen from behind, a man's hand on the blanket in front of her. Only one person and one hand. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "hands",
+   "seed": 41,
+   "prompt": "Close-up of a young woman's hand that holds the thin stiff hand of a man on a white blanket, warm sunlight, a yellow sleeve. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "walkdream",
+   "seed": 41,
+   "prompt": "A dream picture: a man in a pale blue pyjama shirt and a young woman with long brown hair in a yellow top walk hand in hand across a golden field, both seen from behind, soft edges. Exactly two people. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "sand",
+   "seed": 41,
+   "prompt": "Close-up of two open hands with sand that runs through the fingers and disappears in the dark, one beam of light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "loop",
+   "seed": 41,
+   "prompt": "A surreal endless corridor made of the same old 1984 living room repeated again and again, warm lamp light, one tiny man walks through it, seen from behind. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "scan",
+   "seed": 41,
+   "prompt": "A patient lies on the table of a large modern white MRI scanner in a blue hospital room, only the feet and the blanket visible, two doctors behind a window. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "screen",
+   "seed": 41,
+   "prompt": "Two doctors in white coats, seen from behind, look at a big dark screen with a glowing colourful 3D picture of brain fibres. Exactly two people. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "torn",
+   "seed": 41,
+   "prompt": "Scientific 3D render: a bundle of long glowing blue nerve fibres in the dark, many of them torn apart in the middle with loose ends, sparks. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "grow",
+   "seed": 41,
+   "prompt": "Scientific 3D render: thin new golden nerve fibres grow slowly like roots through dark space and touch a blue nerve cell, glowing contact points. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "brain",
+   "seed": 41,
+   "prompt": "A transparent human head made of dark glass, seen from the side, inside it a brain with a big glowing golden net of new fibres at the back, black background. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "one",
+   "seed": 41,
+   "prompt": "Scientific 3D render: one last golden nerve fibre connects with another and a wave of bright light runs through a whole dark network. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "half",
+   "seed": 41,
+   "prompt": "Close-up of a man's face in profile under dark moving water, his eyes closed, just below the surface, bright light above him. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "house",
+   "seed": 41,
+   "prompt": "Night: a dark lonely wooden farmhouse on a hill, all windows black except one tiny weak light behind a curtain, storm clouds. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "rows",
+   "seed": 41,
+   "prompt": "A long modern hospital ward with many identical beds in two rows, a motionless patient in each one, seen from above, cold blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "fist",
+   "seed": 41,
+   "prompt": "Close-up of a motionless pale hand on a white blanket, and above it a transparent glowing golden copy of the same hand that closes into a fist. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "quarter",
+   "seed": 41,
+   "prompt": "Four identical hospital beds side by side in a dark room, seen from above, a motionless person under a white blanket in each, one single bed is lit by bright golden light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "glass",
+   "seed": 41,
+   "prompt": "A man's hand pressed from the inside against a thick frosted glass wall, only his blurred outline behind it, cold blue light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "joke",
+   "seed": 41,
+   "prompt": "a thin man of thirty-nine with short dark hair in a pale blue pyjama shirt in a wheelchair on a farmhouse porch, seen from behind, a whole family of six people around him bursts out laughing, sunset. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "grave",
+   "seed": 41,
+   "prompt": "Two simple gravestones without any writing side by side under a big oak tree on a green hill in the Ozarks, fresh red, white and blue flowers, evening light, nobody in sight. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "listen",
+   "seed": 41,
+   "prompt": "a grey-haired American mother in her sixties in a flowered blouse sits beside a hospital bed at night and reads from a book to a motionless man, seen from behind, one small warm lamp in the dark. Exactly two people. Photorealistic still from a modern big-budget drama film, rural Arkansas in 2003, natural skin and fabric texture, window light with deep shadows, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "end",
+   "seed": 41,
+   "prompt": "Extreme close-up of a man's fingers on a white blanket at dawn, one finger begins to lift, golden light. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "backwards",
+   "seed": 41,
+   "prompt": "An old blue 1970s American sedan drives backwards on a dusty country road, seen from the front with the driver's head turned to look behind him, face not visible, dust, sunny, funny. Photorealistic still from a modern big-budget thriller film, rural Arkansas in the summer of 1984, warm colours, natural skin and fabric texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "legs",
+   "seed": 41,
+   "prompt": "Close-up of two thin legs under a white hospital blanket, one foot pushes the blanket up a little, morning light, a doctor's hand with a pen in the foreground. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "tennis",
+   "seed": 41,
+   "prompt": "A transparent glowing golden figure of a tennis player hits a ball with full force, rising up out of a motionless patient who lies on a dark hospital bed, blue and gold, cinematic. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  },
+  {
+   "name": "icu2",
+   "seed": 41,
+   "prompt": "A modern hospital room at night: a breathing machine with a blue screen stands beside an empty chair, in the bed only the outline of a person under a blanket, rain on the window. Photorealistic still from a modern big-budget thriller film, natural texture, fine film grain, high contrast, main subject clearly lit. No text, no letters, no logo."
+  }
+ ]
+}
