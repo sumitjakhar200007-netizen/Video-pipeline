@@ -88,3 +88,16 @@ def test_art_words_leave_the_corner_free():
         colours = {c for _, c in im.getcolors(1 << 24)}
         assert (255, 255, 255) in colours and (255, 225, 0) in colours
         assert im.crop((1130, 0, *SIZE)).getcolors() == [((SIZE[0] - 1130) * SIZE[1], (90, 90, 90))]
+
+
+def test_story_pictures_change_when_a_sentence_starts():
+    from pipeline.story_video import cut_times
+
+    words = [[0.0, 0.5, "First"], [0.6, 1.4, "comes this"], [3.0, 0.5, "Then"], [3.6, 1.0, "the second"]]
+    row = dict(line=dict(text="First comes this. Then the second.", shots=[["a", "in"], ["b", "in"]]),
+               words=words, lead=0.0, pictures=25)
+    assert cut_times(row) == [2.92]  # an even split would be 2.5
+    row["line"]["cuts"] = ["the second"]
+    assert abs(cut_times(row)[0] - 3.52) < 1e-9
+    short = dict(row, pictures=9, line=dict(text="First comes this.", shots=[["a", "in"], ["b", "in"]]), words=words[:2])
+    assert cut_times(short) == [0.9]  # too short for both: even split

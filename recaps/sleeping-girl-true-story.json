@@ -162,7 +162,10 @@
    ],
    "overlay": "",
    "pause": 0.4,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "A housekeeper"
+   ]
   },
   {
    "who": "N",
@@ -431,7 +434,10 @@
    ],
    "overlay": "1892",
    "pause": 0.3,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "to a hospital"
+   ]
   },
   {
    "who": "N",
@@ -513,6 +519,10 @@
    "text": "And think about what she is missing. In the weeks after she goes to bed, somebody gets a patent for the telephone. Then comes the light bulb. The car. The first airplane.",
    "shots": [
     [
+     "still",
+     "in"
+    ],
+    [
      "phone",
      "in"
     ],
@@ -531,7 +541,13 @@
    ],
    "overlay": "",
    "pause": 0.5,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "In the weeks",
+    "Then comes",
+    "The car",
+    "The first"
+   ]
   },
   {
    "who": "D",
@@ -736,7 +752,10 @@
    ],
    "overlay": "1907",
    "pause": 0.4,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "And Karolina"
+   ]
   },
   {
    "who": "D",
@@ -773,7 +792,7 @@
      "in"
     ]
    ],
-   "overlay": "3 APRIL 1908",
+   "overlay": "",
    "pause": 0.4,
    "section": "The bed is empty"
   },
@@ -852,7 +871,10 @@
    ],
    "overlay": "",
    "pause": 0.8,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "My brothers"
+   ]
   },
   {
    "who": "N",
@@ -871,7 +893,10 @@
    ],
    "overlay": "",
    "pause": 0.4,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "But she is hungry"
+   ]
   },
   {
    "who": "N",
@@ -920,7 +945,10 @@
    ],
    "overlay": "",
    "pause": 0.4,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "A newspaper"
+   ]
   },
   {
    "who": "N",
@@ -1010,7 +1038,10 @@
    ],
    "overlay": "",
    "pause": 0.5,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "But her father"
+   ]
   },
   {
    "who": "N",
@@ -1112,7 +1143,11 @@
    ],
    "overlay": "",
    "pause": 0.5,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "She was taking",
+    "And she did not tell"
+   ]
   },
   {
    "who": "N",
@@ -1222,7 +1257,10 @@
    ],
    "overlay": "",
    "pause": 0.5,
-   "section": ""
+   "section": "",
+   "cuts": [
+    "They thought"
+   ]
   },
   {
    "who": "N",
@@ -1275,7 +1313,10 @@
    ],
    "overlay": "",
    "pause": 0.5,
-   "section": "It happened again"
+   "section": "It happened again",
+   "cuts": [
+    "But it happened"
+   ]
   },
   {
    "who": "N",
@@ -1332,7 +1373,10 @@
    ],
    "overlay": "",
    "pause": 0.4,
-   "section": "Who ate the candy?"
+   "section": "Who ate the candy?",
+   "cuts": [
+    "And Karolina did"
+   ]
   },
   {
    "who": "N",

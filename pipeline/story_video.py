@@ -109,6 +109,49 @@ def add_snow(frame: np.ndarray, t: float) -> np.ndarray:
     return frame
 
 
+SHORTEST = 1.2  # seconds a picture stays at least
+
+
+def cut_times(row: dict) -> list[float]:
+    """When the pictures of a line change, in seconds from its start. An even split puts the next picture on the
+    screen in the middle of a sentence, so each change moves to the nearest start of a sentence, if there is one close
+    by. A line can also name the words where its pictures change: "cuts": ["Then comes", "The car"]."""
+    from .recap_video import PICTURES
+
+    line, n = row["line"], len(row["line"]["shots"])
+    total = row["pictures"] / PICTURES
+    text, at, pos = line["text"], [], 0
+    for start, _, word in row["words"]:
+        found = text.find(word, pos)
+        if found < 0:
+            continue
+        before = text[:found].rstrip()
+        at.append((max(0.0, start - row["lead"] - 0.08), found, not before or before[-1] in ".?!:"))
+        pos = found + len(word)
+    if line.get("cuts"):
+        if len(line["cuts"]) != n - 1:
+            raise ValueError(f"{len(line['cuts'])} cuts for {n} pictures: {text}")
+        cuts, pos = [], 0
+        for phrase in line["cuts"]:
+            pos = text.index(phrase, pos)
+            cuts.append(next(t for t, found, _ in at if found >= pos))
+            pos += 1
+    else:
+        cuts, last = [], 0.0
+        for k in range(1, n):
+            even = total * k / n
+            room = [t for t, _, first in at if first and last + SHORTEST <= t <= total - SHORTEST * (n - k)
+                    and abs(t - even) <= 0.6 * total / n]
+            last = min(room, key=lambda t: abs(t - even)) if room else even
+            cuts.append(last)
+        if any(b - a < SHORTEST for a, b in zip([0.0, *cuts], [*cuts, total])):
+            return [total * k / n for k in range(1, n)]
+    edges = [0.0, *cuts, total]
+    if any(b - a < 0.6 for a, b in zip(edges, edges[1:])):
+        raise ValueError(f"a picture stays less than 0.6 s: {[round(e, 1) for e in edges]} {text}")
+    return cuts
+
+
 def render_line(job: dict) -> str:
     """One line of the story as a video file, like recap_video.render_line does for a film."""
     import cv2
@@ -118,7 +161,8 @@ def render_line(job: dict) -> str:
     cv2.setNumThreads(1)
     out, shots = Path(job["out"]), job["shots"]
     n = job["pictures"] * FPS // PICTURES
-    counts = [n // len(shots) + (k < n % len(shots)) for k in range(len(shots))]
+    edges = [0, *(round(t * FPS) for t in job["cuts"]), n]
+    counts = [b - a for a, b in zip(edges, edges[1:])]
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS),
          "-i", "-", "-vf", f"ass={job['ass']},format=yuv420p", "-frames:v", str(n),
